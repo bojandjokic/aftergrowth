@@ -1,7 +1,7 @@
 from embreex import rtcore_scene
 from embreex.mesh_construction import TriangleMesh
 import numpy as np,struct,time,os
-for i in range(18):
+for i in range(26):
  path='bake24/%s.mesh'%i
  while not os.path.isfile(path):time.sleep(.5)
  buf=open(path,'rb').read();p=[];n=[];ix=[];off=0;num=0

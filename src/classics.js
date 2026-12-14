@@ -1,16 +1,30 @@
+// length, width, wheelbase, tire radius, waist, height, paint, windscreen base,
+// rear glass base, roof limits, B/C posts, axle bias, front drop, top speed, acceleration, class
+const bcSpec=[
+['Zastava 750 · Fića',3.295,1.38,2,.262,.907,1.405,0xffecd0,-.744,1.328,-.424,.773,.346,.953,-.019,.225,112,8,'D'],
+['Zastava Florida',3.93,1.66,2.5,.292,.885,1.395,0x247e89,-1.084,1.818,-.377,1.02,.137,1.302,-.01,.138,164,12,'C'],
+['TAS Golf II',3.985,1.665,2.475,.302,.865,1.415,0x952136,-1.034,1.841,-.526,1.201,.125,1.406,.046,.065,158,11,'C'],
+['Mercedes-Benz W123',4.725,1.786,2.795,.326,.934,1.441,0xc8aa72,-1.098,1.414,-.602,.932,.124,1.138,-.08,.074,175,13,'B'],
+['BMW E30',4.325,1.645,2.57,.302,.88,1.38,0x1d385f,-.942,1.292,-.445,.826,.376,1.013,-.115,.103,216,17,'A'],
+['Audi 80 B3',4.393,1.695,2.546,.304,.921,1.398,0x79868e,-1.106,1.496,-.45,.804,.112,1.128,.015,.158,185,14,'B'],
+['Renault 4 · Katrca',3.663,1.485,2.425,.302,.969,1.55,0x779fb3,-.85,1.706,-.625,1.432,.065,1.49,-.035,.156,122,9,'D'],
+['Lada Niva',3.72,1.68,2.2,.354,.99,1.64,0x546541,-.979,1.71,-.513,1.26,.34,1.288,-.07,.075,137,10,'C']]
+bcSpec.push(...[["Audi 80 \u00b7 Low Poly", 4.39, 1.915, 2.6177407407407407, 0.3251851851851852, 0.9, 1.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 185, 14, "B"], ["Peugeot 205 GTI 1.6", 3.705, 1.731, 2.401388888888889, 0.2881666666666667, 0.9, 1.4, 15658730, 0, 0, 0, 0, 0, 0, 0, 0, 193, 15, "B"], ["Ford Escort RS Cosworth", 4.11, 1.793, 2.511666666666667, 0.3348888888888889, 0.9, 1.4, 1201049, 0, 0, 0, 0, 0, 0, 0, 0, 232, 19, "A"], ["Lancia Delta HF Integrale Evo 2", 3.91, 1.704, 2.461851851851852, 0.3041111111111111, 0.9, 1.4, 12195605, 0, 0, 0, 0, 0, 0, 0, 0, 220, 19, "A"], ["Renault 5 Turbo", 3.66, 1.716, 2.4400000000000004, 0.2982222222222223, 0.9, 1.4, 10688016, 0, 0, 0, 0, 0, 0, 0, 0, 200, 17, "A"], ["Fiat 126p", 3.05, 1.683, 1.796111111111111, 0.2711111111111111, 0.9, 1.4, 15040804, 0, 0, 0, 0, 0, 0, 0, 0, 106, 7, "D"], ["VW Beetle", 4.06, 1.514, 2.3457777777777773, 0.2857037037037036, 0.9, 1.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 126, 9, "D"], ["Mercedes 300 CE \u00b7 C124", 4.655, 1.899, 2.7067962962962966, 0.37929629629629635, 0.9, 1.4, 5071988, 0, 0, 0, 0, 0, 0, 0, 0, 225, 16, "A"], ["Opel Kadett E", 4.0, 1.897, 2.4592592592592593, 0.2962962962962963, 0.9, 1.4, 11738147, 0, 0, 0, 0, 0, 0, 0, 0, 174, 13, "B"], ["BMW E36 Sedan", 4.43, 1.85, 2.674407407407407, 0.3117407407407407, 0.9, 1.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 210, 16, "A"], ["BMW E30", 4.33, 1.815, 2.630074074074074, 0.3207407407407407, 0.9, 1.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 194, 14, "B"], ["BMW M3 E30 \u00b7 Rally", 4.36, 1.836, 2.616, 0.32296296296296295, 0.9, 1.4, 16053229, 0, 0, 0, 0, 0, 0, 0, 0, 225, 18, "A"], ["GAZ-24 Volga", 4.73, 2.075, 2.767925925925926, 0.33285185185185184, 0.9, 1.4, 2573366, 0, 0, 0, 0, 0, 0, 0, 0, 145, 10, "C"], ["Lamborghini Countach 1989", 4.2, 2.112, 2.52, 0.3111111111111111, 0.9, 1.4, 14428438, 0, 0, 0, 0, 0, 0, 0, 0, 295, 23, "S"], ["Mazda Savanna RX-7 FC3S", 4.33, 1.918, 2.4697037037037037, 0.3207407407407407, 0.9, 1.4, 8462377, 0, 0, 0, 0, 0, 0, 0, 0, 240, 18, "A"], ["Porsche 911 GT2 (993)", 4.24, 1.887, 2.2770370370370374, 0.3454814814814815, 0.9, 1.4, 15395299, 0, 0, 0, 0, 0, 0, 0, 0, 295, 24, "S"], ["Nissan Skyline GT-R R34", 4.6, 1.935, 2.6577777777777776, 0.34074074074074073, 0.9, 1.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 262, 21, "S"], ["Toyota Supra Mk4", 4.52, 1.985, 2.5613333333333332, 0.3515555555555555, 0.9, 1.4, 15295766, 0, 0, 0, 0, 0, 0, 0, 0, 255, 20, "S"], ["Moskvi\u010d 412", 4.12, 1.707, 2.4720000000000004, 0.3051851851851852, 0.9, 1.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 142, 10, "C"], ["Mercedes W124 \u00b7 Restomod", 4.75, 2.152, 2.85, 0.35185185185185186, 0.9, 1.4, 2440530, 0, 0, 0, 0, 0, 0, 0, 0, 236, 18, "A"], ["Nagoya City Bus", 10.5, 2.802, 5.1722222222222225, 0.5055555555555555, 0.9, 1.4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 110, 7, "D"], ["Truck", 13, 2.819, 7.992592592592593, 0.5777777777777777, 0.9, 1.4, 12004389, 0, 0, 0, 0, 0, 0, 0, 0, 105, 6, "D"]])
 const lenses26=[]
 // Original parametric meshes. The fore/aft axis is Z, units are metres.
 function classic25(i){
-let k=({0:0,1:1,5:2,6:3,10:0,11:1})[i],yugo=k===0,sto=k===1,fiat=k===2,vw=k===3
+let k=({0:0,1:1,5:2,6:3,10:0,11:1})[i]??0,yugo=k===0,sto=k===1,fiat=k===2,vw=k===3
 let [name,len,w,wb,r,belt,top,paintHex]=[
 ['Yugo 55',3.49,1.55,2.15,.279,.853,1.388,0xb01917],
 ['Zastava 101',3.84,1.59,2.448,.285,.894,1.387,0xd46716],
 ['Fiat 125',4.223,1.61,2.505,.306,.918,1.435,0x32534c],
-['VW Beetle',4.07,1.55,2.4,.319,.915,1.51,0x78b5c8]][k]
+['VW Beetle · raniji model',4.07,1.55,2.4,.319,.915,1.51,0x78b5c8]][k]
 if(i===10){name='Yugo 45';paintHex=0xe0ddd1}
 if(i===11){name='Zastava 101 Mediteran';paintHex=0x1f5286}
-let three=yugo||vw||i===11
-let m=new T.Group(),rotors=[],nose=len/2-.096,tail=nose,A=-(wb/2)+(fiat?-.106:sto?-.077:-.016),B=A+wb,W=w/2
+let bc=i-20,pack=bcSpec[bc],fica=bc===0,florida=bc===1,golf=bc===2,merc=bc===3,bmw=bc===4,audi=bc===5,r4=bc===6,niva=bc===7,sedan=merc||bmw||audi
+if(pack){k=4;[name,len,w,wb,r,belt,top,paintHex]=pack;yugo=!!(florida||golf||bmw||audi);fiat=merc}
+let three=yugo&&!pack||vw||i===11||fica||bmw||niva
+let m=new T.Group(),rotors=[],nose=len/2-.096,tail=nose,A=-(wb/2)+(pack?pack[14]:fiat?-.106:sto?-.077:-.016),B=A+wb,W=w/2
 let coat=paint.clone();coat.color.set(paintHex);coat.metalness=vw?.29:.34;coat.roughness=.258
 let silver=new T.MeshStandardMaterial({color:0xc7cbcb,metalness:.87,roughness:.18,envMap:env.texture})
 let steel=new T.MeshStandardMaterial({color:0x989c9b,metalness:.69,roughness:.36,envMap:env.texture})
@@ -80,15 +94,21 @@ o.rotation.y=f*pi/2;o.scale.set(2*r,2*r,1)}
 coat.userData.surface26='body26';silver.userData.surface26='chrome26';steel.userData.surface26='steel26'
 for(let lens of [white,amber,redL])lens.userData.surface26='lens26'
 function along(n,f){return Array.from({length:n+1},(_,j)=>f(j/n))}
-let arch=r+.034
+let arch=r+(fica?.045:.034)
 function cut(z){let d=min(abs(z-A),abs(z-B));return d<arch?r+.019+Math.sqrt(arch*arch-d*d):.22}
-function width(z){return W-(vw?.124:.01)-(vw?.318:.047)*Math.pow(abs(z/nose),vw?3.9:9)}
-function shoulder(z){return belt+(vw?-.46*abs(z/nose)**3.48:z<0?-(yugo?.075:sto?.082:.053)*(-z/nose)**2.7:-(fiat?.071:.012)*(z/nose)**2)}
+function width(z){return W-(fica?.018:vw?.124:.01)-(fica?.102:vw?.318:.047)*Math.pow(abs(z/nose),fica?4:vw?3.9:9)}
+function shoulder(z){return belt+(pack?(z<0?-pack[15]*(-z/nose)**(fica?2.2:2.7):-(fica?.133:sedan?.066:.013)*(z/nose)**3):vw?-.46*abs(z/nose)**3.48:z<0?-(yugo?.075:sto?.082:.053)*(-z/nose)**2.7:-(fiat?.071:.012)*(z/nose)**2)}
 function sideAt(z,y){
 let edge=vw?0:.007*Math.exp(-(((y-belt+.114)/.026)**2))
-return width(z)-.038*((y-.558)/.38)**2+edge+.009*cos(1.89*z)-.006*sin(5.8*y+z*.15)}
-function upper(z,u){return [u*(sideAt(z,shoulder(z))-.044),shoulder(z)+(1-u*u)*(vw?.094:.038)+.006*(1-u*u)*cos(u*5.2),z]}
+let flare=fica||r4?(.046*Math.exp(-((Math.min(abs(z-A),abs(z-B))/.415)**4))-.019)*Math.exp(-(((y-.585)/.245)**2)):0
+return flare+width(z)-.038*((y-.558)/.38)**2+edge+.009*cos(1.89*z)-.006*sin(5.8*y+z*.15)}
+function crownBC(z,u){
+ if(!fica&&!r4)return 0
+ return (fica?.097:.064)*Math.exp(-(((abs(u)-.806)/.185)**2))*Math.exp(-(((z-A)/.542)**4))*(1-u**16)*Math.min(1,abs(z-cabinFront)*4)
+}
+function upper(z,u){return [u*(sideAt(z,shoulder(z))-.044),shoulder(z)+crownBC(z,u)+(1-u*u)*(vw?.094:.038)+.006*(1-u*u)*cos(u*5.2),z]}
 let cabinFront=[-.965,-1.026,-.953,-.733][k],cabinEnd=[1.589,1.767,1.202,1.49][k]
+if(pack){cabinFront=pack[8];cabinEnd=pack[9]}
 for(let [l,h] of [[-nose,cabinFront],[cabinEnd,nose]])patch(48,24,(u,t)=>upper(l+(h-l)*u,2*t-1),coat)
 let insideW=vw?.56:W-.084
 box(0,.407,0,insideW*2,.132,wb-.37,vinyl)
@@ -137,7 +157,7 @@ patch(56,5,(t,u)=>{let h=arch+.037*u,y=r+.018+h*sin(t*pi),q=z-h*cos(t*pi);return
 tube(lip,.01,coat);tube(lip.map(([x,y,z])=>[x-f*.009,y-.012,z]),.009,trim)}
 let hub=new T.Group(),rr=vw?.088:.084
 hub.position.set(f*(W-rr-.026),r,z);m.add(hub);rotors.push(hub)
-let rim=r*(vw?.636:.629)
+let rim=r*(niva?.559:bmw?.713:vw?.636:.629)
 let profile=[[rim,-rr],[r*.88,-rr],[r*.957,-rr*.87],[r,-rr*.64],[r,rr*.64],[r*.956,rr*.89],[r*.84,rr],[rim,rr],[rim,-rr]]
 obj9(hub,new T.LatheGeometry(profile.map(v=>new T.Vector2(...v)),72),rubber,0,0,0).rotation.z=-pi/2
 for(let q of [-.51,-.2,.2,.51])ring9(hub,q*rr,0,0,r-.001,.0023,vinyl)
@@ -155,6 +175,10 @@ ring9(hub,f*(rr+(vw?.053:.027)),0,0,.026,.004,brushed)
 rubberMark26(hub,f,rr,r)
 for(let d of [.707,.899])ring9(hub,f*rr,0,0,r*d,.0018,graphite)
 beam([f*rr,.122,.065],[f*(rr+.022),.123,.066],.005,trim,hub)
+if(bmw||audi||merc)for(let j=0;j<(bmw?16:audi?6:14);j++){
+let t=j*TAU/(bmw?16:audi?6:14)
+beam([f*(rr+.023),.058*cos(t),.058*sin(t)],[f*(rr+.009),rim*.928*cos(t+.164),rim*.928*sin(t+.164)],audi?.022:.009,silver,hub)}
+if(fica||r4)oval(f*(rr+.014),0,0,.068,.217,.217,silver,hub)
 consolidate(hub)}
 if(vw){
 box(f*.69,.208,.012,.187,.056,1.723,vinyl);box(f*.783,.207,.012,.012,.034,1.715,silver)}
@@ -163,7 +187,9 @@ else box(f*(W-.046),.248,(A+B)/2,.069,.067,wb-arch*2,yugo?vinyl:coat)
 // Greenhouse and window openings
 let front=cabinFront,end=cabinEnd
 let a=[-.466,-.548,-.567,-.392][k],b=[1.141,1.009,.766,.677][k],ww=vw?.546:W-(fiat?.091:sto?.118:.135)
+if(pack){a=pack[10];b=pack[11];ww=W-(fica?.121:r4?.081:niva?.095:sedan?.132:.119)}
 let cabin=vw?[[front,.569,.908,.048],[-.64,.562,1.076,.061],[-.48,.546,1.29,.064],[a,.532,1.35,.07],[-.18,.535,1.414,.071],[.193,.539,1.445,.065],[.51,.526,1.421,.066],[b,.5,1.374,.068],[.933,.469,1.287,.071],[1.197,.434,1.112,.071],[end,.39,.839,.071]]:[[front,W-.078,shoulder(front),.03],[a-.054,ww+.02,top-.085,.046],[a,ww,top-.05,.044],[a+.091,ww-.01,top-.041,.046],[(b+a)/2,ww-.012,top-.042,.042],[b-.103,ww-.01,top-.042,.045],[b,ww,top-.065,.046],[b+.052,ww+.014,top-.107,.043],[end,W-.089,shoulder(end),.034]]
+if(fica)cabin=[[front,.581,shoulder(front),.028],[-.58,.565,1.164,.064],[a,.549,1.284,.059],[-.18,.544,1.328,.062],[.265,.548,1.342,.063],[.59,.54,1.312,.067],[b,.526,1.262,.073],[1.08,.493,1.076,.078],[end,.47,shoulder(end),.046]]
 function roof(z){
 let i=clamp(cabin.findIndex(v=>v[0]>=z),1,cabin.length-1);if(z>=end)i=cabin.length-1
 let l=cabin[i-1],h=cabin[i],t=clamp((z-l[0])/(h[0]-l[0]),0,1)
@@ -178,12 +204,12 @@ function skinPoint(z,x){let [,w,y,c]=roof(z);return [w*x,y+c*(1-x*x),z]}
 for(let [u,v,mat] of [[front,a,windowMat],[a,b,coat],[b,end,windowMat]]){
 patch(39,24,(t,h)=>skinPoint(u+(v-u)*t,2*h-1),mat)
 for(let z of [u,v])tube(along(18,t=>skinPoint(z,t*2-1)),.014,trim)}
-let post=vw?.314:yugo?.372:three?.34:fiat?.014:.076
+let post=pack?pack[12]:vw?.314:yugo?.372:three?.34:fiat?.014:.076
 function sideGlass(f,z,t){
 let [,w,y]=roof(z),x=sideAt(z,shoulder(z))-.027
 return [f*(x+(w-x)*t+.013*sin(t*pi)),shoulder(z)+(y-shoulder(z))*t,z]}
 for(let f of [-1,1]){
-let rear=vw?.879:fiat?.962:yugo?1.214:1.343
+let rear=pack?pack[13]:vw?.879:fiat?.962:yugo?1.214:1.343
 for(let [x1,x2,mat] of [[front,post-.034,windowMat],[post-.034,post+.034,trim],[post+.034,rear,windowMat],[rear,end,coat]]){
 patch(33,8,(u,t)=>sideGlass(f,x1+(x2-x1)*u,t),mat,f>0)}
 for(let z of [post-.035,post+.035,rear]){
@@ -192,7 +218,7 @@ patch(45,3,(u,t)=>{let z=front+u*(end-front),v=sideGlass(f,z,0);return [v[0]-f*.
 tube(along(42,t=>sideGlass(f,front+(end-front)*t,0)),.016,yugo?trim:silver)
 tube(along(55,t=>skinPoint(front+(end-front)*t,f)),vw?.024:.032,coat)
 tube(along(20,t=>skinPoint(a+(b-a)*t,f*1.026)),.009,yugo?trim:silver)
-if(sto||yugo){
+if(sto||yugo&&!pack){
 for(let j=0;j<(sto?5:3);j++){
 let z=rear+.041+j*.024
 tube(along(9,t=>sideGlass(f,z+.026*t,.16+t*.43)),.007,vinyl)}}
@@ -216,7 +242,7 @@ for(let d of [-1,1])oval(f*(x+.01),y+.009,z+d*.07,.026,.023,.026,steel)
 beam([f*x,y-.029,z+.066],[f*(x+.013),y-.029,z+.066],.009,silver)}
 let fuelZ=B+.335,fy=vw?.725:belt-.094
 if(f===1&&!vw)tube(along(48,t=>{let y=fy+.048*cos(t*TAU),z=fuelZ+.048*sin(t*TAU);return [f*(sideAt(z,y)+.002),y,z]}),.003,trim)
-let stripY=yugo?.636:vw?.808:.734
+let stripY=pack?(niva?.826:fica?.758:.633):yugo?.636:vw?.808:.734
 tube(along(36,t=>{let z=(vw?-.87:-nose+.095)+t*(vw?1.8:2*nose-.19);return [f*(sideAt(z,stripY)+.006),stripY,z]}),yugo?.016:.006,yugo?vinyl:silver)
 let mz=front+.24
 beam([f*(W-.099),belt+.034,mz],[f*(W+.06),belt+.102,mz+.012],.017,yugo?trim:silver)
@@ -249,21 +275,134 @@ return [x*(sideAt(z,y)-.044*u**8),y+(1-x*x)*(vw?.073:.031)*u**7,z-side*max(0,.42
 let bumper=vw?silver:yugo?vinyl:silver
 let bumperLine=along(52,t=>{
 let x=2*t-1
-return [x*(W-.028),.439,side*(nose+.069-(vw?.268:.067)*x**4)]})
+return [x*(W-(fica?.072:.028)),.439,side*(nose+.069-(vw?.268:.067)*x**4)]})
 if(vw)tube(bumperLine,.037,bumper)
 else{
-let h=yugo?.069:.046
+let h=fica?.033:yugo?.069:.046
 patch(66,28,(u,t)=>{
 let q=2*u-1,a=t*TAU,p=v=>Math.sign(v)*abs(v)**.42
-return [q*(W-.014),.443+p(sin(a))*h,side*(nose+.051-.064*q**8+.055*p(cos(a)))]},bumper,side<0)
-for(let j of [-1,1])box(j*(W-.046),.443,side*(nose-.041),.093,h*2,.147,bumper)}
+return [q*(W-(fica?.064:.014)),.443+p(sin(a))*h,side*(nose+.051-.064*q**8+.055*p(cos(a)))]},bumper,side<0)
+for(let j of [-1,1])box(j*(W-(fica?.093:.046)),.443,side*(nose-.041),.093,h*2,.147,bumper)}
 tube(bumperLine.map(([x,y,z])=>[x,y,z+side*(yugo?.043:.038)]),.014,yugo?graphite:vinyl)
 for(let f of [-1,1]){
-if(!vw)box(f*(W-.041),.437,side*(nose-.119),.074,yugo?.132:.092,.264,yugo?trim:silver)
+if(!vw)box(f*(W-(fica?.088:.041)),.437,side*(nose-.119),.074,yugo?.132:.092,.264,yugo?trim:silver)
 if(!yugo)box(f*.456,.448,side*(nose+(vw?.051:.114)),.046,.183,.074,trim)
 beam([f*.395,.433,side*(nose-.313)],[f*.395,.433,side*(nose+.052)],.028,graphite)}
 }
-if(!vw){
+if(pack){
+ const rear=pack[13]
+ const gx=-nose-.047,gy=[.57,.636,.672,.681,.65,.636,.694,.705][bc]
+ const chrome=merc||fica||r4||niva
+ const span=W-(fica?.154:.079)
+ function bar(x,y,z,w,h,d,c){return box(x,y,z,w,h,d,c)}
+ function rimFrame(x,y,z,w,h,c){
+ for(let f of [-1,1]){
+ bar(x,y+f*h/2,z,w,.012,.021,c)
+ bar(x+f*w/2,y,z,.013,h,.02,c)}}
+ function circle(x,y,z,r,t,mate){tube(along(48,u=>[x+r*cos(u*TAU),y+r*sin(u*TAU),z]),t,mate)}
+ function logo(x,y,z,r){
+ oval(x,y,z,r*2,r*2,.021,vinyl);circle(x,y,z-.014,r,.005,silver)
+ if(merc){for(let j=0;j<3;j++)beam([x,y,z-.017],[x+r*sin(j*TAU/3),y+r*cos(j*TAU/3),z-.017],.004,silver)}
+ if(golf){for(let f of [-1,1]){
+ beam([0,y-.006,z-.018],[f*.022,y+.044,z-.018],.005,silver)
+ tube([[f*.047,y+.018,z-.018],[f*.023,y-.043,z-.018],[0,y-.006,z-.018]],.006,silver)}}
+ }
+ if(!fica){
+ let gr=merc?.312:audi?.376:r4?.606:florida?.389:span
+ let gh=merc?.353:r4?.241:florida?.147:audi?.194:.218
+ let yc=merc?.695:gy
+ bar(0,yc,gx+.019,gr*2,gh,.065,trim)
+ for(let j=1;j<10;j++)bar(0,yc+gh*(j/10-.5),gx-.019,gr*2,.008,.025,merc?steel:graphite)
+ if(merc||golf||audi||r4)rimFrame(0,yc,gx-.036,2*gr,gh,merc||audi?silver:graphite)
+ if(merc){
+ for(let j=-3;j<=3;j++)bar(j*.081,yc,gx-.031,.006,gh,.012,silver)
+ bar(0,.88,gx-.012,.021,.085,.024,silver);logo(0,.95,gx-.01,.048)}
+ if(audi)for(let j=0;j<4;j++)circle((j-1.5)*.056,gy,gx-.066,.037,.006,silver)
+ if(golf)logo(0,gy,gx-.053,.066)
+ if(bmw){
+ for(let f of [-1,1]){
+ bar(f*.067,gy,gx-.042,.112,.181,.018,vinyl);rimFrame(f*.067,gy,gx-.062,.119,.184,silver)
+ for(let j=-2;j<=2;j++)bar(f*.067+j*.018,gy,gx-.055,.006,.172,.013,steel)}
+ oval(0,.814,-nose+.047,.08,.016,.08,graphite);oval(0,.822,-nose+.047,.055,.012,.055,coat)}
+ if(r4)tube([[0,gy+.081,gx-.049],[.049,gy,gx-.049],[0,gy-.081,gx-.049],[-.049,gy,gx-.049],[0,gy+.081,gx-.049]],.01,silver)
+ if(niva||florida)badge(niva?'LADA':'Z',0,gy,gx-.049,.125,.063,true,'#112945')
+ }else{
+ for(let f of [-1,1])for(let j=0;j<3;j++)beam([f*.055,.566+j*.022,gx],[f*.307,.58+j*.028,gx+.022],.008,silver)
+ logo(0,.601,gx-.016,.049);badge('Z',0,.601,gx-.038,.058,.057,true,'#922326')}
+ for(let f of [-1,1]){
+ let x=f*[.486,.55,.561,.546,.56,.548,.474,.58][bc]
+ if(bmw){for(let h of [.394,.577])head26(f*h,gy,gx-.054,.079,.079,true)}
+ else if(merc||florida||audi){
+ let hw=merc?.171:audi?.149:.14
+ bar(x,gy,gx+.007,hw*2+.039,merc?.248:.191,.064,vinyl)
+ head26(x,gy,gx-.05,hw,merc?.103:.078,false)
+ if(merc){bar(f*.475,gy,gx-.06,.012,.196,.009,steel);rimFrame(x,gy,gx-.059,.382,.243,silver)}
+ bar(f*(span-.026),gy,gx-.031,.073,merc?.206:.152,.088,amber)
+ }else{
+ let radius=fica?.089:.097
+ if(fica){
+ patch(48,16,(u,v)=>{
+  let a=TAU*u,q=.101+.064*sin(v*1.55)
+  return [x+q*cos(a),gy+.043*v+q*sin(a),-nose-.091+.498*v]},coat)
+ oval(x,gy,-nose+.032,.225,.232,.224,coat)
+}
+ head26(x,gy,gx-.052,radius,radius,true)
+ if(golf)head26(f*.343,gy,gx-.049,.071,.071,true)
+ if(niva){bar(x,.866,gx,.259,.079,.047,trim);bar(x,.866,gx-.024,.236,.054,.023,white);bar(x+f*.074,.866,gx-.039,.085,.056,.019,amber)}
+ if(fica)oval(f*.365,.565,-nose-.016,.061,.062,.064,amber)}
+ if(golf||bmw||r4||florida||audi)bar(f*(W-.232),r4?.542:.441,r4?gx:gx-.066,.161,.054,.03,amber)
+ if(!fica&&f===1)bar(0,.309,gx+.032,1.01,.085,.042,vinyl)
+ for(let j=0;j<2&&!fica&&f===1;j++)bar(0,.289+j*.033,gx+.004,1,.007,.009,graphite)
+ tube(along(33,u=>{let z=-nose+.06+(nose+front-.081)*u;let [x,y]=upper(z,f*(fica?.66:merc?.398:.839));return [x,y+.003,z]}),.0038,fica?silver:trim)
+ let tx=f*[.505,.573,.578,.555,.544,.568,.584,.578][bc],ty=[.602,.668,.665,.643,.633,.669,.682,.707][bc]
+ let tw=[.117,.358,.308,.492,.373,.399,.111,.318][bc],th=[.179,.164,.172,.149,.152,.161,.233,.16][bc]
+ bar(tx,ty,tail+.021,tw+.026,th+.025,.049,chrome?silver:trim)
+ bar(tx,ty,tail+.043,tw+.009,th+.008,.025,trim)
+ let vert=fica||r4
+ for(let j=0;j<3;j++){
+ let u=vert?tx:tx+f*tw*(j-1)/3,h=vert?ty+th*(j-1)/3:ty
+ let cw=vert?tw:tw/3-.004,ch=vert?th/3-.003:th
+ let col=[vert?redL:white,redL,amber][j]
+ bar(u,h,tail+.064,cw,ch,.026,col)
+ for(let l=-2;l<=2;l++)bar(u,h+ch*l/5,tail+.08,cw,.004,.007,merc?steel:col)
+ if(!vert&&!merc)bar(u,h-th*.286,tail+.08,cw,th*.4,.018,redL)}
+ if(fica){
+ for(let j=0;j<7;j++){
+  let z=tail-.214+.026*j
+  tube(along(12,t=>{let [x,y]=upper(z,f*(.062+.583*t));return [x,y+.005,z]}),.005,graphite)}
+ for(let j=0;j<4;j++)bar(f*.245,.703+j*.016,tail+.006,.283,.007,.014,graphite)
+ tube(along(27,t=>{let z=tail-.206+.206*t;let [x,y]=upper(z,f*.765);return [x,y+.004,z]}),.0035,trim)
+}
+ if(merc||audi)bar(f*.242,.771,tail+.015,.486,.012,.026,silver)
+ if(golf||bmw||florida||audi)tube(along(50,u=>{let x=u*2-1;return [x*(W-.053),shoulder(tail)+.017-.021*x*x,tail+.025]}),.025,trim)
+ if(r4){for(let z of [front+.446,.963])tube(along(10,u=>sideGlass(f,z,u)),.017,coat)
+ tube(along(36,u=>sideGlass(f,front+.1+u*(rear-front-.103),.47)),.009,silver)}
+ if(niva||golf)for(let z of [A,B])tube(along(36,u=>{let t=u*pi,y=r+.018+(arch+.02)*sin(t),q=z-(arch+.02)*cos(t);return [f*(sideAt(q,y)+.012),y,q]}),.025,vinyl)
+ if(niva)for(let j=0;j<5;j++)tube(along(8,u=>sideGlass(f,rear+.038+j*.023,.24+u*.39)),.009,trim)
+ if(bmw||merc||audi)tube(along(9,u=>sideGlass(f,rear-.17+.07*u,u)),.009,merc?silver:trim)
+ }
+ if(!fica)for(let j=0;j<8;j++){let z=b+.08+(end-b-.16)*j/8;tube(along(14,t=>{let [x,y,q]=skinPoint(z,(t*2-1)*.88);return [x,y+.005,q+.004]}),.0017,graphite)}
+ if(!sedan&&!fica)beam([0,belt+.047,end+.025],[.355,belt+.116,end-.03],.012,trim)
+ badge(['750','FLORIDA','GOLF TAS','230 E','325i','80','4 GTL','NIVA'][bc],-.368,fica?.508:.795,tail+.039,.18,.04)
+ if(audi)for(let j=0;j<4;j++)circle((j-1.5)*.036,.798,tail+.028,.023,.004,silver)
+if(merc||golf||bmw){
+ let rad=merc?.052:.039
+ circle(0,.801,tail+.032,rad,.004,silver)
+ if(merc)for(let j=0;j<3;j++)beam([0,.801,tail+.034],[rad*sin(j*TAU/3),.801+rad*cos(j*TAU/3),tail+.034],.003,silver)
+ else badge(golf?'VW':'BMW',0,.801,tail+.035,.064,.039)
+}
+if(niva){
+ for(let f of [-1,1]){
+ for(let z of [-.32,.47,1.056])beam([f*.59,top-.063,z],[f*.59,top+.085,z],.017,graphite)
+ for(let h of [.033,.105])tube([[f*.59,top+.01,-.43],[f*.59,top+h,-.322],[f*.59,top+h,1.07],[f*.59,top+.01,1.16]],.012,graphite)}
+ for(let j=0;j<9;j++)beam([-.59,top+.043,-.305+j*.17],[.59,top+.043,-.305+j*.17],.012,steel)
+ for(let f of [-1,1])bar(f*.594,.245,-.711,.223,.203,.026,trim)
+}
+if(merc||bmw||audi)for(let f of [-1,1]){
+ let z0=end+.028
+ tube(along(44,t=>{let z=z0+(tail-z0)*t;let [x,y]=upper(z,f*.869);return [x,y+.003,z]}),.003,trim)}
+
+}else if(!vw){
 box(0,.313,-nose+.015,.821,.094,.037,trim)
 for(let j=0;j<3;j++)box(0,.287+j*.024,-nose-.008,.788,.006,.016,graphite)
 let gz=-nose-.052
@@ -330,17 +469,17 @@ oval(f*.519,.359,sign*1.749,.333,.263,.304,coat)
 tube([[f*.689,.432,sign*1.741],[f*.728,.443,sign*1.664],[f*.744,.446,sign*1.562]],.032,silver)}
 for(let x of [-.182,.182])beam([x,.246,1.58],[x,.246,2.024],.026,silver)
 }
-let plateZ=vw?1.922:tail+.049,plateY=vw?.612:.631
+let plateZ=vw?1.922:tail+.049,plateY=pack?(fica?.603:.634):vw?.612:.631
 let rearPlate=badge('BL • '+(317+i*23)+' • AG',0,plateY,plateZ,.409,.106,false,'#e6e6df','#16171a')
 rearPlate.name='plate25';if(vw)rearPlate.rotation.x=-.63
 badge('BL • '+(317+i*23)+' • AG',0,.392,-nose-.139,.409,.104,true,'#e6e6df','#16171a')
 if(!vw){
 beam([-.461,.213,tail-.323],[-.461,.21,tail+.034],.026,steel)
 beam([-.461,.21,tail+.034],[-.461,.21,tail+.036],.02,trim)
-for(let side of [-1,1])box(0,.269,side*(nose-.088),1.31,.107,.102,coat)
+for(let side of [-1,1])box(0,.269,side*(nose-.088),pack?2*width(nose)-.139:1.31,.107,.102,coat)
 for(let d of [-1,1])for(let j=0;j<7;j++)box(d*(.206+j*.032),shoulder(front)-.002,front-.058,.014,.006,.073,graphite).rotation.x=-.128}
 for(let side of [-1,1])for(let sign of [-1,1]){
-if(!vw){
+if(!vw&&!pack){
 let z=nose*side
 tube([[sign*.639,.447,z+side*.025],[sign*.698,.453,z],[sign*.752,.452,z-side*.076]],.031,yugo?trim:silver)
 box(sign*.633,.302,z-side*.108,.113,.124,.074,coat)}
@@ -358,4 +497,4 @@ oval(-.334+f*.152,.944,front+.412,.089,.112,.094,face,driver)}
 consolidate(driver);m.add(driver)
 let sh=shadow.clone();sh.scale.set(w*.443,len*.224,1);sh.position.y=.042;m.add(sh)
 let reflection=new T.Mesh(quad,shine.clone());reflection.visible=false;m.add(reflection)
-S.add(m);return {m,name,len,w,rotors,reflection,classic:true,radius:r,plateY,plateZ,kind:k}}
+S.add(m);return {m,name,len,w,rotors,reflection,classic:true,bc:pack?bc:-1,radius:r,plateY,plateZ,kind:k}}

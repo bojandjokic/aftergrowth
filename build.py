@@ -22,11 +22,17 @@ if key not in items:
                 break
 items['nodes']=json.loads((assets/'nodes.json').read_text())
 order=['shade15', 'shade4', 'rocky_terrain_02_diff', 'shade8', 'asphalt_02_rough', 'shade1', 'rocky_terrain_02_rough', 'aerial_grass_rock_diff', 'shade0', 'aerial_grass_rock_nor_gl', 'shade6', 'shade14', 'shade12', 'kloofendal_48d_partly_cloudy_puresky', 'shade11', 'shade5', 'shade13', 'asphalt_02_diff', 'aerial_grass_rock_rough', 'shade9', 'rocky_terrain_02_nor_gl', 'shade3', 'shade17', 'shade16', 'asphalt_02_nor_gl', 'shade7', 'shade2', 'mesh', 'shade10', 'empty_warehouse_01', 'nodes']
-items={k:items[k] for k in order}
+items={k:items[k] for k in order+['shade'+str(i) for i in range(18,26) if 'shade'+str(i) in items]}
 bundle='const photos23='+json.dumps(items)+';'
+imports=[]
+for id,key in [(2,'c9f4'),(3,'8ba81'),(4,'6d67'),(6,'bf8dd'),(7,'41ac')]+[(8, 'u3_'), (9, 'u14_'), (10, 'u7_'), (11, '85614'), (12, 'u16_'), (13, '9ba27'), (14, 'b8d6'), (15, '54a88'), (16, 'ebfc'), (17, 'u6_'), (18, 'u4_'), (19, 'u5_'), (20, 'u8_'), (21, 'u0_'), (22, 'u1_'), (23, 'u2_'), (24, 'u13_'), (25, 'u17_'), (26, 'u12_'), (27, '479ad'), (28, 'u9_'), (29, 'u18_')]:
+    filename='imported'+str(id)
+    data=(p/'assets/imports'/(key+'.json')).read_text()
+    (src/(filename+'.js')).write_text(('const importedData={};' if not imports else '')+'importedData['+str(id)+']='+data+';')
+    imports.append(filename)
 def build(offline):
     header=read('index.html').replace('<!--UI-->',read('ui.html'))
-    libs=['three.min','design','classics','core','profile','menu','competition','driving','world','sound','camera','effects','optics','photoAssets','photo','finish','atelier','start']
+    libs=['three.min','design','classics',*imports,'imports','core','profile','menu','competition','driving','world','sound','camera','effects','optics','photoAssets','photo','finish','atelier','start']
     intro=read('loading.html')
     if offline:
         intro=intro.replace('assets/apex.webp','data:image/webp;base64,'+base64.b64encode((p/'assets/apex.webp').read_bytes()).decode())
@@ -55,6 +61,6 @@ for key,value in items.items():
     chunk+=line
 parts.append('photoAssets'+str(len(parts)))
 (src/(parts[-1]+'.js')).write_text(chunk)
-for filename in ['index.html','Apex_Unbounded_28.html','Aftergrowth_27.html']:
+for filename in ['index.html','Balkan_Classics.html']:
     (p/filename).write_text(build(False))
-(p/'Apex_Unbounded_28_offline.html').write_text(build(True))
+(p/'Apex_Balkan_Classics.html').write_text(build(True))

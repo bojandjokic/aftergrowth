@@ -1167,7 +1167,7 @@ function streamRoad(anchor){
 function restart(){cancelDistant();last14=-1;bump14=0;skid=slide=splash=boltAge=0;boltAge=10;rumble=-1;stormWait=7;
 for(let group of chunks.values())dispose(group);chunks.clear();anchorLight=-1000
 n=0;s=elapsed=v=steer=0;quick=paused=false;lane=2.2;left=35;charge=1;cp=400;done='';popTime=flash=0;restore11();jets.forEach(j=>j.visible=false);flash=0;orbit=0
-cars.forEach((p,i)=>spawn(p,i,24+i*37));next.textContent='ESC MENU';traceAt=-5;traces.forEach(m=>m.visible=false)}
+rotateBalkan();cars.forEach((p,i)=>spawn(p,i,24+i*37));next.textContent='ESC MENU';traceAt=-5;traces.forEach(m=>m.visible=false)}
 race.onclick=()=>reset20();next.onclick=()=>input('escape',true);reset.onclick=()=>{lane=quick?0:2.2;v=steer=skid=slide=splash=0}
 function input(k,b){
 if(menuOpen){if(b&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){if(k=='arrowright')next20.click();if(k=='arrowleft')prev20.click()}return}
@@ -1306,7 +1306,7 @@ C.lookAt((orbit?car.position.clone():path(s+13,lane,quick)).add(new V(0,1.1,0)))
 C.fov=63+v*.18;C.updateProjectionMatrix()
 place(gate,cp);gate.visible=!replaying&&!photo;position20();startFilm();animateWorld();renderVehicles();effects20()
 for(let p of cars){p.m.visible=!replaying&&p.q>s-90&&p.q<s+345;if(!p.m.visible)continue
-for(let rotor of p.rotors){rotor.visible=true;rotor.rotation.order="YXZ";rotor.rotation.x=-p.q*Math.sign(p.cruise||1)/(p.radius||(p.bike?.332:p.len>6?.456:.349));if(!p.bike&&rotor.position.z<0)rotor.rotation.y=clamp((p.d-p.to)*.04,-.13,.13)*Math.sign(p.cruise||1)}place(p.m,p.q,p.d);if(p.velocity<0)p.m.rotateY(pi);p.m.position.y+=.033;if(p.bike){let bank=bikeBank(0,abs(p.velocity),p.q,false)*Math.sign(p.velocity);p.m.rotateZ(bank);alignShadow(p.m,p,bank)}
+for(let rotor of p.rotors){rotor.visible=true;rotor.rotation.order="YXZ";rotor.rotation.x=-p.q*Math.sign(p.cruise||1)/(p.radius||(p.bike?.332:p.len>6?.456:.349));if(!p.bike&&rotor.position.z<0&&(p!==transport31[1]||rotor.position.z<-4))rotor.rotation.y=clamp((p.d-p.to)*.04,-.13,.13)*Math.sign(p.cruise||1)}place(p.m,p.q,p.d);if(p.velocity<0)p.m.rotateY(pi);p.m.position.y+=.033;if(p.bike){let bank=bikeBank(0,abs(p.velocity),p.q,false)*Math.sign(p.velocity);p.m.rotateZ(bank);alignShadow(p.m,p,bank)}
 p.reflection.material.color.set(p.velocity<0?0xffeead:0xff1836);p.reflection.visible=false}
 let day=clamp(.5+.67*cos(clock*.042+phase),0,1),night=1-day
 if(abs(s-anchorLight)>15){R.shadowMap.needsUpdate=true;let p=path(s+32);sun.target.position.copy(p);sun.position.copy(p).add(new V(-82,87,-54));anchorLight=s}
@@ -1347,6 +1347,19 @@ dash20();motorFrame()}
 const showcase=new T.Scene(),viewCam=new T.PerspectiveCamera(34,1,.03,80)
 let inspect=false,index9=0,az=.94,pitch9=.28,dist9=1,exhibit=null,drag9=null,previousPause=false
 const lineup=[{m:car,name:'Vesper GT'},...cars.filter(c=>c.bike),...cars.filter(c=>!c.bike)]
+const balkanCars=bcSpec.slice(0,-2).map((spec,i)=>importedData[i]?importedCar(i):classic25(20+i))
+const transport31=[importedCar(bcSpec.length-2),importedCar(bcSpec.length-1)]
+for(let heavy of transport31)heavy.classic=false
+cars[4].m.visible=cars[3].m.visible=false
+cars[4]=transport31[0];cars[3]=transport31[1]
+const classicSlots=cars.map((c,i)=>c.classic?i:-1).filter(i=>i>=0)
+const passengerFleet=[...balkanCars,...cars.filter(c=>c.classic&&c.name!=='VW Beetle · raniji model')]
+let nextBalkan=0
+function rotateBalkan(){
+ for(let p of passengerFleet)p.m.visible=false
+ for(let i of classicSlots){cars[i]=passengerFleet[nextBalkan];nextBalkan=(nextBalkan+1)%passengerFleet.length}
+}
+
 let floor9=new T.Mesh(new T.CircleGeometry(29,80),new T.MeshStandardMaterial({color:0x232937,roughness:.46,metalness:.32,envMap:env.texture}))
 floor9.rotation.x=-pi/2;floor9.position.y=-.013;showcase.add(floor9)
 showcase.background=new T.Color(0x0e1420);showcase.fog=new T.FogExp2(0x141c25,.043)
@@ -1364,7 +1377,7 @@ let model=lineup[index9]
 exhibit=model.m.clone();exhibit.visible=true;exhibit.position.set(0,0,0);exhibit.rotation.set(0,0,0)
 exhibit.traverse(p=>{if(p.isSprite||p.name==='driver25')p.visible=false});if(model.reflection)exhibit.children[model.m.children.indexOf(model.reflection)].visible=false
 for(let r of model.rotors||[])exhibit.children[model.m.children.indexOf(r)].visible=true
-showcase.add(exhibit);unitName.textContent=model.name;unitNo.textContent='AFTERGROWTH  /  '+(index9+1)+' OF '+lineup.length;dist9=1}
+showcase.add(exhibit);unitName.textContent=model.name;unitNo.textContent='APEX:UNBOUNDED  /  '+(index9+1)+' OF '+lineup.length;dist9=1}
 function toggle9(){
 inspect=!inspect
 if(inspect){previousPause=paused;paused=true;keys={};if(vol)vol.gain.value=0;panel.style.display='block';for(let el of document.querySelectorAll('aside,section,footer,article,nav,center,#touch,#rainFX'))el.style.visibility='hidden';select9(0)}

@@ -16,6 +16,7 @@ model20.textContent=model.name;class20.textContent='KLASA '+vehicleClass(selecte
 routeLabel.textContent=tab===0?'PRVENSTVO '+(1+profile.cup%3)+' / 03   •   '+(mode?circuits[mode]:districts[origin]):'APEX:UNBOUNDED  /  '+screens[tab].toUpperCase()
 heading20.textContent=tab===0?modes[choice]:model.name
 sub20.textContent=tab===0?introText[choice]:'Motor '+config.lv[0]+'/3   ·   Turbo '+config.lv[1]+'/3   ·   Kočnice '+config.lv[3]+'/3'
+if(model.imported)class20.textContent+='  ·  '+model.credit+'  /  '+model.license
 if(tab===0){
 title20('IZBOR REŽIMA')
 modes.forEach((label,i)=>btn20(label,()=>{choice=i;routeChoice={};setupMode();refresh20()},choice===i,String(i+1).padStart(2,0)))
@@ -23,7 +24,14 @@ if(![1,3,8,10,11].includes(choice)){
 title20('POČETNA ETAPA');let el=document.createElement('select');districts.forEach((d,i)=>el.add(new Option(d,i)));el.value=origin;el.onchange=()=>{origin=Number(el.value);refresh20()};list20.prepend(el);list20.prepend(list20.lastChild)}
 if(choice===8)hint20(read20('ghost'+pilot,null)?'Najbolja vožnja je spremna.':'Prvo završi trku za snimanje duha.')}
 if(tab===1){
-lineup.forEach((m,i)=>btn20(vehicleClass(i)+'　'+m.name,()=>{selected=i;showModel();refresh20()},i===selected,profile.owned.includes(i)?'✓':prices[i]+' €'))
+const vehicleButton=(m,i)=>btn20(vehicleClass(i)+'　'+m.name,()=>{selected=i;showModel();refresh20()},i===selected,profile.owned.includes(i)?'✓':prices[i]+' €')
+for(let [title,ids] of [['RALLY & GTI',[27,28,29,30,37]],['SPORT & GT',[39,40,41,42,43,22]],['KLASICI',[31,32,20,21,33,34,35,36,38,44,45,24,25,26]]]){
+ title20(title+'  /  '+ids.length);for(let i of ids)vehicleButton(lineup[i],i)
+}
+title20('RANIJI MODELI  /  04');vehicleButton(lineup[11],11)
+lineup.slice(18).forEach((m,i)=>{if(!m.imported)vehicleButton(m,i+18)})
+title20('OSTALA VOZILA')
+lineup.slice(0,18).forEach((m,i)=>{if(i!==11)vehicleButton(m,i)})
 if(owned&&!model.classic&&selected!==6&&selected!==17)btn20('Prodaj vozilo',()=>{if(confirm('Prodaj '+model.name+'?'))spend20(-Math.floor(prices[selected]*.65),()=>{profile.owned=profile.owned.filter(i=>i!==selected);selected=profile.pick=6;showModel()})},false,Math.floor(prices[selected]*.65)+' €')
 hint20('Strelice ispod modela menjaju vozilo. Izabrano vozilo voziš u sledećoj trci.')}
 if(tab===2){
@@ -33,10 +41,10 @@ else{
 title20('NADOGRADNJE · TRI NIVOA')
 kitNames.forEach((name,i)=>{let lv=config.lv[i],cost=(lv+1)*[800,650,420,380,320,600][i];let b=btn20(name+' '+lv+'/3',()=>spend20(cost,()=>config.lv[i]++),false,lv===3?'MAX':cost+' €');b.disabled=lv===3})
 hint20('Maks. brzina '+spec[0]+' km/h · ubrzanje '+spec[1]+' m/s²')
-let color=document.createElement('input');color.type='color';color.value=config.color||'#ff7517';color.onchange=()=>{config.color=color.value;save();showModel()};title20('BOJA KAROSERIJE');list20.append(color)
-btn20('Felne',()=>{config.rim=(config.rim+1)%4;save();showModel();refresh20()},false,['Fabričke','Grafit','Bronza','Hrom'][config.rim])
+if(!model.imported||model.paintable){let color=document.createElement('input');color.type='color';color.value=config.color||'#ff7517';color.onchange=()=>{config.color=color.value;save();showModel()};title20('BOJA KAROSERIJE');list20.append(color)
+if(!model.imported||model.rims)btn20('Felne',()=>{config.rim=(config.rim+1)%4;save();showModel();refresh20()},false,['Fabričke','Grafit','Bronza','Hrom'][config.rim])}
 if(!model.classic&&!model.bike&&model.len!==8)btn20('Sportski spojler',()=>{config.wing=!config.wing;save();showModel();refresh20()},config.wing)
-title20('TABLICA');let plate=document.createElement('input');plate.type='text';plate.maxLength=8;plate.value=config.plate;plate.onchange=()=>{config.plate=plate.value.toUpperCase();save();showModel()};list20.append(plate)
+if(!model.imported){title20('TABLICA');let plate=document.createElement('input');plate.type='text';plate.maxLength=8;plate.value=config.plate;plate.onchange=()=>{config.plate=plate.value.toUpperCase();save();showModel()};list20.append(plate)}
 hint20('Klasa S se otključava na Linea RS uz motor i turbo na nivou 3.')}}
 if(tab===3){
 for(let i=0;i<3;i++)btn20('Profil '+(i+1),()=>{pilot=i;write20('active',pilot);profile=load20();selected=profile.pick;choice=0;origin=0;setupMode();quality20();showModel();refresh20()},pilot===i)
@@ -46,6 +54,11 @@ title20('LIČNI REKORDI')
 for(let [key,value] of Object.entries(profile.records))hint20(key+'  /  '+value)
 if(!Object.keys(profile.records).length)hint20('Završi trku ili postavi rekord u kilometraži.')}
 if(tab===4){
+title20('3D MODELI · IZVORI')
+for(let model of [...balkanCars,...transport31].filter(m=>m.imported)){
+if(!model.source){hint20(model.name+' · '+model.credit);continue}const link=document.createElement('a');link.href=model.source;link.textContent=model.name+' · '+model.credit+' · '+model.license;link.target='_blank';link.rel='noopener';link.style.cssText='color:#baff55;display:block;padding:6px';list20.append(link)}
+hint20('BMW E36 Sedan · Quore · CC BY-NC 4.0 · samo za nekomercijalnu upotrebu. https://creativecommons.org/licenses/by-nc/4.0/ · Sketchfab / Objaverse · Prilagođene razmere, materijali i animacija točkova.')
+
 title20('GRAFIKA')
 hint20('Ferrari 458 Italia · vicent091036 · CC BY 4.0 · prilagođena geometrija i materijali. HDRI i teksture · Poly Haven · CC0.')
 for(let [label,url] of [['Model','https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6'],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],['Poly Haven','https://polyhaven.com/']]){let a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener';a.style.cssText='color:#baff55;margin:5px 9px;font-size:12px';list20.append(a)}

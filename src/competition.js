@@ -26,7 +26,7 @@ m.geometry=m.geometry.clone();let a=m.geometry.attributes.color,c=new T.Color(ri
 if(config.wing&&!model.classic&&!model.bike&&model.len!==8){
 for(let f of [-1,1])part(obj,.73*f,1.171,2,.044,.448,.15,black)
 part(obj,0,1.411,2,2.15,.056,.279,0x17171c)}
-if(config.plate){
+if(config.plate&&!model.imported){
 let pl=new T.Mesh(quad,graphic(384,96,g=>{g.fillStyle='#f8e7aa';g.fillRect(0,0,384,96);g.fillStyle='#16223b';g.font='bold 73px monospace';g.textAlign='center';g.fillText(config.plate,192,74,367)}))
 pl.position.set(0,id===17?.49:id===0?.454:model.bike?.744:.595,id===17?2.271:id===0?2.367:model.bike?1.01:model.len/2+.128);pl.scale.setScalar(model.bike?.265:.5);pl.scale.y*=.26;if(model.classic){let tag=obj.getObjectByName('plate25');tag.visible=false;pl.position.copy(tag.position);pl.position.z+=.004;pl.rotation.copy(tag.rotation);pl.scale.copy(tag.scale)}obj.add(pl)}
 }
@@ -105,7 +105,7 @@ if(bike){
 alignShadow(player20,model,lean)
 player20.position.y+=.075*(1-cos(lean))-.024}
 for(let rotor of model.rotors||[]){let obj=player20.children[model.m.children.indexOf(rotor)];obj.rotation.order='YXZ';obj.rotation.x=-s/(model.radius||(bike?.33:model.detail?.358:model.len>6?.456:.349));if(!bike&&rotor.position.z<0)obj.rotation.y=-steer*(model.len>6?.126:.206);obj.visible=true}
-if(model.detail){
+if(model.detail&&!model.imported){
 let wheel23=player20.getObjectByName('steering_wheel')
 wheel23.quaternion.copy(model.m.getObjectByName('steering_wheel').quaternion);wheel23.rotateY(steer*.62)}
 if(!driveId)for(let p of wheels){let node=player20.children[car.children.indexOf(p.parent)];node.rotation.copy(p.parent.rotation);node.children[0].rotation.copy(p.rotation)}

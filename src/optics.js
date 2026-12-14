@@ -129,7 +129,7 @@ R.render(showcase,viewCam)}
 const pad22=new T.MeshBasicMaterial({map:texture(128,128,g=>{
 let c=g.createRadialGradient(64,64,4,64,64,64)
 c.addColorStop(0,'#050506');c.addColorStop(.28,'#050508ee');c.addColorStop(.56,'#05050966');c.addColorStop(1,'#05050800');g.fillStyle=c;g.fillRect(0,0,128,128)}),transparent:true,depthWrite:false})
-for(let model of lineup){
+for(let model of [...lineup,...balkanCars]){
 let axles=model.rotors||wheels.map(w=>w.parent)
 if(model.bike)continue
 for(let axle of axles){
@@ -198,13 +198,14 @@ g.beginPath();g.moveTo(x,128);g.quadraticCurveTo(x+noise22()*12,128-h*.68,x+nois
 
 const halos22=[]
 const glowTex22=texture(96,96,g=>{let r=g.createRadialGradient(48,48,0,48,48,48);r.addColorStop(0,'white');r.addColorStop(.12,'#ffffff99');r.addColorStop(.43,'#ffffff21');r.addColorStop(1,'#ffffff00');g.fillStyle=r;g.fillRect(0,0,96,96)})
-for(let model of cars){
+for(let model of [...cars,...balkanCars]){
 if(model.bike)continue
 for(let front of [false,true])for(let sign of [-1,1]){
 let big=model.len>6
 let glow=new T.Sprite(new T.SpriteMaterial({map:glowTex22,blending:T.AdditiveBlending,color:front?0xfff6dd:0xff2818,depthWrite:false,transparent:true,toneMapped:false}))
 glow.position.set(sign*(big?.925:.69),big?.604:front?.696:.77,(front?-1:1)*(model.len/2+(big?.23:.112)))
 if(model.classic)glow.position.set(sign*(model.kind===3?.605:.558),front?.664:.639,(front?-1:1)*(model.kind===3?1.786:model.len/2-.005))
+if(model.bc>=0){let j=model.bc;glow.position.x=sign*(front?[.486,.55,.561,.546,.56,.548,.474,.58]:[.505,.573,.578,.555,.544,.568,.584,.578])[j];glow.position.y=front?[.57,.636,.672,.681,.65,.636,.694,.705][j]:[.602,.668,.665,.643,.633,.669,.682,.707][j]}
 glow.scale.set(front?1.75:1.31,front?1.24:.74,1)
 glow.userData.front=front
 glow.visible=false

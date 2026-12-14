@@ -1,10 +1,30 @@
-# Apex:Unbounded 2.8
+# Apex:Unbounded 3.1 · Balkan Classics
 
-Za samostalni HTML bez pratećih fajlova pokreni `python3 build.py`. Dobijaš `Apex_Unbounded_28_offline.html`. Za igranje direktno iz raspakovanog projekta Python nije potreban.
+[Deo 1](Balkan31_offline.zip.00) · [Deo 2](Balkan31_offline.zip.01) · [Deo 3](Balkan31_offline.zip.02) · [Deo 4](Balkan31_offline.zip.03) · [Deo 5](Balkan31_offline.zip.04) · [Deo 6](Balkan31_offline.zip.05) · [Galerija](Garaza31.jpg) · [Izvori i licence](CREDITS.md)
 
-![Apex:Unbounded 2.8](assets/apex.webp)
+Za najjednostavnije pokretanje preuzmi ceo projekat preko **Code → Download ZIP**, raspakuj ga i otvori index.html uz foldere src i assets.
 
-Otpakuj ceo projekat i otvori Apex_Unbounded_28.html uz foldere src i assets u desktop browseru sa uključenom WebGL podrškom. Izaberi profil i režim, pokreni vožnju i pritisni W. Ako slika zastajkuje, smanji kvalitet grafike.
+Ako želiš samo jedan HTML, preuzmi svih šest offline delova u isti folder i spoji ih u terminalu.
+
+**macOS / Linux**
+
+```sh
+cat Balkan31_offline.zip.0? > Balkan31_offline.zip
+```
+
+**Windows CMD**
+
+```bat
+copy /b Balkan31_offline.zip.00+Balkan31_offline.zip.01+Balkan31_offline.zip.02+Balkan31_offline.zip.03+Balkan31_offline.zip.04+Balkan31_offline.zip.05 Balkan31_offline.zip
+```
+
+Raspakuj ZIP i otvori Balkan31.html u desktop pregledaču sa WebGL podrškom. Za serversku verziju koristi index.html iz korena repozitorijuma. Za ponovno generisanje samostalne verzije pokreni `python3 build.py`. Izlaz je Apex_Balkan_Classics.html.
+
+U garaži su grupe Rally & GTI, Sport & GT i Klasici. Nova verzija dodaje 20 automobila u odnosu na 3.0. Nagoya City Bus i kamion su u saobraćaju. Raniji modeli su zadržani radi kompatibilnosti sa profilima. Performanse vozila prilagođene su igri.
+
+BMW E36 Sedan ima licencu CC BY-NC 4.0. Za komercijalnu upotrebu proveri prava na sve modele.
+
+![Galerija vozila](Garaza31.jpg)
 
 ## Vožnja
 
@@ -98,4 +118,4 @@ Prerađeni su profili krova, okviri vrata i bočna stakla. Yugo ima šire pravou
 
 Uvodni ekran prikazuje faze učitavanja igre. Kiša koristi prethodni kadar za odraze na asfaltu i GPU za zamućenje u pokretu. Sneg, magla i prašina pojavljuju se postepeno, a udaljene deonice puta pripremaju se tokom više kadrova.
 
-Za pokretanje možeš koristiti i index.html. Stara putanja Aftergrowth_27.html otvara istu igru radi kompatibilnosti.
+Za pokretanje možeš koristiti i index.html.

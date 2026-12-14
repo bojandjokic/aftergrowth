@@ -85,6 +85,7 @@ let contact=shadow.clone();contact.scale.set(.85,.93,1);contact.position.y=.046;
 lineup.push({name:'Ferrari 458 Italia',m,rotors,len:4.53,w:1.94,detail:true})
 types.push('S');prices.push(0)}
 sports23()
+for(let model of balkanCars){lineup.push(model);types.push(bcSpec[model.bc][18]);prices.push(0)}
 
 function driver23(target){
 let root=new T.Group();root.position.set(-.346,0,0);target.add(root)

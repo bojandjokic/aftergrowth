@@ -9,13 +9,13 @@ const kitNames=['Motor','Turbo','Ogibljenje','Kočnice','Gume','Aerodinamika']
 let pilot=0,saveOK=true
 function read20(key,d){try{return JSON.parse(localStorage.getItem(profiles+key))??d}catch{return d}}
 function write20(key,v){try{localStorage.setItem(profiles+key,JSON.stringify(v))}catch{saveOK=false}}
-function load20(){let user=read20(pilot,{name:'Vozač '+(pilot+1),cash:4500,owned:[6],pick:6,parts:{},records:{},wins:0,cup:0,km:0,cuts:[],quality:1,station:0,manual:false,attempts:0});for(let id of [6,7,10,11,14,15,17])if(!user.owned.includes(id))user.owned.push(id);return user}
+function load20(){let user=read20(pilot,{name:'Vozač '+(pilot+1),cash:4500,owned:[6],pick:20,parts:{},records:{},wins:0,cup:0,km:0,cuts:[],quality:1,station:0,manual:false,attempts:0});for(let id of [6,7,10,11,14,15,17,18,19,20,21,22,23,24,25,...Array.from({length:bcSpec.length-10},(_,i)=>26+i)])if(!user.owned.includes(id))user.owned.push(id);return user}
 let profile=load20(),slot=0,tab=0,choice=0,origin=0,selected=profile.pick,driveId=selected,runKey='',length20=0,bestGhost=null,capture=[],lastTape=[],ghostAt=0,recordAt=0,replayTime=0,menuOpen=false,photo=false,replaying=false,paid=false,returnPause=false,menuClock=0,returnToMenu=false,prize=0,perfect=true,driftScore=0,routeChoice={},fight=false,finishReason='',eventHit='',manualGear=1,ratioGear=1,rpm=900,heat=0,brakeTemp=0,wear=[0,0,0,0],lean=0,dive=0,spin20=0,fallTime=0,weatherEvent='',eventClock=-1,signal20='',dirty20=0,accum20=0,profileNotice='',incoming=null,announce20='',alarm20=0,lastChunk=0,gamepadTurn=0,camPitch=.28,camAngle=.52,zoom20=1,camDrag=null,mirrorFrame=0,engineOn=false
 let player20=null,ghost20=null,tires20=[],bodyPaint=null,spoiler20=null,plate20=null
 const tune=id=>profile.parts[id]??(profile.parts[id]={lv:[0,0,0,0,0,0],color:'',rim:0,wing:false,plate:'AG 07'})
 const upgrades=()=>tune(driveId).lv
-function vehicleClass(id){if(lineup[id]?.classic)return id===10?"B":"C";let value=types[id];return id===10&&tune(id).lv[0]===3&&tune(id).lv[1]===3?'S':value}
-function limits(id){let a=tune(id).lv;return [Math.round(([75,79,62,55,52,53,45,47,45,42,56,43,47,44,42,48,49,90][id]+a[0]*2.7+a[5]*1.15)*3.6),Math.round((lineup[id].bike?16:id===0||id===10?15:id===6?11.6:lineup[id].len>6?8:12.4)+a[0]*1.25+a[1]*.7)]}
+function vehicleClass(id){if(id>=18)return types[id];if(lineup[id]?.classic)return id===10?"B":"C";let value=types[id];return id===10&&tune(id).lv[0]===3&&tune(id).lv[1]===3?'S':value}
+function limits(id){let a=tune(id).lv;if(id>=18){let c=bcSpec[id-18];return [Math.round(c[16]+a[0]*9.72+a[5]*4.14),c[17]+a[0]*1.25+a[1]*.7]}return [Math.round(([75,79,62,55,52,53,45,47,45,42,56,43,47,44,42,48,49,90][id]+a[0]*2.7+a[5]*1.15)*3.6),Math.round((lineup[id].bike?16:id===0||id===10?15:id===6?11.6:lineup[id].len>6?8:12.4)+a[0]*1.25+a[1]*.7)]}
 function save(){write20(pilot,profile)}
 function say20(s,d=2.5){announce20=s;alarm20=d}
 function award(value){profile.cash+=value;prize+=value;save()}

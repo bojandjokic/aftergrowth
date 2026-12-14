@@ -5,7 +5,7 @@ if(o.isMesh&&!o.isInstancedMesh&&!o.material.transparent&&!o.material.map&&!o.ma
 return all}
 function shade24(id){
 let key='shade'+id
-if(window.rebake24||!photos23[key])return
+if(id===24||window.rebake24||!photos23[key])return
 let atlas=raw23(key),cursor=0
 for(let o of meshSet24(id)){
 let g=o===shell?o.geometry:o.geometry.clone(),n=g.attributes.position.count
