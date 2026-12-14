@@ -1,8 +1,10 @@
 # Aftergrowth 2.7
 
+Za samostalni HTML bez pratećih fajlova pokreni `python3 build.py`. Dobijaš `Aftergrowth_27_offline.html`. Za igranje direktno iz raspakovanog projekta Python nije potreban.
+
 ![Aftergrowth 2.7](preview.jpg)
 
-Otvori Aftergrowth_27.html u desktop browseru sa uključenom WebGL podrškom. Izaberi profil i režim, pokreni vožnju i pritisni W. Ako slika zastajkuje, smanji kvalitet grafike.
+Otpakuj ceo projekat i otvori Aftergrowth_27.html uz susedni folder src u desktop browseru sa uključenom WebGL podrškom. Izaberi profil i režim, pokreni vožnju i pritisni W. Ako slika zastajkuje, smanji kvalitet grafike.
 
 ## Vožnja
 
@@ -40,7 +42,7 @@ Optički efekti su u src/optics.js. Odraz na putu računa se u odnosu na nagib p
 
 U verziji 2.3 novi profili su počinjali sa modelom Ferrari 458 Italia. Postojeći profili sa iste adrese dobijaju ga besplatno u garaži. Promena imena HTML fajla može promeniti pristup lokalnim snimcima u browseru. Vozač se prikazuje tokom vožnje. Za pregled auta koristi V i prevlačenje mišem. Za odraze u vožnji preporučuje se High. Na sporijem računaru izaberi Medium.
 
-Projekat sadrži originalni model assets/photo/auto.glb. Učitava se prilagođena verzija iz mesh.bin i nodes.json, ugrađena sa teksturama u skriptu photoAssets.js. Za ponovno pakovanje originalnog modela može se koristiti python3 pack.py uz DracoPy i NumPy. Obična izgradnja pomoću python3 build.py ne zahteva dodatne pakete. Ostalih 17 modela nastaje u kodu, a njihovi statični izvozi su u assets. Promene na motociklima uključuju profil pneumatika, šare, oblik rezervoara, poklopac, detalje motora i zadnja svetla.
+Projekat sadrži originalni model assets/photo/auto.glb. Učitava se prilagođena verzija iz mesh.bin i nodes.json, ugrađena sa teksturama u skripte photoAssets*.js. Za ponovno pakovanje originalnog modela može se koristiti python3 pack.py uz DracoPy i NumPy. Obična izgradnja pomoću python3 build.py ne zahteva dodatne pakete. Ostalih 17 modela nastaje u kodu, a njihovi statični izvozi su u assets. Promene na motociklima uključuju profil pneumatika, šare, oblik rezervoara, poklopac, detalje motora i zadnja svetla.
 
 ## Autori i izvori
 

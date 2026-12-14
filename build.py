@@ -5,14 +5,44 @@ src=p/'src'
 assets=p/'assets/photo'
 def read(name):return (src/name).read_text()
 items={f.stem:base64.b64encode(f.read_bytes()).decode() for f in assets.iterdir() if f.suffix in ['.bin','.jpg','.hdr']}
+# A source checkout can also reconstruct the original map from the shipped game.
+key='rocky_terrain_02_nor_gl'
+if key not in items:
+    import hashlib
+    for part in src.glob('photoAssets*.js'):
+        for line in part.read_text().splitlines():
+            if line.startswith('photos23["'+key+'"]='):
+                value=json.loads(line.split('=',1)[1].rstrip(';'))
+                data=base64.b64decode(value,validate=True)
+                digest=hashlib.sha1(b'blob '+str(len(data)).encode()+bytes(1)+data).hexdigest()
+                if digest!='3aadbf51803b1cd9dfec7cadfc70d72df6ea3371':
+                    raise ValueError('Unexpected terrain texture')
+                (assets/(key+'.jpg')).write_bytes(data)
+                items[key]=value
+                break
 items['nodes']=json.loads((assets/'nodes.json').read_text())
+order=['shade15', 'shade4', 'rocky_terrain_02_diff', 'shade8', 'asphalt_02_rough', 'shade1', 'rocky_terrain_02_rough', 'aerial_grass_rock_diff', 'shade0', 'aerial_grass_rock_nor_gl', 'shade6', 'shade14', 'shade12', 'kloofendal_48d_partly_cloudy_puresky', 'shade11', 'shade5', 'shade13', 'asphalt_02_diff', 'aerial_grass_rock_rough', 'shade9', 'rocky_terrain_02_nor_gl', 'shade3', 'shade17', 'shade16', 'asphalt_02_nor_gl', 'shade7', 'shade2', 'mesh', 'shade10', 'empty_warehouse_01', 'nodes']
+items={k:items[k] for k in order}
 bundle='const photos23='+json.dumps(items)+';'
 def build(offline):
     header=read('index.html').replace('<!--UI-->',read('ui.html'))
     libs=['three.min','design','classics','core','profile','menu','competition','driving','world','sound','camera','effects','optics','photoAssets','photo','finish','atelier','start']
     if offline:
         return header+''.join('<script>\n'+(bundle if name=='photoAssets' else read(name+'.js'))+'\n</script>' for name in libs)
+    libs[libs.index('photoAssets'):libs.index('photoAssets')+1]=parts
     return header+''.join('<script src="src/'+name+'.js"></script>\n' for name in libs)
-(src/'photoAssets.js').write_text(bundle)
-(p/'index.html').write_text(build(False))
-(p/'Aftergrowth_27.html').write_text(build(True))
+# Keep the browser data in independently loadable local scripts.
+parts=[]
+chunk='const photos23={};\n'
+for key,value in items.items():
+    line='photos23['+json.dumps(key)+']='+json.dumps(value)+';\n'
+    if len(chunk)+len(line)>9000000:
+        parts.append('photoAssets' if not parts else 'photoAssets'+str(len(parts)))
+        (src/(parts[-1]+'.js')).write_text(chunk)
+        chunk=''
+    chunk+=line
+parts.append('photoAssets'+str(len(parts)))
+(src/(parts[-1]+'.js')).write_text(chunk)
+for filename in ['index.html','Aftergrowth_27.html']:
+    (p/filename).write_text(build(False))
+(p/'Aftergrowth_27_offline.html').write_text(build(True))

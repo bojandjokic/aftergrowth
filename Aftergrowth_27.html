@@ -1,0 +1,87 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Aftergrowth · Horizon Run 20</title>
+<style>
+body{margin:0;background:#141028;color:white;font: bold 13px monospace;overflow:hidden;touch-action:none;user-select:none}canvas{display:block}aside,section,footer,article,nav{position:absolute;z-index:2;text-shadow:0 2px 5px #06051a}aside{left:3%;top:5%;font:italic 1000 26px Arial;letter-spacing:-1px}i{color:#acff55}small{display:block;font:bold 11px monospace;letter-spacing:2px;margin-top:6px}section{right:3%;top:5%;text-align:right}button{color:#fff;background:#100e24da;border:1px solid #ffffff55;padding:11px;font:bold 12px monospace;cursor:pointer}button:hover,button:active{background:#aeff54;color:black}footer{bottom:6%;right:4%;text-align:right}b{font:italic 1000 68px Arial;letter-spacing:-4px}em{display:block;height:6px;background:#aaff55;transform-origin:left}article{left:3%;bottom:5%;background:#0d1228cf;border:1px solid #b8ffff55;border-radius:50%;overflow:hidden}nav{bottom:4%;left:50%;transform:translateX(-50%);background:#080925bb;padding:10px;white-space:nowrap;font-size:11px}center{position:absolute;top:17%;width:100%;font:italic 900 24px Arial;text-shadow:0 2px 8px black;pointer-events:none}#touch{display:none;position:absolute;bottom:2%;width:100%;justify-content:space-between}#touch button{padding:15px}@media(pointer:coarse),(max-width:850px){nav{display:none}#touch{display:flex}footer,article{bottom:70px;zoom:.75}aside{font-size:17px}center{top:23%;font-size:17px}}
+</style>
+<aside>AFTER<i>GROWTH</i><small id=district></small></aside><section><button id="garageBtn">V GARAGE</button><button id=race>1 RESTART</button><button id=next>ESC MENU</button><button id=reset>R</button><small id=statusline></small></section>
+<canvas id="rainFX" style="position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:1"></canvas><center style="z-index:2" id=msg></center><article><canvas id=map width=164 height=164></canvas></article>
+<footer><small id="feedback"></small><small id="repair"></small><br><b id=speed>000</b> KM/H<em id=bar></em><small>SHIFT / BOOST</small></footer>
+<nav>WASD DRIVE · SHIFT BOOST · C VIEW · T RADIO · H PHOTO · P PAUSE · ESC MENU</nav>
+<div id=touch><div><button data-k=a>◀</button><button data-k=d>▶</button></div><div><button data-k=shift>⚡</button><button data-k=s>REV</button><button data-k=w>GO</button></div></div>
+<style>
+:root{--lime:#c0ff59;--dim:#a9b1c6}
+#hub,#finishBox,#photoBar,#info20{position:fixed;z-index:25;font:600 13px Arial,sans-serif;color:white}
+#hub{inset:0;display:grid;grid-template-columns:min(390px,40vw) 1fr;background:linear-gradient(90deg,#0a0e19 0%,#0a0e19ed 26%,transparent 62%);overflow:auto}
+[hidden]{display:none!important}
+#left20{background:#090e19d9;border-right:1px solid #ffffff1d;display:flex;flex-direction:column;min-height:0;padding:4vh 24px 20px;gap:15px}
+#hub h1{font:italic 1000 clamp(23px,2.5vw,34px) Arial;letter-spacing:-1.5px;margin:0}
+#hub small,#finishBox small{color:var(--dim);font:600 10px monospace;letter-spacing:1.6px}
+#hub button,#finishBox button,#photoBar button,#hub select,#hub input{border:1px solid #fff2;border-radius:5px;background:#1a2132;color:white;font:bold 12px Arial;padding:11px;box-sizing:border-box}
+#hub button:hover,#hub button.chosen,#hub .accent,#finishBox .accent{background:var(--lime);color:#111821}
+#hub .tabs{display:flex;gap:4px;flex-wrap:wrap}
+#hub .tabs button{flex:1;padding:9px 6px}
+#list20{overflow:auto;scrollbar-width:thin;flex:1;min-height:142px;padding-right:4px}
+#list20 button,#hub select{width:100%;margin:3px 0;text-align:left}
+#list20 button b{font:700 14px Arial;letter-spacing:0}
+#list20 button span{float:right;font:11px monospace}
+#list20 p,#hub p{line-height:1.47;font-weight:400;color:#c4cde1;margin:6px 0}
+#right20{display:flex;flex-direction:column;padding:5vh 4vw;justify-content:space-between;pointer-events:none;min-height:0}
+#right20 button{pointer-events:auto}
+#right20 h2{font:italic 950 clamp(22px,4.1vw,66px) Arial;letter-spacing:-1.5px;margin:5px 0;text-shadow:0 3px 15px #070b14}
+#hub #launch{padding:16px;font-size:15px;width:100%}
+#hub input[type=color]{padding:0;width:100%;height:36px}
+#hub input[type=text]{width:100%}
+#hub .stat{display:flex;justify-content:space-between;align-items:center;color:var(--lime)}
+#carBox20{display:flex;gap:16px;align-items:center;justify-content:center;text-align:center}
+#carBox20 strong{font:italic 900 22px Arial}
+#info20{left:3%;top:14%;text-shadow:1px 2px 4px #010208;pointer-events:none;font:700 12px monospace;line-height:1.7}
+#finishBox{top:50%;left:50%;transform:translate(-50%,-50%);background:#0c1123f5;padding:26px;border:1px solid #ffffff35;max-width:86vw;width:420px;box-shadow:0 18px 75px #0009}
+#finishBox h2{font:italic 900 30px Arial;color:var(--lime)}
+#photoBar{left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:#0a1024c9;padding:8px}
+#boot20{position:fixed;inset:0;background:#080e19;z-index:50;display:grid;place-content:center;text-align:center;font:italic 1000 6vw Arial;animation:fade20 .5s 1.2s forwards;pointer-events:none}
+#boot20 div{height:4px;background:#c0ff59;transform-origin:left;animation:line20 1.2s ease-in-out}
+@keyframes line20{from{transform:scaleX(.01)}}@keyframes fade20{to{opacity:0;visibility:hidden}}
+@media(max-width:760px){#left20{padding:12px;gap:8px}#hub{grid-template-columns:49vw 1fr}#right20{padding:12px}#hub .tabs button{font-size:10px}#hub p{font-size:11px}#hub .stat{font-size:11px}#list20 button span{float:none;display:block}#carBox20{gap:4px}#carBox20 strong{font-size:14px}#info20{top:23%;font-size:10px}}
+</style>
+<div id=boot20><span>AFTER<i>GROWTH</i></span><div></div><small>HORIZON RUN　 /　 20</small></div>
+<div id=hub hidden>
+<div id=left20>
+<div><h1>AFTER<i>GROWTH</i></h1><small>HORIZON RUN　 /　 2.7</small></div>
+<div class=stat><span id=driver20></span><span id=money20></span></div>
+<div class=tabs id=tabs20></div><div id=list20></div>
+<div><div id=notice20 style="color:#ffcb71;margin-bottom:6px"></div><button id=launch class=accent>START</button></div>
+</div>
+<div id=right20><div><small id=routeLabel></small><h2 id=heading20></h2><div id=sub20></div></div>
+<div id=carBox20><button id=prev20>◀</button><div><strong id=model20></strong><small id=class20></small></div><button id=next20>▶</button></div></div>
+</div>
+<div id=info20 hidden></div><div id=finishBox hidden></div>
+<div id=photoBar hidden><button id=snap20>PNG</button> <button id=return20>ESC · POVRATAK</button> <span id=playInfo></span></div>
+<input id=mp320 type=file accept="audio/*" multiple hidden>
+<style>
+.cab nav{display:none}.cab center{top:24%}
+body.cab #info20{max-width:26%;font-size:10px}
+#hub #list20{scrollbar-color:#647187 #131928}
+#hub #list20 button:disabled{opacity:.58}
+#hub #right20 #prev20,#hub #right20 #next20{font-family:Arial;font-size:17px}
+@media (max-width:800px){#info20{font-size:10px;max-width:36%}section{max-width:52%}section button{font-size:9px;padding:5px}#hub #heading20{font-size:22px}#sub20{font-size:11px}}
+</style>
+<script src="src/three.min.js"></script>
+<script src="src/design.js"></script>
+<script src="src/classics.js"></script>
+<script src="src/core.js"></script>
+<script src="src/profile.js"></script>
+<script src="src/menu.js"></script>
+<script src="src/competition.js"></script>
+<script src="src/driving.js"></script>
+<script src="src/world.js"></script>
+<script src="src/sound.js"></script>
+<script src="src/camera.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/optics.js"></script>
+<script src="src/photoAssets.js"></script>
+<script src="src/photoAssets1.js"></script>
+<script src="src/photoAssets2.js"></script>
+<script src="src/photoAssets3.js"></script>
+<script src="src/photo.js"></script>
+<script src="src/finish.js"></script>
+<script src="src/atelier.js"></script>
+<script src="src/start.js"></script>
