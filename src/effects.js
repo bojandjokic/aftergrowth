@@ -1,14 +1,28 @@
 const breeze20={value:0}
 for(let mat of canopy)mat.onBeforeCompile=shader=>{
 shader.uniforms.breeze=breeze20;shader.vertexShader='uniform float breeze;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=sin(breeze*1.58+instanceMatrix[3].x*.6+uv.y*3.)*.019*uv.y*uv.y;')}
-sea.onBeforeCompile=shader=>{
-shader.uniforms.waveTime=breeze20
-shader.vertexShader='uniform float waveTime;varying vec3 waterPt;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwaterPt=position;transformed.y+=.12*sin(position.z*.3+waveTime);')
-shader.fragmentShader='varying vec3 waterPt;uniform float waveTime;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
-float ripple=sin(waterPt.z*3.4+sin(waterPt.x*.87+waveTime)+waveTime*.7)+.32*sin(waterPt.x*1.9+waveTime);
-float foam=smoothstep(1.24,1.32,ripple);
-outgoingLight+=vec3(.38,.63,.68)*foam+.044*ripple;
-#include <opaque_fragment>`)}
+const river35=sea.clone()
+for(let surface of [sea,river35]){
+ surface.customProgramCacheKey=()=>surface===sea?'coast35':'river35'
+ surface.onBeforeCompile=shader=>{
+ shader.uniforms.waveTime=breeze20
+ shader.vertexShader='uniform float waveTime;varying vec3 waterPt;varying float across;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwaterPt=position;across=uv.x;transformed.y+=.065*sin(position.z*.37+waveTime);')
+ shader.fragmentShader='varying vec3 waterPt;varying float across;uniform float waveTime;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+ vec2 p=waterPt.xz;
+ float t=waveTime;
+ float a=sin(p.x*1.4+p.y*.64+t*1.8+sin(p.y*.54-t));
+ float b=sin(p.y*3.4+p.x*.55+t*2.1+sin(p.x*2.1+t)+a);
+ float fine=sin(p.x*6.1-p.y*8.7+b*2.+t*3.)*.35+.4*b+.25*a;
+ float shore=${surface===sea?'across*162.':'min(across,1.-across)*43.'};
+ vec3 tint=${surface===sea?'mix(vec3(.04,.49,.46),vec3(.012,.097,.197),smoothstep(0.,36.,shore))':'mix(vec3(.17,.36,.23),vec3(.025,.154,.138),smoothstep(0.,12.,shore))'};
+ vec3 eye=normalize(cameraPosition-waterPt);
+ float skyReflect=pow(1.-clamp(abs(eye.y)+fine*.09,0.,1.),3.);
+ float crest=smoothstep(.73,.98,fine);
+ float foam=(1.-smoothstep(1.,4.7,shore+.54*a))*smoothstep(.17,.72,fine+.42*sin(shore*2.+t*1.8+a));
+ vec3 light35=clamp(outgoingLight.ggg*1.9,vec3(.045),vec3(1.35));
+ outgoingLight=(mix(tint*(1.+fine*.31),vec3(.43,.65,.83),skyReflect*.65)+vec3(foam*.58+crest*.38))*light35;
+ #include <opaque_fragment>`)}
+}
 const drain=graphic(256,256,g=>{g.fillStyle='#444853';g.fillRect(0,0,256,256);g.strokeStyle='#101520';g.lineWidth=7;for(let i=0;i<4;i++){g.beginPath();g.arc(128,128,119-i*8,0,TAU);g.stroke()}for(let i=0;i<9;i++){g.beginPath();g.moveTo(72,57+i*18);g.lineTo(184,57+i*18);g.stroke()}},false)
 const coverGeo=new T.CircleGeometry(.5,24);coverGeo.rotateX(-pi/2)
 const stripes20=graphic(256,256,g=>{g.clearRect(0,0,256,256);g.strokeStyle='#090a11a8';for(let j=0;j<5;j++){let x=32+j*48;g.beginPath();g.moveTo(x,0);for(let k=0;k<26;k++){x+=Math.random()*20-10;g.lineTo(x,k*10)}g.stroke()}},false);stripes20.transparent=true;stripes20.depthWrite=false

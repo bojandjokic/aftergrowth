@@ -25,7 +25,7 @@ order=['shade15', 'shade4', 'rocky_terrain_02_diff', 'shade8', 'asphalt_02_rough
 items={k:items[k] for k in order+['shade'+str(i) for i in range(18,26) if 'shade'+str(i) in items]}
 bundle='const photos23='+json.dumps(items)+';'
 imports=[]
-for id,key in [(2,'c9f4'),(3,'8ba81'),(4,'6d67'),(7,'41ac')]+[(8, 'u3_'), (9, 'u14_'), (10, 'u7_'), (11, '85614'), (12, 'u16_'), (13, '9ba27'), (14, 'u13_'), (15, 'u12_'), (16, 'ebfc'), (17, '479ad'), (18, 'u4_'), (19, 'u5_'), (20, 'u8_'), (21, 'u0_'), (22, 'u1_'), (23, 'u2_'), (24, 'u17_'), (25, 'u9_'), (26, 'u18_')]:
+for id,key in [(2,'c9f4'),(3,'8ba81'),(4,'6d67'),(7,'41ac')]+[(8, 'u3_'), (9, 'u14_'), (10, 'u7_'), (11, '85614'), (12, 'u16_'), (13, 'local38p'), (0,'local38f'), (-1,'local38y'), (-2,'local38s'), (14, 'u13_'), (15, 'u12_'), (16, 'ebfc'), (17, '479ad'), (18, 'u4_'), (19, 'u5_'), (20, 'u8_'), (21, 'u0_'), (22, 'u1_'), (23, 'u2_'), (24, 'u17_'), (25, 'u9_'), (26, 'u18_')]:
     filename='imported'+str(id)
     data=(p/'assets/imports'/(key+'.json')).read_text()
     (src/(filename+'.js')).write_text(('const importedData={};' if not imports else '')+'importedData['+str(id)+']='+data+';')

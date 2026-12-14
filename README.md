@@ -1,8 +1,12 @@
-# REVSTRAY:Unbounded 3.4 · Balkan Classics
+# REVSTRAY:Unbounded · Balkan Classics
 
 ![REVSTRAY:Unbounded](REVSTRAY.jpg)
 
 U kokpitu (taster C) analogni instrumenti imaju noćno osvetljenje, a ODO beleži pređeni put. Vozilo zadržava pravac bez upravljanja. Pazi na rupe i vozila iz suprotnog smera. Direktan čeoni sudar izaziva 100% štete. Policija pokušava da te pretekne i blokira put.
+
+U grupi **Klasici** nalaze se Fića Milicija, Stojadin, Yugo 55 prilagođen iz modela Koral 45 i Fiat Punto koji zamenjuje Fiat 126p.
+
+Na svakoj od dve raskrsnice možeš skrenuti levo na prečicu, nastaviti glavnim putem ili skrenuti desno do pumpe. Sve tri rute se spajaju pre sledećeg checkpointa. Na pumpi uspori na najviše 25 km/h i pritisni **F**. U meniju pumpe **T** dodaje 25 sekundi za 1.000 $ u režimima sa odbrojavanjem, **F** pokreće servis za 15 sekundi kada je dostupan, a **Enter** nastavlja vožnju.
 
 Novi profili počinju sa vozilom Ferrari 458 Italia. Postojeći profili zadržavaju svoj izbor.
 
@@ -28,7 +32,7 @@ copy /b REVSTRAY_offline.zip.00+REVSTRAY_offline.zip.01+REVSTRAY_offline.zip.02+
 
 Raspakuj ZIP i otvori REVSTRAY_Unbounded.html u desktop pregledaču sa WebGL podrškom. Za serversku verziju koristi index.html iz korena repozitorijuma. Za ponovno generisanje samostalne verzije pokreni `python3 build.py`. Izlaz je REVSTRAY_Unbounded.html.
 
-U garaži su grupe Rally & GTI, Sport & GT i Klasici. BMW M3 E30 Policija preuzima mesto 24. Na 132 m i 780 m svake etape pazi na poprečni saobraćaj. Uspori pred dvostrukim krivinama i zaobiđi radove na 1116 m. Iznad 200 km/h kreće potera dva presretača. Izdrži 10 sekundi ili će te usporiti. Nova potera počinje tek posle povratka na 200 km/h ili manje i novog prelaska praga. Nagoya City Bus i kamion su u saobraćaju. Raniji modeli su zadržani radi kompatibilnosti sa profilima. Performanse vozila prilagođene su igri.
+U garaži su grupe Rally & GTI, Sport & GT i Klasici. BMW M3 E30 Policija preuzima mesto 24. Na 132 m i 504 m svake etape pazi na poprečni saobraćaj. Uspori pred dvostrukim krivinama i zaobiđi radove na 1116 m. Iznad 200 km/h kreće potera dva presretača. Izdrži 10 sekundi ili će te usporiti. Nova potera počinje tek posle povratka na 200 km/h ili manje i novog prelaska praga. Nagoya City Bus i kamion su u saobraćaju. Raniji modeli su zadržani radi kompatibilnosti sa profilima. Performanse vozila prilagođene su igri.
 
 
 ![Galerija vozila](Sport34.jpg)

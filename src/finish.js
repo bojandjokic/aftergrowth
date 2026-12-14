@@ -5,7 +5,7 @@ if(o.isMesh&&!o.isInstancedMesh&&!o.material.transparent&&!o.material.map&&!o.ma
 return all}
 function shade24(id){
 let key='shade'+id
-if(id===24||window.rebake24||!photos23[key])return
+if([-1,-2,0,13].includes(lineup[id].bc)||id===24||window.rebake24||!photos23[key])return
 let atlas=raw23(key),cursor=0
 for(let o of meshSet24(id)){
 let g=o===shell?o.geometry:o.geometry.clone(),n=g.attributes.position.count
@@ -22,6 +22,28 @@ if(o.material===paint)mat.userData.basePaint=true
 o.material=mat}
 if(cursor!==atlas.length)throw Error('AO count '+id)}
 lineup.forEach((_,id)=>shade24(id))
+// Retain baked occlusion on the original body and move fixed suspension pieces off each hub.
+for(let model of new Set([...lineup,...balkanCars,...cars])){
+ const j=model.bc,r=({3:.322,15:.302,16:.289,17:.34,20:.316})[j]
+ if(!r||!model.imported)continue
+ for(let wheel of model.rotors){
+  for(let mesh of [...wheel.children]){
+   const geo=mesh.geometry.clone(),pos=geo.attributes.position.array,ix=geo.index.array,keep=[]
+   for(let k=0;k<ix.length;k+=3){
+    let a=ix[k]*3,b=ix[k+1]*3,c=ix[k+2]*3
+    const avg=i=>(pos[a+i]+pos[b+i]+pos[c+i])/3
+    if(Math.hypot(avg(1),avg(2))>r*1.045||abs(avg(0))>.163)keep.push(ix[k],ix[k+1],ix[k+2])
+   }
+   wheel.remove(mesh)
+   if(keep.length){if(j===16)mesh.material=new T.MeshLambertMaterial({color:0x191a1b,side:T.DoubleSide});geo.setIndex(keep);mesh.geometry=geo;mesh.position.copy(wheel.position);model.m.add(mesh)}
+  }
+  const side=Math.sign(wheel.position.x)
+  let well=new T.Mesh(new T.CircleGeometry(r*1.106,48),new T.MeshLambertMaterial({color:0x101114,side:T.DoubleSide}))
+  well.rotation.y=side*pi/2;well.position.copy(wheel.position);well.position.x-=side*.025;well.position.y+=.039;model.m.add(well)
+  classicWheel35(wheel,j,r)
+ }
+ model.radius=r
+}
 function copyFinish24(mat){
 let copy=mat.clone()
 copy.onBeforeCompile=mat.onBeforeCompile;copy.customProgramCacheKey=mat.customProgramCacheKey

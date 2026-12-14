@@ -13,6 +13,8 @@ Sketchfab / Objaverse · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0
 
 ## Additional user-supplied models
 
+Zastava 750 Milicija, Zastava 101 Stojadin, Fiat Punto and Yugo Koral 45 (adapted as Yugo 55). These supplied assets are separate from the CC BY list above. The Fiat 126p credit above applies to earlier builds.
+
 - Lamborghini Countach 1989 · u0_
 - Moskvič 412 · u12_
 - Nissan Skyline GT-R R34 · u13_

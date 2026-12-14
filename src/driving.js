@@ -62,8 +62,8 @@ function incident(q){let stage=Math.floor(q/1200),z=stage20(q)
 return (['WORKS','DEER','DUST','ROCKS','FLOOD','BREAKDOWN','SNOW','FOG','OUTAGE','BRIDGE','CLOSED','JAM','TRAIN','ICE','DEER','ROCKS'])[z]}
 function hazardAt(q){
 let u=mod(q,1200),ev=incident(q)
-if(abs(u-327)>10||!['WORKS','DEER','BREAKDOWN','ROCKS','CLOSED'].includes(ev))return null
-return {d:ev==='DEER'?sin(clock*.86)*7:ev==='ROCKS'?-5:5.8}}
+if(abs(u-327)>10||!['WORKS','BREAKDOWN','ROCKS','CLOSED'].includes(ev))return null
+return {d:ev==='ROCKS'?-5:5.8}}
 function worldTick(dt){
 alarm20-=dt;let u=mod(s,1200),area=stage20(s),reason=incident(s)
 weatherEvent=u>=205&&u<665?reason:''
@@ -72,11 +72,11 @@ if(area===2&&u>710)weatherEvent='DUST'
 if(area===3&&u>720)weatherEvent='FOG'
 if(area===6&&u>840)weatherEvent='ICE'
 let H=hazardAt(s),stamp=Math.floor(s/1200)
-if(H&&abs(lane-H.d)<(reason==='DEER'?1.7:2.75)&&eventHit!==stamp){
+if(!quick&&H&&abs(lane-H.d)<2.75&&eventHit!==stamp){
 eventHit=stamp;damage=min(100,damage+Math.round(v*.29));v*=.52;say20('PREPREKA · USPORI')}
-if((reason==='TRAIN'||reason==='BRIDGE')&&u>=316&&u<321&&crossingClosed()){
+if(!quick&&(reason==='TRAIN'||reason==='BRIDGE')&&u>=316&&u<321&&crossingClosed()){
 s=stamp*1200+316;v=0;say20('SAČEKAJ PROLAZ',.6)}
-if(weatherEvent==='FLOOD')v*=1-dt*.17
+if(!quick&&weatherEvent==='FLOOD')v*=1-dt*.17
 if(damage>dirty20){perfect=false;let hit=damage-dirty20;wear[mod(Math.floor(s),4)]=min(100,wear[mod(Math.floor(s),4)]+hit*.86)
 if(hit>21&&abs(steer)>.63&&!fallTime){fallTime=1.55;v*=.43}}
 dirty20=damage
@@ -87,14 +87,14 @@ if(keys.j||keys.k){let goal=mod(area+(keys.j?1:3),16)
 if(goal!==routeChoice[idx]){routeChoice[idx]=goal;for(let [q,m] of chunks)if(q>=idx*1200){dispose(m);chunks.delete(q)}}}}
 if(elapsed>=recordAt){capture.push([+elapsed.toFixed(2),+s.toFixed(2),+lane.toFixed(2),+quick,+v.toFixed(1),+steer.toFixed(2),+clock.toFixed(2),+wet.toFixed(2),+lean.toFixed(4),driveYaw??heading(s,quick)]);recordAt+=.1;if(capture.length>12000)capture.splice(0,500)}
 
-if(quick&&!profile.cuts.includes(area)){profile.cuts.push(area);award(250);say20('PREČICA  +250 €')}
+if(quick===true&&!profile.cuts.includes(area)){profile.cuts.push(area);award(250);say20('PREČICA  +250 $')}
 raceAI(dt)}
 function crossingClosed(){return mod(clock,15)<6.5}
 function dash20(){
 let u=mod(s,1200),scene=stage20(s)
 district.textContent=districts[scene].toUpperCase()+' · '+miles20()
 statusline.textContent=modes[choice].toUpperCase()+'   '+(length20?Math.min(100,s/length20*100).toFixed(0)+'%':'')+(fight?'   P'+rank20:'')
-info20.innerHTML=(profile.manual?'M':'A')+ratioGear+'　'+Math.round(rpm)+' RPM　'+Math.round(heat+27)+'°C　'+Math.round(brakeTemp)+'% BRAKES<br>'+wear.map((w,i)=>['FL','FR','RL','RR'][i]+' '+Math.round(100-w)+'%').join('　')+'<br>'+prize+' €　'+(choice===7?'DRIFT '+Math.floor(driftScore)+'/1500':stations[profile.station]||'')+'<br><i>'+(alarm20>0?announce20:weatherEvent)+'</i>'
+info20.innerHTML=(profile.manual?'M':'A')+ratioGear+'　'+Math.round(rpm)+' RPM　'+Math.round(heat+27)+'°C　'+Math.round(brakeTemp)+'% BRAKES<br>'+wear.map((w,i)=>['FL','FR','RL','RR'][i]+' '+Math.round(100-w)+'%').join('　')+'<br>'+prize+' $　'+(choice===7?'DRIFT '+Math.floor(driftScore)+'/1500':stations[profile.station]||'')+'<br><i>'+(alarm20>0?announce20:weatherEvent)+'</i>'
 if(!n)msg.innerHTML='W / ↑　 START　 <i>'+(hasClock()?'35 s':modes[choice])+'</i>'
 else if(!hasClock()&&!paused&&!done)msg.innerHTML='<i>'+elapsed.toFixed(1)+' s</i>　'+(fight?'P'+rank20:choice===8&&bestGhost?'PB '+bestGhost.time.toFixed(1):'')
 if(n&&u>938&&!mode&&[0,2,4,5,6,7].includes(choice)&&!paused)msg.innerHTML+='<small>J · '+districts[(scene+1)%16]+'　 K · '+districts[(scene+3)%16]+'<br>→ '+districts[stage20(s+1200-u+.1)]+'</small>'

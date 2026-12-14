@@ -65,7 +65,7 @@ function checkpoint20(){
 let complete=cp%1200===0
 if(hasClock())left+=16
 award(100+(complete?1000+(perfect?500:0):0))
-pop='CP '+(1+mod(cp/400-1,3))+'/3  '+(hasClock()?'+16 s':'')+'  +'+(complete?perfect?1600:1100:100)+' €';popTime=2
+pop='CP '+(1+mod(cp/400-1,3))+'/3  '+(hasClock()?'+16 s':'')+'  +'+(complete?perfect?1600:1100:100)+' $';popTime=2
 if(complete)perfect=true
 cp+=400
 if(length20&&s>=length20){done='CILJ';v=0;return}
@@ -75,10 +75,10 @@ if(paid||replaying)return;paid=true
 let win=done==='CILJ'&&(!fight||rank20===1)&&(choice!==7||driftScore>=1500)&&(choice!==8||!bestGhost||elapsed<bestGhost.time)
 let score=length20?elapsed:s,old=profile.records[runKey],pb=(!length20||done==='CILJ')&&(!old||(length20?score<parseFloat(old):score>parseFloat(old)))
 if(pb){profile.records[runKey]=score.toFixed(2)+(length20?' s':' m');if(old)award(750)}
-if(win){profile.wins++;award(2500);if(choice===1){profile.cup++;if(profile.cup%3===0){award(15000);finishReason='PEHAR · +15.000 €'}}}
+if(win){profile.wins++;award(2500);if(choice===1){profile.cup++;if(profile.cup%3===0){award(15000);finishReason='PEHAR · +15.000 $'}}}
 if(choice===8&&win)write20('ghost'+pilot,{roster34:true,roster33:true,id:driveId,time:elapsed,data:capture})
 lastTape=capture.slice();save()
-finishBox.hidden=false;finishBox.innerHTML='<small>'+modes[choice]+'　 /　 '+miles20()+'</small><h2>'+(win?'POBEDA':done)+'</h2><p>'+elapsed.toFixed(2)+' s　 '+(fight?rank20+'. mesto　':'')+'+'+prize+' €</p><p>'+(finishReason|| (choice===7?'Drift '+Math.floor(driftScore)+'/1500':pb?'Lični rekord':'Završena vožnja'))+'</p><button id="again20" class=accent>PONOVI</button> <button id="back20">MENI</button> <button id="rep20">REPLAY</button>'
+finishBox.hidden=false;finishBox.innerHTML='<small>'+modes[choice]+'　 /　 '+miles20()+'</small><h2>'+(win?'POBEDA':done)+'</h2><p>'+elapsed.toFixed(2)+' s　 '+(fight?rank20+'. mesto　':'')+'+'+prize+' $</p><p>'+(finishReason|| (choice===7?'Drift '+Math.floor(driftScore)+'/1500':pb?'Lični rekord':'Završena vožnja'))+'</p><button id="again20" class=accent>PONOVI</button> <button id="back20">MENI</button> <button id="rep20">REPLAY</button>'
 again20.onclick=()=>{finishBox.hidden=true;reset20()};back20.onclick=openHub;rep20.onclick=beginReplay}
 function sample20(data,time){
 if(!data?.length)return null
@@ -92,7 +92,7 @@ if(lastTape.length<2)return
 finishBox.hidden=true;replaying=true;photoBar.hidden=false;visibleHUD(false);replayTime=lastTape[0][0];orbit=1;keys={}
 }
 function updateReplay(dt){
-replayTime+=dt;let a=sample20(lastTape,replayTime);s=a[1];lane=a[2];quick=!!a[3];driveYaw=a[9]??heading(s,quick);v=a[4];steer=a[5];clock=a[6];wet=a[7];lean=lineup[driveId].bike?(a[8]??bikeBank(steer,v,s,quick)):steer*.075
+replayTime+=dt;let a=sample20(lastTape,replayTime);s=a[1];lane=a[2];quick=a[3]===2?2:!!a[3];driveYaw=a[9]??heading(s,quick);v=a[4];steer=a[5];clock=a[6];wet=a[7];lean=lineup[driveId].bike?(a[8]??bikeBank(steer,v,s,quick)):steer*.075
 playInfo.textContent='REPLAY · '+replayTime.toFixed(1)+' s · C kamera'
 if(replayTime>=lastTape.at(-1)[0])exitCamera()}
 function renderVehicles(){
@@ -104,14 +104,14 @@ player20.rotateX(dive);player20.rotateZ(lean+(fallTime?Math.PI*2*fallTime/1.55:0
 if(bike){
 alignShadow(player20,model,lean)
 player20.position.y+=.075*(1-cos(lean))-.024}
-for(let rotor of model.rotors||[]){let obj=player20.children[model.m.children.indexOf(rotor)];obj.rotation.order='YXZ';obj.rotation.x=-s/(model.radius||(bike?.33:model.detail?.358:model.len>6?.456:.349));if(!bike&&rotor.position.z<0)obj.rotation.y=-steer*(model.len>6?.126:.206);obj.visible=true}
+for(let rotor of model.rotors||[]){let obj=player20.children[model.m.children.indexOf(rotor)];obj.rotation.order='YXZ';obj.rotation.x=-s/(model.radius||(bike?.33:model.detail?.358:model.len>6?.456:.349));if(!bike&&rotor.position.z<0)obj.rotation.y=replaying?-steer*.19:-steering35;obj.visible=true}
 if(model.detail&&!model.imported){
 let wheel23=player20.getObjectByName('steering_wheel')
 wheel23.quaternion.copy(model.m.getObjectByName('steering_wheel').quaternion);wheel23.rotateY(steer*.62)}
 if(!driveId)for(let p of wheels){let node=player20.children[car.children.indexOf(p.parent)];node.rotation.copy(p.parent.rotation);node.children[0].rotation.copy(p.rotation)}
 for(let r of rivals){r.m.visible=!r.out&&!replaying&&abs(s-r.q)<210;if(r.m.visible){place(r.m,r.q,r.d);r.m.position.y+=.05;if(r===rivals[2])r.m.rotateZ(bikeBank(0,r.speed,r.q,false))}}
 let g=sample20(bestGhost?.data,elapsed);ghost20.visible=!!g&&elapsed<bestGhost.time&&abs(g[1]-s)<230&&!replaying
-if(ghost20.visible){place(ghost20,g[1],g[2],!!g[3]);ghost20.position.y+=.08;if(lineup[bestGhost.id]?.bike)ghost20.rotateZ(g[8]??bikeBank(g[5],g[4],g[1],!!g[3]))}
+if(ghost20.visible){place(ghost20,g[1],g[2],g[3]===2?2:!!g[3]);ghost20.position.y+=.08;if(lineup[bestGhost.id]?.bike)ghost20.rotateZ(g[8]??bikeBank(g[5],g[4],g[1],g[3]===2?2:!!g[3]))}
 }
 
 function alignShadow(obj,model,bank){

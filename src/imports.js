@@ -1,5 +1,5 @@
 function importedCar(j){
-const source=importedData[j],spec=bcSpec[j],m=new T.Group(),rotors=[],textures={},raw=Uint8Array.from(atob(source.raw),ch=>ch.charCodeAt(0)).buffer
+const source=importedData[j],spec=j===-1?[source.name,3.49,1.55,2.18,.27,.85,1.39,0xc62822]:j===-2?[source.name,3.84,1.59]:bcSpec[j],m=new T.Group(),rotors=[],textures={},raw=Uint8Array.from(atob(source.raw),ch=>ch.charCodeAt(0)).buffer
 for(let pos of source.axes){let pivot=new T.Group();pivot.position.fromArray(pos);rotors.push(pivot);m.add(pivot)}
 for(let [id,data] of Object.entries(source.tex)){
  let t=new T.TextureLoader().load('data:image/jpeg;base64,'+data);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;textures[id]=t}
@@ -20,6 +20,12 @@ for(let [part,style,tex,color,count,ni,po,no,uo,io] of source.parts){
  const obj=new T.Mesh(geo,mat);obj.name=style==='paint'?'body':part&&metal?'rim_'+part:style
  ;(part?rotors[part-1]:m).add(obj)
 }
+if(j===-1){
+ let badge=new T.Mesh(quad,graphic(384,72,g=>{
+  g.fillStyle='#131619';g.fillRect(0,0,384,72);g.fillStyle='#e2e4e7';g.font='italic bold 63px Arial';g.fillText('YUGO 55',21,60)
+ }))
+ badge.position.set(.402,.8,1.678);badge.scale.set(.235,.044,1);m.add(badge)
+}
 let len=spec[1],w=spec[2],sh=shadow.clone();sh.scale.set(w*.443,len*.224,1);sh.position.y=.036;m.add(sh)
 let reflection=new T.Mesh(quad,shine.clone());reflection.visible=false;m.add(reflection)
 m.visible=false;S.add(m)
@@ -39,4 +45,29 @@ function patrolKit(model){
   lamp.name='beacon'+side;lamp.scale.set(.49,.108,.235);lamp.position.set(side*.25,1.435,.12);model.m.add(lamp)
  }
  return model
+}
+
+function classicWheel35(root,j,r){
+ const depth={3:.096,15:.088,16:.092,17:.109,20:.098}[j],rim=j===17?.73:j===16?.64:.608
+ const side=Math.sign(root.position.x)
+ root.position.y=r
+ const rubber=new T.MeshStandardMaterial({color:0x222327,roughness:.84}),alloy=new T.MeshStandardMaterial({color:0xbcc2c5,metalness:.76,roughness:.24,envMap:env.texture})
+ function turn(profile,mat){
+  let g=new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x*r,y*depth)),56)
+  g.rotateZ(-pi/2);let m=new T.Mesh(g,mat);m.castShadow=true;root.add(m);return m
+ }
+ let edge=[[rim,-.87],[.77,-1],[.86,-.985],[.955,-.9],[.99,-.78]]
+ for(let y of [-.52,-.17,.17,.52])edge.push([1,y-.038],[.977,y-.026],[.977,y+.026],[1,y+.038])
+ turn([...edge,[.99,.78],[.955,.9],[.86,.985],[.77,1],[rim,.87],[rim,-.87]],rubber)
+ turn([[0,-.74],[rim,-.74],[rim+.012,-.91],[rim+.03,-.9],[rim+.03,.9],[rim+.012,.91],[rim,.74],[0,.74]],alloy)
+ for(let a of [.71,.86])turn([[a-.009,.976],[a,1.012],[a+.009,.977]],rubber).rotation.y=side<0?pi:0
+ let count=j===17?10:j===16?6:14
+ function studs(n,rad,w,h,x,color){
+  let g=new T.SphereGeometry(1,10,6),m=new T.MeshStandardMaterial({color,metalness:.45,roughness:.32,envMap:env.texture})
+  for(let i=0;i<n;i++){let a=i*TAU/n,p=new T.Mesh(g,m);p.position.set(x*depth*side,rad*r*cos(a),rad*r*sin(a));p.scale.set(.012,w*r,h*r);p.rotation.x=a;root.add(p)}
+ }
+ studs(count,rim*.755,j===17?.129:.073,j===16?.138:.064,.74,0x14181c)
+ studs(1,0,j===20?.36:.24,j===20?.36:.24,.805,j===3?0x323b40:0xb9bec1)
+ studs(j===16||j===15?4:5,.18,.034,.034,.932,0x555960)
+ consolidate(root)
 }
