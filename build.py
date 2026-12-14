@@ -35,7 +35,7 @@ def build(offline):
     libs=['three.min','design','classics',*imports,'imports','core','profile','menu','competition','driving','world','pursuit','sound','camera','effects','optics','photoAssets','photo','finish','atelier','start']
     intro=read('loading.html')
     if offline:
-        intro=intro.replace('assets/apex.webp','data:image/webp;base64,'+base64.b64encode((p/'assets/apex.webp').read_bytes()).decode())
+        intro=intro.replace('assets/revstray.webp','data:image/webp;base64,'+base64.b64encode((p/'assets/revstray.webp').read_bytes()).decode())
     else:
         libs[libs.index('photoAssets'):libs.index('photoAssets')+1]=parts
     stages={'three.min':(4,'POKRETANJE'),'core':(16,'VOZILA'),'profile':(38,'PROFIL VOZAČA'),'world':(46,'STAZE'),'photoAssets':(55,'TEKSTURE'),'photoAssets1':(64,'TEKSTURE'),'photoAssets2':(72,'GEOMETRIJA'),'photoAssets3':(81,'OSVETLJENJE'),'photo':(90,'MATERIJALI'),'start':(96,'GARAŽA')}
@@ -63,4 +63,4 @@ parts.append('photoAssets'+str(len(parts)))
 (src/(parts[-1]+'.js')).write_text(chunk)
 for filename in ['index.html','Balkan_Classics.html']:
     (p/filename).write_text(build(False))
-(p/'Apex_Balkan_Classics.html').write_text(build(True))
+(p/'REVSTRAY_Unbounded.html').write_text(build(True))

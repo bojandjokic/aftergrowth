@@ -1,8 +1,8 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Apex:Unbounded</title>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>REVSTRAY:Unbounded</title>
 <style>
 body{margin:0;background:#141028;color:white;font: bold 13px monospace;overflow:hidden;touch-action:none;user-select:none}canvas{display:block}aside,section,footer,article,nav{position:absolute;z-index:2;text-shadow:0 2px 5px #06051a}aside{left:3%;top:5%;font:italic 1000 26px Arial;letter-spacing:-1px}i{color:#acff55}small{display:block;font:bold 11px monospace;letter-spacing:2px;margin-top:6px}section{right:3%;top:5%;text-align:right}button{color:#fff;background:#100e24da;border:1px solid #ffffff55;padding:11px;font:bold 12px monospace;cursor:pointer}button:hover,button:active{background:#aeff54;color:black}footer{bottom:6%;right:4%;text-align:right}b{font:italic 1000 68px Arial;letter-spacing:-4px}em{display:block;height:6px;background:#aaff55;transform-origin:left}article{left:3%;bottom:5%;background:#0d1228cf;border:1px solid #b8ffff55;border-radius:50%;overflow:hidden}nav{bottom:4%;left:50%;transform:translateX(-50%);background:#080925bb;padding:10px;white-space:nowrap;font-size:11px}center{position:absolute;top:17%;width:100%;font:italic 900 24px Arial;text-shadow:0 2px 8px black;pointer-events:none}#touch{display:none;position:absolute;bottom:2%;width:100%;justify-content:space-between}#touch button{padding:15px}@media(pointer:coarse),(max-width:850px){nav{display:none}#touch{display:flex}footer,article{bottom:70px;zoom:.75}aside{font-size:17px}center{top:23%;font-size:17px}}
 </style>
-<aside>APEX<i>:UNBOUNDED</i><small id=district></small></aside><section><button id="garageBtn">V GARAGE</button><button id=race>1 RESTART</button><button id=next>ESC MENU</button><button id=reset>R</button><small id=statusline></small></section>
+<aside>REVSTRAY<i>:Unbounded</i><small id=district></small></aside><section><button id="garageBtn">V GARAGE</button><button id=race>1 RESTART</button><button id=next>ESC MENU</button><button id=reset>R</button><small id=statusline></small></section>
 <canvas id="rainFX" style="position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:1"></canvas><center style="z-index:2" id=msg></center><article><canvas id=map width=164 height=164></canvas></article>
 <footer><small id="feedback"></small><small id="repair"></small><br><b id=speed>000</b> KM/H<em id=bar></em><small>SHIFT / BOOST</small></footer>
 <nav>WASD DRIVE · SHIFT BOOST · C VIEW · T RADIO · H PHOTO · P PAUSE · ESC MENU</nav>
@@ -39,10 +39,10 @@ body{margin:0;background:#141028;color:white;font: bold 13px monospace;overflow:
 #photoBar{left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:#0a1024c9;padding:8px}
 @keyframes line20{from{transform:scaleX(.01)}}@keyframes fade20{to{opacity:0;visibility:hidden}}
 @media(max-width:760px){#left20{padding:12px;gap:8px}#hub{grid-template-columns:49vw 1fr}#right20{padding:12px}#hub .tabs button{font-size:10px}#hub p{font-size:11px}#hub .stat{font-size:11px}#list20 button span{float:none;display:block}#carBox20{gap:4px}#carBox20 strong{font-size:14px}#info20{top:23%;font-size:10px}}
-</style>
+#hub h1{font-size:clamp(17px,2.1vw,28px);line-height:1;letter-spacing:-.05em}#hub h1 i{color:#c0ff59}</style>
 <div id=hub hidden>
 <div id=left20>
-<div><h1>APEX<i>:UNBOUNDED</i></h1><small>BALKAN CLASSICS　 /　 3.4</small></div>
+<div><h1>REVSTRAY<i>:Unbounded</i></h1><small>BALKAN CLASSICS　 /　 3.4</small></div>
 <div class=stat><span id=driver20></span><span id=money20></span></div>
 <div class=tabs id=tabs20></div><div id=list20></div>
 <div><div id=notice20 style="color:#ffcb71;margin-bottom:6px"></div><button id=launch class=accent>START</button></div>
@@ -84,15 +84,13 @@ body.cab #info20{max-width:26%;font-size:10px}
 @media(prefers-reduced-motion:reduce){#apx img,#apxFlag{animation:none}#apx{transition:none}}
 </style>
 <div id="apx">
-<img alt="" fetchpriority="high" src="assets/apex.webp">
-<div id="apxLogo" aria-label="Apex:Unbounded">
-<svg viewBox="0 0 512 122" aria-hidden="true"><g transform="translate(27 3) skewX(-13)" fill="white" fill-rule="evenodd">
-<path d="M0 108 43 0H94L133 108H94L88 89H45L37 108ZM54 63H80L68 26Z"/>
-<path d="M138 108V0H227Q251 0 251 22V54Q251 79 227 79H175V108ZM175 27V52H211Q217 52 217 46V33Q217 27 211 27Z"/>
-<path d="M258 0H359V27H295V41H347V66H295V81H359V108H258Z"/>
-<path d="M363 0H407L428 30L449 0H490L448 53L490 108H446L425 78L403 108H361L405 53Z"/>
-</g></svg>
-<strong>:UNBOUNDED</strong></div>
+<img alt="" fetchpriority="high" src="assets/revstray.webp">
+<div id="apxLogo" aria-label="REVSTRAY:Unbounded">
+<svg viewBox="0 0 580 157" aria-hidden="true">
+<g transform="translate(32 0) skewX(-13)" font-family="Arial,sans-serif" font-weight="1000" letter-spacing="-5">
+<text fill="white" stroke="white" stroke-width="3" font-size="105" x="0" y="83" textLength="544" lengthAdjust="spacingAndGlyphs">REVSTRAY</text>
+<text fill="#c0ff59" font-size="76" x="0" y="149" textLength="544" lengthAdjust="spacingAndGlyphs">:Unbounded</text>
+</g></svg></div>
 <div id="apxFoot"><div><span id="apxFlag"></span><span id="apxState" role="status">POKRETANJE</span><span id="apxNum">0%</span></div><progress aria-label="Učitavanje" max="100" value="0"></progress></div></div>
 <script>
 window.apexStep=(()=> {
