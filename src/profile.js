@@ -83,3 +83,5 @@ capture=[];recordAt=0;bestGhost=choice===8?ghost34():null;ghostAt=0;clock=0;phas
 makePlayer();resetOpponents();renderVehicles()
 profile.attempts++;save();setStation(profile.station)
 }
+
+window.addEventListener("pagehide",()=>{if(profile)save()})

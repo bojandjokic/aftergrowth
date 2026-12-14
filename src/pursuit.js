@@ -34,7 +34,7 @@ function trigger32(){
  if(v<=200/3.6){c.armed=true;return}
  if(!c.armed)return
  c.armed=false;c.time=10
- c.units.forEach((p,i)=>{p.gap=32+17*i;p.d=i?-5:5;p.speed=54-i*2})
+ c.units.forEach((p,i)=>{p.gap=32+17*i;p.d=i?-5:5;p.block=0;p.pass=i?-1:1;p.speed=54-i*2})
 }
 function stop32(caught){
  chase32.time=0
@@ -48,13 +48,28 @@ function pursuit32(dt){
  c.time=max(0,c.time-dt)
  if(c.time<1e-8)return stop32(false)
  for(let [i,p] of c.units.entries()){
-  p.speed=min(64-i,p.speed+dt*4)
-  p.gap=max(3.6,p.gap+dt*(v*(quick?1.16:1)-p.speed))
-  p.d+=clamp(lane-p.d,-dt*6,dt*6)
-  if(p.gap<=4.3&&abs(p.d-lane)<1.65)return stop32(true)
+  const width=quick?3:7.65,clear=((lineup[driveId].w||2)+p.model.w)/2+.65
+  const lead=-p.gap,side=lane>0?-1:1
+  if(lead<-8)p.pass=abs(p.d-lane)>clear?Math.sign(p.d-lane):side
+  const blocking=lead>=10
+  const target=blocking?lane:clamp(lane+p.pass*(clear+1),-width,width)
+  const shift=clamp(target-p.d,-dt*5,dt*5)
+  p.d=clamp(p.d+shift,-width,width)
+  const pace=v*(quick?1.16:1)
+  p.speed=min(67-i*2,p.speed+dt*6)
+  if(blocking)p.speed=min(p.speed,max(0,pace+(14-lead)*1.6))
+  p.gap+=dt*(pace-p.speed)
+  if(lead<0&&abs(lane-p.d)<clear){
+   p.gap=max(8,p.gap)
+   p.pass=side
+  }
+  if(p.gap<=-9&&abs(p.d-lane)<1.45)p.block=(p.block||0)+dt
+  else p.block=0
+  if(p.block>.65)return stop32(true)
   let q=s-p.gap/clamp(path(s+1,lane,quick).distanceTo(path(s,lane,quick)),.7,1.5)
   p.m.visible=true
   place(p.m,q,clamp(p.d,quick?-3:-8,quick?3:8),quick)
+  p.m.rotation.y-=shift/max(.001,dt)*.034
   for(let side of [-1,1])p.m.getObjectByName('beacon'+side).visible=sin(c.time*24+i)*side>0
   for(let w of p.wheels)w.rotation.x-=p.speed*dt/p.model.radius
  }
@@ -80,7 +95,7 @@ function roadTick32(dt){
 function roadHud32(){
  if(chase32.time&&!done&&!replaying){
   let p=chase32.units[0]
-  feedback.textContent='🚨 '+chase32.time.toFixed(1)+' s · '+Math.ceil(p.gap)+' m   '+feedback.textContent
+  feedback.textContent='🚨 '+chase32.time.toFixed(1)+' s · '+(p.gap<0?'ISPRED ':'')+Math.ceil(abs(p.gap))+' m   '+feedback.textContent
   feedback.style.color=sin(clock*14)>0?'#ff7284':'#77ceff'
  }
 }

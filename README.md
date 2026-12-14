@@ -2,6 +2,8 @@
 
 ![REVSTRAY:Unbounded](REVSTRAY.jpg)
 
+U kokpitu (taster C) analogni instrumenti imaju noćno osvetljenje, a ODO beleži pređeni put. Vozilo zadržava pravac bez upravljanja. Pazi na rupe i vozila iz suprotnog smera. Direktan čeoni sudar izaziva 100% štete. Policija pokušava da te pretekne i blokira put.
+
 Novi profili počinju sa vozilom Ferrari 458 Italia. Postojeći profili zadržavaju svoj izbor.
 
 U verziji 3.4 ispravljene su ose rotacije i geometrija točkova u grupi Sport & GT. Oba modela Bube, Mercedes 300 CE i BMW E36 Sedan su uklonjeni. Stari profili prelaze na Golf II ako je izabrano uklonjeno vozilo.

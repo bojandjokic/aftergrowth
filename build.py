@@ -44,7 +44,7 @@ def build(offline):
         n,label=stages.get(name,('',''))
         tag=f'<script type="application/apex" data-step="{n}" data-label="{label}"'
         if offline:
-            result.append(tag+'>\n'+(bundle if name=='photoAssets' else read(name+'.js'))+'\n</script>')
+            result.append(tag+'>\n'+(bundle if name=='photoAssets' else read(name+'.js').replace('assets/cockpit.webp','data:image/webp;base64,'+base64.b64encode((p/'assets/cockpit.webp').read_bytes()).decode()) if name=='camera' else read(name+'.js'))+'\n</script>')
         else:
             result.append(tag+' data-url="src/'+name+'.js"></script>')
     result.append('<script>'+read('loader.js')+'</script>')

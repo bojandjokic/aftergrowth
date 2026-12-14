@@ -85,8 +85,8 @@ let idx=stamp+1
 if(routeChoice[idx]===undefined){routeChoice[idx]=mod(area+1,16);incoming=0}
 if(keys.j||keys.k){let goal=mod(area+(keys.j?1:3),16)
 if(goal!==routeChoice[idx]){routeChoice[idx]=goal;for(let [q,m] of chunks)if(q>=idx*1200){dispose(m);chunks.delete(q)}}}}
-if(elapsed>=recordAt){capture.push([+elapsed.toFixed(2),+s.toFixed(2),+lane.toFixed(2),+quick,+v.toFixed(1),+steer.toFixed(2),+clock.toFixed(2),+wet.toFixed(2),+lean.toFixed(4)]);recordAt+=.1;if(capture.length>12000)capture.splice(0,500)}
-profile.km+=v*dt/1000
+if(elapsed>=recordAt){capture.push([+elapsed.toFixed(2),+s.toFixed(2),+lane.toFixed(2),+quick,+v.toFixed(1),+steer.toFixed(2),+clock.toFixed(2),+wet.toFixed(2),+lean.toFixed(4),driveYaw??heading(s,quick)]);recordAt+=.1;if(capture.length>12000)capture.splice(0,500)}
+
 if(quick&&!profile.cuts.includes(area)){profile.cuts.push(area);award(250);say20('PREČICA  +250 €')}
 raceAI(dt)}
 function crossingClosed(){return mod(clock,15)<6.5}

@@ -92,7 +92,7 @@ if(lastTape.length<2)return
 finishBox.hidden=true;replaying=true;photoBar.hidden=false;visibleHUD(false);replayTime=lastTape[0][0];orbit=1;keys={}
 }
 function updateReplay(dt){
-replayTime+=dt;let a=sample20(lastTape,replayTime);s=a[1];lane=a[2];quick=!!a[3];v=a[4];steer=a[5];clock=a[6];wet=a[7];lean=lineup[driveId].bike?(a[8]??bikeBank(steer,v,s,quick)):steer*.075
+replayTime+=dt;let a=sample20(lastTape,replayTime);s=a[1];lane=a[2];quick=!!a[3];driveYaw=a[9]??heading(s,quick);v=a[4];steer=a[5];clock=a[6];wet=a[7];lean=lineup[driveId].bike?(a[8]??bikeBank(steer,v,s,quick)):steer*.075
 playInfo.textContent='REPLAY · '+replayTime.toFixed(1)+' s · C kamera'
 if(replayTime>=lastTape.at(-1)[0])exitCamera()}
 function renderVehicles(){
