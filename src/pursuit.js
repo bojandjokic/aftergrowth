@@ -1,0 +1,99 @@
+// Cross streets share the road's lateral axis. Keep the approaches clear.
+function junction32(q,add){
+ for(let side of [-1,1]){
+  add(q,side*33,-.34,49,.67,10,0x383d43)
+  for(let z of [-4.7,4.7]){
+   let pos=path(q,side*33),yaw=heading(q)
+   box(pos.x+sin(yaw)*z,pos.y+.01,pos.z+cos(yaw)*z,48,.03,.15,0xffffff,lit,yaw)
+  }
+  for(let d=12;d<56;d+=5)add(q,d*side,.018,2.7,.03,.13,0xffcf46)
+  add(q-7,side*10,1.7,.14,3.4,.14,0x494f57)
+  add(q-7,side*10,3,1.4,1.4,.14,0xffb403,neon)
+  add(q-7.12,side*10,3,.23,1.1,.1,0x111622)
+  add(q-7.12,side*10,3,1.1,.23,.1,0x111622)
+  for(let j=0;j<8;j++)add(q-7,side*(j+1),.034,.58,.034,1.8,0xeeeeee)
+ }
+}
+const chase32={time:0,armed:true,units:[],cross:[]}
+function actor32(id){
+ let model=lineup[id],m=copy20(id);m.visible=false;S.add(m)
+ return {m,model,wheels:model.rotors.map(w=>m.children[model.m.children.indexOf(w)])}
+}
+function resetRoad32(){
+ let c=chase32
+ if(!c.units.length){
+  c.units=[actor32(24),actor32(24)]
+  c.cross=[26,20,27,30].map(actor32)
+ }
+ c.time=0;c.armed=true
+ for(let a of [...c.units,...c.cross])a.m.visible=false
+}
+function trigger32(){
+ let c=chase32
+ if(c.time)return
+ if(v<=200/3.6){c.armed=true;return}
+ if(!c.armed)return
+ c.armed=false;c.time=10
+ c.units.forEach((p,i)=>{p.gap=32+17*i;p.d=i?-5:5;p.speed=54-i*2})
+}
+function stop32(caught){
+ chase32.time=0
+ for(let p of chase32.units)p.m.visible=false
+ if(caught)v*=.55
+ pop=caught?'PRESRETNUT':'POTERA ZAVRŠENA';popTime=1.8
+}
+function pursuit32(dt){
+ let c=chase32
+ if(!c.time)return
+ c.time=max(0,c.time-dt)
+ if(c.time<1e-8)return stop32(false)
+ for(let [i,p] of c.units.entries()){
+  p.speed=min(64-i,p.speed+dt*4)
+  p.gap=max(3.6,p.gap+dt*(v*(quick?1.16:1)-p.speed))
+  p.d+=clamp(lane-p.d,-dt*6,dt*6)
+  if(p.gap<=4.3&&abs(p.d-lane)<1.65)return stop32(true)
+  let q=s-p.gap/clamp(path(s+1,lane,quick).distanceTo(path(s,lane,quick)),.7,1.5)
+  p.m.visible=true
+  place(p.m,q,clamp(p.d,quick?-3:-8,quick?3:8),quick)
+  for(let side of [-1,1])p.m.getObjectByName('beacon'+side).visible=sin(c.time*24+i)*side>0
+  for(let w of p.wheels)w.rotation.x-=p.speed*dt/p.model.radius
+ }
+}
+function roadTick32(dt){
+ pursuit32(dt)
+ let u=mod(s,1200),q=s-u+(u<450?132:780)
+ if(u>1113&&u<1119&&lane*(stage20(s)%2?1:-1)>4.33-(lineup[driveId].w||2)/2&&!cool&&v>1){let speed=v;crash(["RADOVI",lane,0]);v=speed*.4}
+ for(let [i,p] of chase32.cross.entries()){
+  let dir=i%2?1:-1,offset=dir*2.2
+  let d=dir*(mod(elapsed*15+i*25+q*.31,100)-50)
+  p.m.visible=abs(s-q)<300&&abs(d)<48
+  if(!p.m.visible)continue
+  let yaw=heading(q)
+  p.m.position.copy(path(q,d));p.m.position.x+=sin(yaw)*offset;p.m.position.z+=cos(yaw)*offset
+  p.m.rotation.set(0,yaw-dir*pi/2,0)
+  for(let w of p.wheels)w.rotation.x-=15*dt/p.model.radius
+  if(!cool&&abs(s-q+offset)<(lineup[driveId].len||4.5)/2+p.model.w/2&&abs(lane-d)<p.model.len/2+(lineup[driveId].w||2)/2){
+   let before=v;v=hypot(v,15)*.72;crash(['RASKRSNICA',d,0]);v=before*.41
+  }
+ }
+}
+function roadHud32(){
+ if(chase32.time&&!done&&!replaying){
+  let p=chase32.units[0]
+  feedback.textContent='🚨 '+chase32.time.toFixed(1)+' s · '+Math.ceil(p.gap)+' m   '+feedback.textContent
+  feedback.style.color=sin(clock*14)>0?'#ff7284':'#77ceff'
+ }
+}
+function works32(q,add){
+ const side=stage20(q)%2?1:-1
+ for(let j=0;j<5;j++){
+  const d=side*(8-j*.85)
+  add(q-14+j*3,d,.4,.56,.85,.56,0xff570c,lit,cone)
+  add(q-14+j*3,d,.42,.31,.12,.31,0xffffff,neon)
+ }
+ for(let x=0;x<8;x++)add(q,side*(4.6+x*.54),.74,.54,.66,.24,x%2?0xf64918:0xffefd2,neon)
+ for(let d of [5,8]){
+  add(q,side*d,.6,.17,1.2,.25,0x282934)
+  add(q,side*d,1.29,.26,.23,.26,0xffad13,neon)
+ }
+}

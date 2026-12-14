@@ -139,6 +139,9 @@ function base(q){
 let L=loops[mode],f=L?q*TAU/L:0,r=L/TAU+38*sin(3*f)+18*sin(5*f)
 let u=mod(q,1200),z=zone(q)
 let twist=u>112&&u<448?Math.sin((u-112)*TAU/336)**3*[9,14,16,19,14,13][z]:0
+// Smooth, alternating double bends with continuous entry and exit tangents.
+if(u>204&&u<404)twist+=18*sin((u-204)*TAU/200)**3
+if(u>844&&u<1044)twist-=15*sin((u-844)*TAU/200)**3
 let lift=u>402&&u<748?sin(pi*(u-402)/346)**2*[11,17,20,25,16,18][z]:0
 if(u>198&&u<454)lift-=sin(pi*(u-198)/256)**2*[8,12,14,16,10,11][z];r+=twist
 return new V(L?r*cos(f):55*sin(q/114)+19*sin(q/53)+30*sin(q/301)+twist,12*sin(q*pi/300)+4*sin(q*pi/150)+6*sin(q*pi/600)+lift,L?-r*sin(f):-q)}
@@ -252,6 +255,9 @@ function add(q,d,y,w,h,l,color,m=lit,geo=cube,cut=false){if(d<0&&bulge(q)>0)cut=
 for(let q=start;q<end;q+=12){
 yield;
 let r=mod(q,1200),fork=r>432&&r<768,tunnel=r>=864&&r<1020&&(id==3||id==0||id==4)
+if(r===1116)works32(q,add)
+if(r===132||r===780)junction32(q,add)
+if(abs(r-132)<=24||abs(r-780)<=24)continue
 if(r==84||r==396||r==816||r==1140){
 let ix=[84,396,816,1140].indexOf(r),side=id>=4?-1:ix%2?-1:1
 let art=posters[mod(id+ix,4)],center=path(q,side*(id==0?14.1:16.5)),theta=heading(q)-side*.68
@@ -1070,6 +1076,11 @@ if(damage>=100){done='WRECKED';v=0}
 return
 }}}
 function warning14(){
+if(mod(s,1200)>1000&&mod(s,1200)<1116)return '⚠ RADOVI · DRŽI '+(stage20(s)%2?'LEVO':'DESNO')
+for(let [at,label] of [[132,'RASKRSNICA'],[204,'OŠTRA S-KRIVINA'],[780,'RASKRSNICA'],[844,'OŠTRA S-KRIVINA']]){
+ let gap=at-mod(s,1200)
+ if(gap>=0&&gap<125)return '⚠ '+label+' · '+Math.ceil(gap)+' m'
+}
 let start=Math.floor(s/120)*120
 let p=holes14(start).concat(holes14(start+120)).find(p=>p.cut===quick&&p.q>s+2&&p.q-s<116)
 let a=path(s,lane,quick),b=path(s+10,lane,quick),grade=Math.round((b.y-a.y)*100/hypot(b.x-a.x,b.z-a.z))
@@ -1164,7 +1175,7 @@ function streamRoad(anchor){
   if(advanceSegment(distantJob,1.15))distantJob=null
  }
 }
-function restart(){cancelDistant();last14=-1;bump14=0;skid=slide=splash=boltAge=0;boltAge=10;rumble=-1;stormWait=7;
+function restart(){resetRoad32();cancelDistant();last14=-1;bump14=0;skid=slide=splash=boltAge=0;boltAge=10;rumble=-1;stormWait=7;
 for(let group of chunks.values())dispose(group);chunks.clear();anchorLight=-1000
 n=0;s=elapsed=v=steer=0;quick=paused=false;lane=2.2;left=35;charge=1;cp=400;done='';popTime=flash=0;restore11();jets.forEach(j=>j.visible=false);flash=0;orbit=0
 rotateBalkan();cars.forEach((p,i)=>spawn(p,i,24+i*37));next.textContent='ESC MENU';traceAt=-5;traces.forEach(m=>m.visible=false)}
@@ -1196,7 +1207,7 @@ if(!n||done)return
 elapsed+=dt;if(hasClock())left-=dt;if(hasClock()&&left<=0){done='TIME UP';left=0;v=0;return}
 let old=s
 charge=clamp(charge+dt*(boost?-.29:.07),0,1)
-let loss20=power20(dt,gas,stop,boost)
+let loss20=power20(dt,gas,stop,boost);trigger32()
 if(damage>=100){done="WRECKED";v=0;return}
 let turn=+(keys.d||keys.arrowright||0)- +(keys.a||keys.arrowleft||0)
 turn=clamp(turn+gamepadTurn,-1,1);traction(dt);steer+=(turn-steer)*dt*(10-wet*4)*(1-.79*skid)
@@ -1213,7 +1224,7 @@ p.q+=dt*p.velocity;p.cool-=dt
 if(p.q<s-55||p.q>s+730)spawn(p,i,s+480+i*13)
 if(p.cool<=0&&abs(p.q-s)<p.len/2+(lineup[driveId].len||4.5)*.46&&abs(p.d-lane+(quick?bulge(s):0))<(lineup[driveId].w||2.16)*.5+p.w/2){let before=v;v=abs(v-p.velocity)*.63;crash(['TRAFFIC',p.d,0]);v=before*.49;p.cool=2}
 }
-impact14(old);if(done)return;
+roadTick32(dt);impact14(old);if(done)return;
 worldTick(dt);if(s>=cp&&!done)checkpoint20()
 wheels.forEach((p,i)=>{p.rotation.x-=v*dt/.405;if(i%2==0)p.parent.rotation.y=-steer*.22})
 jets.forEach(j=>{j.visible=!!boost;j.scale.z=1.7});red.color.set(stop?0xffaaaa:0xff1635)}
@@ -1343,17 +1354,17 @@ district.textContent=names[zone(s)]+' · '+(s/1000).toFixed(2)+' KM'
 statusline.textContent=(mode?'LAP '+min(2,1+Math.floor(s/loops[mode]))+'/2 · ':'')+(wet>.4?'RAIN':'DRY')+' · '+(night>.6?'NIGHT':'DAY')
 msg.innerHTML=paused?'PAUSED · P':done?done+' · 1 RESTART':!n?'W / ↑  START　<i>35 s</i>':'<span style="background:#12162ecd;padding:7px;color:'+(left<9?'#ff6860':'#d4ff81')+'">'+left.toFixed(1)+' s</span><small>CP '+(1+Math.floor(u/400))+'/3 · '+Math.ceil(cp-s)+' m</small><small>'+(popTime>0?pop:u>343&&u<486?'← KEEP LEFT FOR SHORTCUT':quick?'SHORTCUT':'')+'</small>'
 speed.textContent=Math.round(v*3.6);bar.style.transform='scaleX('+charge+')';feedback.textContent=flash>0?impact:skid>.105?'⚠  AQUAPLANING':warning14();feedback.style.color='#ffcd51';repair.textContent='DAMAGE '+damage+'% · GARAGE '+Math.ceil(1200-mod(s,1200))+' m'
-dash20();motorFrame()}
+dash20();roadHud32();motorFrame()}
 const showcase=new T.Scene(),viewCam=new T.PerspectiveCamera(34,1,.03,80)
 let inspect=false,index9=0,az=.94,pitch9=.28,dist9=1,exhibit=null,drag9=null,previousPause=false
 const lineup=[{m:car,name:'Vesper GT'},...cars.filter(c=>c.bike),...cars.filter(c=>!c.bike)]
-const balkanCars=bcSpec.slice(0,-2).map((spec,i)=>importedData[i]?importedCar(i):classic25(20+i))
+const balkanCars=bcSpec.slice(0,-2).map((spec,i)=>i===6?patrolKit(importedCar(i)):importedData[i]?importedCar(i):classic25(20+i))
 const transport31=[importedCar(bcSpec.length-2),importedCar(bcSpec.length-1)]
 for(let heavy of transport31)heavy.classic=false
 cars[4].m.visible=cars[3].m.visible=false
 cars[4]=transport31[0];cars[3]=transport31[1]
 const classicSlots=cars.map((c,i)=>c.classic?i:-1).filter(i=>i>=0)
-const passengerFleet=[...balkanCars,...cars.filter(c=>c.classic&&c.name!=='VW Beetle · raniji model')]
+const passengerFleet=[...balkanCars.filter(m=>m.bc!==6),...cars.filter(c=>c.classic&&c.name!=='VW Beetle · raniji model')]
 let nextBalkan=0
 function rotateBalkan(){
  for(let p of passengerFleet)p.m.visible=false

@@ -1,6 +1,6 @@
-# Apex:Unbounded 3.1 · Balkan Classics
+# Apex:Unbounded 3.2 · Balkan Classics
 
-[Deo 1](Balkan31_offline.zip.00) · [Deo 2](Balkan31_offline.zip.01) · [Deo 3](Balkan31_offline.zip.02) · [Deo 4](Balkan31_offline.zip.03) · [Deo 5](Balkan31_offline.zip.04) · [Deo 6](Balkan31_offline.zip.05) · [Galerija](Garaza31.jpg) · [Izvori i licence](CREDITS.md)
+[Deo 1](Balkan32_offline.zip.00) · [Deo 2](Balkan32_offline.zip.01) · [Deo 3](Balkan32_offline.zip.02) · [Deo 4](Balkan32_offline.zip.03) · [Deo 5](Balkan32_offline.zip.04) · [Deo 6](Balkan32_offline.zip.05) · [Galerija](Garaza31.jpg) · [Izvori i licence](CREDITS.md)
 
 Za najjednostavnije pokretanje preuzmi ceo projekat preko **Code → Download ZIP**, raspakuj ga i otvori index.html uz foldere src i assets.
 
@@ -9,18 +9,18 @@ Ako želiš samo jedan HTML, preuzmi svih šest offline delova u isti folder i s
 **macOS / Linux**
 
 ```sh
-cat Balkan31_offline.zip.0? > Balkan31_offline.zip
+cat Balkan32_offline.zip.0? > Balkan32_offline.zip
 ```
 
 **Windows CMD**
 
 ```bat
-copy /b Balkan31_offline.zip.00+Balkan31_offline.zip.01+Balkan31_offline.zip.02+Balkan31_offline.zip.03+Balkan31_offline.zip.04+Balkan31_offline.zip.05 Balkan31_offline.zip
+copy /b Balkan32_offline.zip.00+Balkan32_offline.zip.01+Balkan32_offline.zip.02+Balkan32_offline.zip.03+Balkan32_offline.zip.04+Balkan32_offline.zip.05 Balkan32_offline.zip
 ```
 
-Raspakuj ZIP i otvori Balkan31.html u desktop pregledaču sa WebGL podrškom. Za serversku verziju koristi index.html iz korena repozitorijuma. Za ponovno generisanje samostalne verzije pokreni `python3 build.py`. Izlaz je Apex_Balkan_Classics.html.
+Raspakuj ZIP i otvori Balkan32.html u desktop pregledaču sa WebGL podrškom. Za serversku verziju koristi index.html iz korena repozitorijuma. Za ponovno generisanje samostalne verzije pokreni `python3 build.py`. Izlaz je Apex_Balkan_Classics.html.
 
-U garaži su grupe Rally & GTI, Sport & GT i Klasici. Nova verzija dodaje 20 automobila u odnosu na 3.0. Nagoya City Bus i kamion su u saobraćaju. Raniji modeli su zadržani radi kompatibilnosti sa profilima. Performanse vozila prilagođene su igri.
+U garaži su grupe Rally & GTI, Sport & GT i Klasici. BMW M3 E30 Policija preuzima mesto 24. Na 132 m i 780 m svake etape pazi na poprečni saobraćaj. Uspori pred dvostrukim krivinama i zaobiđi radove na 1116 m. Iznad 200 km/h kreće potera dva presretača. Izdrži 10 sekundi ili će te usporiti. Nova potera počinje tek posle povratka na 200 km/h ili manje i novog prelaska praga. Nagoya City Bus i kamion su u saobraćaju. Raniji modeli su zadržani radi kompatibilnosti sa profilima. Performanse vozila prilagođene su igri.
 
 BMW E36 Sedan ima licencu CC BY-NC 4.0. Za komercijalnu upotrebu proveri prava na sve modele.
 

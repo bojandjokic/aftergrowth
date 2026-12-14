@@ -10,7 +10,6 @@ Sketchfab / Objaverse · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0
 - [Mercedes Benz 300d w123](https://sketchfab.com/3d-models/mercedes-benz-300d-w123-8ba814a14e2e41dab69f127bdbf222d8) — lazercar (https://sketchfab.com/lazercar) · 8ba81
 - [Fiat 126p](https://sketchfab.com/3d-models/fiat-126p-9ba27f991d0d45ef96180483ea03f34c) — Victorine Dauwe (https://sketchfab.com/Victorine) · 9ba27
 - [VW Beetle](https://sketchfab.com/3d-models/vw-beetle-b8d6c9706f0746628cdf184d268c0e56) — AlessioPassera (https://sketchfab.com/AlessioPassera) · b8d6
-- [Renault 4L](https://sketchfab.com/3d-models/renault-4l-bf8dd7b8eae54f2c9c40d8dfedaf79bb) — emm (https://sketchfab.com/edemaistre) · bf8dd
 - [VW Golf 2](https://sketchfab.com/3d-models/vw-golf-2-c9f47e2e291241d2a490adab1d1ca921) — Teofels (https://sketchfab.com/teofels) · c9f4
 - [Opel Kadett E](https://sketchfab.com/3d-models/opel-kadett-e-ebfcbe8a80464f2aa65fb19c90070647) — poormancantaffordto3dmodels (https://sketchfab.com/poormancantaffordto3dmodels) · ebfc
 
@@ -49,3 +48,4 @@ Adapted for driving, including ground removal, scaling and wheel animation.
 - Nagoya City Bus · u9_
 
 The optional original BMW GLB is split for transfer. Run `cat assets/imports/6d67.glb.0? > 6d67.glb` to restore it. No assembly is needed to play.
+Police car adapted from BMW M3 E30 by Artem P (CC BY 4.0, linked above). Added livery, light bar and handling changes.

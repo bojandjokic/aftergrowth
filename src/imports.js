@@ -25,3 +25,18 @@ let reflection=new T.Mesh(quad,shine.clone());reflection.visible=false;m.add(ref
 m.visible=false;S.add(m)
 return {m,rotors,reflection,name:source.name,classic:true,detail:true,imported:true,bc:j,len,w,radius:source.axes[0][1],credit:source.author.split(' (')[0],source:source.source,license:source.license.split(" (")[0],paintable:source.parts.some(x=>x[1]==="paint"),rims:source.parts.some(x=>x[0]&&["metal","steel","bronze"].includes(x[1]))}
 }
+// Reuse the M3 mesh and preserve saved vehicle indices.
+importedData[6]={...importedData[4],name:bcSpec[6][0]}
+function patrolKit(model){
+ const label=graphic(512,96,g=>{
+  g.fillStyle='#112955';g.fillRect(0,0,512,96)
+  g.fillStyle='white';g.font='bold italic 78px Arial';g.textAlign='center';g.fillText('POLICIJA',256,76)
+ })
+ for(let side of [-1,1]){
+  let stripe=new T.Mesh(quad,label)
+  stripe.position.set(side*.86,.72,0);stripe.rotation.y=side*pi/2;stripe.scale.set(1.78,.29,1);model.m.add(stripe)
+  let lamp=new T.Mesh(cube,new T.MeshBasicMaterial({color:side<0?0x126aff:0xff142f}))
+  lamp.name='beacon'+side;lamp.scale.set(.49,.108,.235);lamp.position.set(side*.25,1.435,.12);model.m.add(lamp)
+ }
+ return model
+}
