@@ -31,8 +31,8 @@ let pl=new T.Mesh(quad,graphic(384,96,g=>{g.fillStyle='#f8e7aa';g.fillRect(0,0,3
 pl.position.set(0,id===17?.49:id===0?.454:model.bike?.744:.595,id===17?2.271:id===0?2.367:model.bike?1.01:model.len/2+.128);pl.scale.setScalar(model.bike?.265:.5);pl.scale.y*=.26;if(model.classic){let tag=obj.getObjectByName('plate25');tag.visible=false;pl.position.copy(tag.position);pl.position.z+=.004;pl.rotation.copy(tag.rotation);pl.scale.copy(tag.scale)}obj.add(pl)}
 }
 function makePlayer(){
-if(player20)S.remove(player20)
-player20=copy20(driveId);applyLook(player20,driveId);if(driveId===17)driver23(player20);S.add(player20)
+if(player20){reset40();S.remove(player20)}
+player20=copy20(driveId);applyLook(player20,driveId);if(driveId===17)driver23(player20);S.add(player20);bind40()
 car.visible=false
 if(ghost20)S.remove(ghost20)
 ghost20=copy20(bestGhost?.id??driveId);ghost20.traverse(m=>{if(m.isSprite)m.visible=false;else if(m.isMesh)m.material=new T.MeshBasicMaterial({color:0x83edff,transparent:true,opacity:.16,depthWrite:false})});ghost20.visible=false;S.add(ghost20)
@@ -49,7 +49,7 @@ for(let [i,r] of rivals.entries()){
 if(r.out)continue
 r.speed+=(r.target+2*sin(elapsed*.51+i)-r.speed)*dt*.44
 r.q+=r.speed*dt/max(.75,path(r.q+1).distanceTo(path(r.q)));r.hit-=dt
-if(!quick&&r.hit<=0&&abs(s-r.q)<3.8&&abs(lane-r.d)<1.7){r.hit=1.6;damage=min(100,damage+3);v*=.8;r.speed*=.87;slide+=lane>r.d?2:-2;impact='KONTAKT −3%';flash=1}
+if(!quick&&r.hit<=0&&abs(s-r.q)<3.8&&abs(lane-r.d)<1.7){r.hit=1.6;damage=min(100,damage+3);dent40(["RIVAL",r.d],3);v*=.8;r.speed*=.87;slide+=lane>r.d?2:-2;impact='KONTAKT −3%';flash=1}
 }
 rank20=1+rivals.filter(r=>!r.out&&r.q>s).length
 if(choice===3&&lap20<3){
@@ -109,6 +109,7 @@ if(model.detail&&!model.imported){
 let wheel23=player20.getObjectByName('steering_wheel')
 wheel23.quaternion.copy(model.m.getObjectByName('steering_wheel').quaternion);wheel23.rotateY(steer*.62)}
 if(!driveId)for(let p of wheels){let node=player20.children[car.children.indexOf(p.parent)];node.rotation.copy(p.parent.rotation);node.children[0].rotation.copy(p.rotation)}
+wheels40();player20.updateMatrixWorld(true)
 for(let r of rivals){r.m.visible=!r.out&&!replaying&&abs(s-r.q)<210;if(r.m.visible){place(r.m,r.q,r.d);r.m.position.y+=.05;if(r===rivals[2])r.m.rotateZ(bikeBank(0,r.speed,r.q,false))}}
 let g=sample20(bestGhost?.data,elapsed);ghost20.visible=!!g&&elapsed<bestGhost.time&&abs(g[1]-s)<230&&!replaying
 if(ghost20.visible){place(ghost20,g[1],g[2],g[3]===2?2:!!g[3]);ghost20.position.y+=.08;if(lineup[bestGhost.id]?.bike)ghost20.rotateZ(g[8]??bikeBank(g[5],g[4],g[1],g[3]===2?2:!!g[3]))}

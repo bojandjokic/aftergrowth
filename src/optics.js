@@ -43,7 +43,7 @@ vec4 proj=project22*vec4(surfacePoint22,1.);
 vec2 coord=proj.xy/max(.001,proj.w)*.5+.5;
 float rim=smoothstep(0.,.045,min(min(coord.x,1.-coord.x),min(coord.y,1.-coord.y)));
 float dist=distance(cameraPosition,surfacePoint22);
-vec2 shift=vec2(micro*.014,stain*.045+micro*.067);
+vec2 shift=vec2(micro*.008,stain*.022+micro*.032);
 vec3 reflected=texture2D(reflection22,coord+shift).rgb*.4;
 for(int i=1;i<=3;i++){
 vec2 blur=vec2(.0014,.005)*float(i);
@@ -84,7 +84,7 @@ let outdoor22=false,face22=0,lastProbe22=-100,lastSky22=-1
 function updateOptics22(day){
 for(let lens of lenses26){lens.emissive.setRGB(1,.84,.55);lens.emissiveIntensity=.035+(1-day)*2.7+wet*.16}
 wetPanel24.value=wet
-R.toneMappingExposure=1.24+.16*wet+.13*(1-day)
+lighting40(day)
 let quality=profile.quality
 for(let g of halos22){
 let p=g.userData.model
@@ -92,21 +92,21 @@ let forward=g.userData.front
 let target=forward?C.position.clone().sub(p.m.position).dot(new V(0,0,-1).applyQuaternion(p.m.quaternion)):C.position.clone().sub(p.m.position).dot(new V(0,0,1).applyQuaternion(p.m.quaternion))
 g.visible=p.m.visible&&target>0&&target<95
 g.material.opacity=(.03+(1-day)*.24+wet*.064)*clamp(target/5,0,1)}
-if(quality===3)R.shadowMap.needsUpdate=true
+if(quality===3&&(!n||!paused))R.shadowMap.needsUpdate=true
 if(player20&&player20.userData.shadowQuality!==quality){
 player20.userData.shadowQuality=quality
 player20.traverse(m=>{if(m.isMesh&&!m.material.transparent&&!m.material.isMeshBasicMaterial){m.receiveShadow=quality>=1;m.castShadow=quality===3}})}
 if(quality<2&&outdoor22)studioEnvironment22()
-if(quality>=2&&(face22||abs(s-lastProbe22)>12||abs(day-.3*wet-lastSky22)>.26||!outdoor22)){
+if(quality>=2&&(quality===3||++probeTick40%2===0)&&(face22||abs(s-lastProbe22)>12||abs(day-.3*wet-lastSky22)>.26||!outdoor22)){
 let hidden=[],roads=new Set(chunks.values())
 for(let child of S.children)if(child.visible&&child!==sky&&!child.isLight&&!roads.has(child)){child.visible=false;hidden.push(child)}
 let update=R.shadowMap.needsUpdate
 R.shadowMap.needsUpdate=false
 try{
-let refreshAll=abs(s-lastProbe22)>90
+let refreshAll=abs(s-lastProbe22)>90&&!face22
 if(refreshAll)face22=0
 if(!face22){probe.position.copy(car.position);probe.position.y+=1.36;probe.updateMatrixWorld();lastProbe22=s;lastSky22=day-.3*wet}
-let count=outdoor22&&!refreshAll?1:6
+let count=1
 for(let j=0;j<count;j++){
 env.texture.generateMipmaps=face22===5;R.setRenderTarget(env,face22);R.render(S,probe.children[face22]);face22=(face22+1)%6}
 if(!face22)env.texture.needsPMREMUpdate=true
@@ -114,7 +114,7 @@ outdoor22=true
 }finally{R.setRenderTarget(null);R.shadowMap.needsUpdate=update;for(let child of hidden)child.visible=true}}
 // Use the previous main camera frame for the road. No second world draw.
 ensureWeatherTarget()
-strength22.value=quality&&blurFrame&&wet>.01&&!photo&&orbit===lastWetOrbit?wet*(.18+.085*day):0
+strength22.value=quality&&blurFrame&&wet>.01&&!photo&&orbit===lastWetOrbit?wet*(.215+.094*day):0
 if(photo)blurFrame=false
 }
 function studioEnvironment22(){env.texture.generateMipmaps=true;probe.position.set(0,0,0);probe.update(R,studio);outdoor22=false;face22=0}

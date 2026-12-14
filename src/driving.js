@@ -17,8 +17,9 @@ if(profile.manual&&ratioGear>1&&rpm<3200)throttle*=.4
 if(heat>92)throttle*=.57
 if(slippery)brake*=.66
 let before=v
-v=clamp(v+dt*(throttle-brake-1.7-v*(.06+.0023*v+damage*.002)-2.6*(base(s+3).y-base(s).y)),0,top+(boost?7:0))
-dive+=(-clamp((v-before)/dt*.0021,-.075,.055)-dive)*dt*6
+v=clamp(v+dt*(power40(dt,gas,boost,throttle,brake)-1.7-v*(.06+.0023*v+damage*.002)-2.6*(base(s+3).y-base(s).y)),0,top+(boost?7:0))
+suspension40(dt,(v-before)/dt)
+if(motion40.spec.bike)dive+=(-clamp((v-before)/dt*.0021,-.075,.055)-dive)*dt*6
 for(let i=0;i<4;i++)wear[i]=min(100,wear[i]+dt*v*(.002+(keys[' ']?.021:0))*(i<2?.88:1.16)/(1+mods[4]*.3))
 if(wear.some(w=>w>=100))v=min(v,18)
 if(wear[0]!==wear[1])lane+=(wear[1]-wear[0])*.002*dt*v*.17
@@ -28,7 +29,7 @@ driftScore+=keys[' ']&&v>11?abs(steer)*dt*v*1.7:0
 let k=clamp(risk-mods[4]*.045-mods[2]*.04,0,.87)
 spin20+=(steer*k-spin20)*dt*3
 let targetBank=lineup[driveId].bike?bikeBank(steer,v,s,quick):.075*steer*clamp(v/16,0,1)
-lean+=(targetBank-lean)*(1-Math.exp(-dt*(lean*targetBank<0?14:8)))
+if(motion40.spec.bike)lean+=(targetBank-lean)*(1-Math.exp(-dt*(lean*targetBank<0?14:8)))
 slide+=spin20*dt*v*.28
 if(k>.4&&v>16&&abs(steer)>.35)skidmarks()
 return k}
@@ -73,7 +74,7 @@ if(area===3&&u>720)weatherEvent='FOG'
 if(area===6&&u>840)weatherEvent='ICE'
 let H=hazardAt(s),stamp=Math.floor(s/1200)
 if(!quick&&H&&abs(lane-H.d)<2.75&&eventHit!==stamp){
-eventHit=stamp;damage=min(100,damage+Math.round(v*.29));v*=.52;say20('PREPREKA · USPORI')}
+eventHit=stamp;dent40(["PREPREKA",H.d],Math.round(v*.29));damage=min(100,damage+Math.round(v*.29));v*=.52;say20('PREPREKA · USPORI')}
 if(!quick&&(reason==='TRAIN'||reason==='BRIDGE')&&u>=316&&u<321&&crossingClosed()){
 s=stamp*1200+316;v=0;say20('SAČEKAJ PROLAZ',.6)}
 if(!quick&&weatherEvent==='FLOOD')v*=1-dt*.17
@@ -94,7 +95,7 @@ function dash20(){
 let u=mod(s,1200),scene=stage20(s)
 district.textContent=districts[scene].toUpperCase()+' · '+miles20()
 statusline.textContent=modes[choice].toUpperCase()+'   '+(length20?Math.min(100,s/length20*100).toFixed(0)+'%':'')+(fight?'   P'+rank20:'')
-info20.innerHTML=(profile.manual?'M':'A')+ratioGear+'　'+Math.round(rpm)+' RPM　'+Math.round(heat+27)+'°C　'+Math.round(brakeTemp)+'% BRAKES<br>'+wear.map((w,i)=>['FL','FR','RL','RR'][i]+' '+Math.round(100-w)+'%').join('　')+'<br>'+prize+' $　'+(choice===7?'DRIFT '+Math.floor(driftScore)+'/1500':stations[profile.station]||'')+'<br><i>'+(alarm20>0?announce20:weatherEvent)+'</i>'
+info20.innerHTML=(profile.manual?'M':'A')+ratioGear+'　'+Math.round(rpm)+' RPM　'+motion40.spec.drive+(motion40.flat>=0?' ⚠ GUMA':'')+'　'+Math.round(heat+27)+'°C　'+Math.round(brakeTemp)+'% BRAKES<br>'+wear.map((w,i)=>['FL','FR','RL','RR'][i]+' '+Math.round(100-w)+'%').join('　')+'<br>'+prize+' $　'+(choice===7?'DRIFT '+Math.floor(driftScore)+'/1500':stations[profile.station]||'')+'<br><i>'+(alarm20>0?announce20:weatherEvent)+'</i>'
 if(!n)msg.innerHTML='W / ↑　 START　 <i>'+(hasClock()?'35 s':modes[choice])+'</i>'
 else if(!hasClock()&&!paused&&!done)msg.innerHTML='<i>'+elapsed.toFixed(1)+' s</i>　'+(fight?'P'+rank20:choice===8&&bestGhost?'PB '+bestGhost.time.toFixed(1):'')
 if(n&&u>938&&!mode&&[0,2,4,5,6,7].includes(choice)&&!paused)msg.innerHTML+='<small>J · '+districts[(scene+1)%16]+'　 K · '+districts[(scene+3)%16]+'<br>→ '+districts[stage20(s+1200-u+.1)]+'</small>'

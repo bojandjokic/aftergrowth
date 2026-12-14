@@ -2,6 +2,12 @@
 
 ![REVSTRAY:Unbounded](REVSTRAY.jpg)
 
+## 4.0 · Vožnja i oštećenja
+
+Pogon, masa i podloga utiču na ubrzanje i ponašanje u krivinama. Svaki točak pojedinačno reaguje na neravnine. U ručnom režimu koristi Z za kvačilo i E/Q za promenu stepena prenosa.
+
+Udar ostavlja udubljenje na mestu kontakta. Teža oštećenja utiču na gume, farove i vidljivost iz kabine. Popravka vraća oblik karoserije. Poboljšani su odsjaji na mokrom asfaltu, prelazi osvetljenja i prikaz udaljenog saobraćaja.
+
 U kokpitu (taster C) analogni instrumenti imaju noćno osvetljenje, a ODO beleži pređeni put. Vozilo zadržava pravac bez upravljanja. Pazi na rupe i vozila iz suprotnog smera. Direktan čeoni sudar izaziva 100% štete. Policija pokušava da te pretekne i blokira put.
 
 U grupi **Klasici** nalaze se Fića Milicija, Stojadin, Yugo 55 prilagođen iz modela Koral 45 i Fiat Punto koji zamenjuje Fiat 126p.

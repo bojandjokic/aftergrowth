@@ -32,7 +32,7 @@ for id,key in [(2,'c9f4'),(3,'8ba81'),(4,'6d67'),(7,'41ac')]+[(8, 'u3_'), (9, 'u
     imports.append(filename)
 def build(offline):
     header=read('index.html').replace('<!--UI-->',read('ui.html'))
-    libs=['three.min','design','classics',*imports,'imports','core','profile','menu','competition','driving','world','pursuit','sound','camera','effects','optics','photoAssets','photo','finish','atelier','start']
+    libs=['three.min','design','classics',*imports,'imports','core','profile','menu','competition','driving','world','pursuit','sound','camera','effects','optics','photoAssets','photo','finish','atelier','dynamics','start']
     intro=read('loading.html')
     if offline:
         intro=intro.replace('assets/revstray.webp','data:image/webp;base64,'+base64.b64encode((p/'assets/revstray.webp').read_bytes()).decode())

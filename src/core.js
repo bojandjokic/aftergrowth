@@ -114,7 +114,7 @@ function audio(){if(ctx)return;ctx=new AudioContext();osc=ctx.createOscillator()
 let damage=0,cool=0,impact='',flash=0
 let shell=car.children[0];shell.geometry=shell.geometry.clone()
 const coords=shell.geometry.attributes.position,original=coords.array.slice()
-function restore11(){
+function restore11(){reset40();
 damage=0;coords.array.set(original);coords.needsUpdate=true;shell.geometry.computeVertexNormals();impact='REPAIRED';flash=1}
 
 function crash(hit){
@@ -122,11 +122,7 @@ let speed=abs(v)
 if(cool<=0&&speed>.12){
 let loss=min(100-damage,max(1,Math.round(speed*.42+speed*speed*.009)))
 damage+=loss;cool=.48;flash=1.3;impact=hit[0]+'  −'+loss+'%'
-let dx=hit[1]-x,dz=hit[2]-z,side=Math.sign(dx*cos(a)+dz*sin(a)),end=v>0?-1:1
-for(let j=0;j<coords.count;j++){
-let f=max(0,coords.getZ(j)*end-1.25)*(.68+.25*side*coords.getX(j))
-coords.setY(j,coords.getY(j)+loss*.0027*f*sin(j*18.6));coords.setZ(j,coords.getZ(j)-loss*.0016*end*f)}
-coords.needsUpdate=true;shell.geometry.computeVertexNormals()
+dent40(hit,hit[0]==='ČEONI SUDAR'?100:loss)
 if(ctx){let source=ctx.createBufferSource(),b=ctx.createBuffer(1,9000,ctx.sampleRate),arr=b.getChannelData(0)
 for(let i=0;i<arr.length;i++)arr[i]=(Math.random()-.5)*min(.62,speed*.02)*(1-i/arr.length)**3
 source.buffer=b;source.connect(ctx.destination);source.start()}
@@ -1181,6 +1177,9 @@ if(((lane+f-p.d)/(p.w+.075))**2+(longitudinal/p.L)**2>1)continue
 last14=p.q
 let cost=min(100-damage,Math.max(1,Math.round((1.9+v*.208)*p.w)))
 cost=max(1,Math.round(cost*(1-upgrades()[2]*.135)));damage+=cost;impact='POTHOLE  −'+cost+'%';flash=1.55
+let corner=(f>0?1:0)+(axle<0?2:0)
+motion40.vel[corner]+=min(3,v*.065);motion40.kick[corner]=-.064
+if(v>30&&wear[corner]>45)motion40.flat=corner
 side14=f;bump14=clamp(v/35,.2,1);v*=.935
 if(ctx){let tone=ctx.createOscillator(),gain=ctx.createGain(),at=ctx.currentTime;tone.frequency.setValueAtTime(119,at);tone.frequency.exponentialRampToValueAtTime(37,at+.18);gain.gain.setValueAtTime(.24,at);gain.gain.exponentialRampToValueAtTime(.001,at+.26);tone.connect(gain).connect(ctx.destination);tone.start();tone.stop(at+.27)}
 if(damage>=100){done='WRECKED';v=0}
@@ -1289,7 +1288,7 @@ function streamRoad(anchor){
 }
 function restart(){resetRoad32();cancelDistant();last14=-1;bump14=0;skid=slide=splash=boltAge=0;boltAge=10;rumble=-1;stormWait=7;
 for(let group of chunks.values())dispose(group);chunks.clear();anchorLight=-1000
-driveYaw=null;tailSlip35=steering35=0;n=0;s=elapsed=v=steer=0;quick=paused=false;lane=2.2;left=35;charge=1;cp=400;done='';popTime=flash=0;restore11();jets.forEach(j=>j.visible=false);flash=0;orbit=0
+motion40.meters=0;driveYaw=null;tailSlip35=steering35=0;n=0;s=elapsed=v=steer=0;quick=paused=false;lane=2.2;left=35;charge=1;cp=400;done='';popTime=flash=0;restore11();jets.forEach(j=>j.visible=false);flash=0;orbit=0
 rotateBalkan();cars.forEach((p,i)=>spawn(p,i,24+i*37));next.textContent='ESC MENU';traceAt=-5;traces.forEach(m=>m.visible=false)}
 race.onclick=()=>reset20();next.onclick=()=>input('escape',true);reset.onclick=()=>{driveYaw=null;tailSlip35=steering35=0;lane=quick?0:2.2;v=steer=skid=slide=splash=0}
 function input(k,b){
@@ -1301,7 +1300,7 @@ if(!inspect&&!servicing&&b){
 if(k==='escape'||k==='2'){if(!n||done||confirm('Napusti trenutnu vožnju?'))openHub();return}
 if(done){if(k==='1')again20.click();return}
 if(k==='h'){photoMode();return}
-if(k==='q'||k==='e'){manualGear=clamp(manualGear+(k==='q'?-1:1),1,6);return}
+if(k==='q'||k==='e'){motion40.clutch=.135;manualGear=clamp(manualGear+(k==='q'?-1:1),1,6);return}
 if(k==='x'){wipers=(wipers+1)%3;say20('Brisači '+wipers);return}
 if(k==='t'){setStation((profile.station+1)%(files20.length?7:6));return}
 if(k==='g'){full20();return}
@@ -1321,13 +1320,8 @@ function travel(dt,loss){
  const model=lineup[driveId],axles=model.rotors||[],front=axles.find(a=>a.position.z<0),rear=axles.find(a=>a.position.z>0)
  const L=clamp((rear?.position.z||1.33)-(front?.position.z||-1.33),1.35,5.9)
  const rearArm=clamp(rear?.position.z||L*.5,.48,L*.72)
- const grip=1-.67*skid-.22*loss
- steering35=steer*Math.atan(L*min(.185,1.52/max(1,v)))
- const before=driveYaw,delta=dt*v*Math.tan(steering35)*grip/L
- driveYaw-=delta
- const load=clamp((abs(steer)-.42)/.58,0,1)*clamp((v-13)/22,0,1)
- const goal=model.bike?0:steer*load*(.085+.064*wet+(keys[' ']?.085:0))
- tailSlip35+=(goal-tailSlip35)*(1-Math.exp(-dt*(abs(goal)>abs(tailSlip35)?4:8)))
+ const before=driveYaw,delta=turn40(dt,L,loss)
+ driveYaw-=delta;motion40.meters+=dist
  const track=before-delta*.5+tailSlip35
  const dx=-sin(track)*dist+cos(track)*slide*dt+rearArm*(sin(before)-sin(driveYaw))
  const dz=-cos(track)*dist-sin(track)*slide*dt+rearArm*(cos(before)-cos(driveYaw))
@@ -1364,7 +1358,7 @@ if(p.q<s-55||p.q>s+730)spawn(p,i,s+480+i*13)
 if(p.cool<=0&&abs(p.q-s)<p.len/2+(lineup[driveId].len||4.5)*.46&&abs(p.d-lane-gap37(s,quick))<(lineup[driveId].w||2.16)*.5+p.w/2){let before=v
 const frontal=p.velocity<0&&p.q>=old&&abs(p.d-lane-gap37(s,quick))<.36*((lineup[driveId].w||2.16)+p.w)&&cos(driveYaw-heading(p.q))>.72
 if(frontal){cool=0;v=abs(v-p.velocity);crash(['ČEONI SUDAR',p.d,0]);damage=100;impact='ČEONI SUDAR · 100%';v=0;done='WRECKED';return}
-v=abs(v-p.velocity)*.63;crash(['TRAFFIC',p.d,0]);v=before*.49;p.cool=2}
+v=abs(v-p.velocity)*.63;crash(['TRAFFIC',p.d,0,p.q<s?1:-1]);v=before*.49;p.cool=2}
 }
 roadTick32(dt);impact14(old);if(done)return;
 worldTick(dt);if(s>=cp&&!done)checkpoint20()
@@ -1458,10 +1452,11 @@ C.position.copy(car.position).add(new V((lineup[driveId].len>6?10:7)*sin(angle),
 C.position.y+=path(s-7).y-path(s).y
 C.lookAt((orbit?car.position.clone():new V(car.position.x-13*sin(angle),path(s+13,lane,quick).y,car.position.z-13*cos(angle))).add(new V(0,1.1,0)));sky.position.copy(C.position)
 C.fov=63+v*.18;C.updateProjectionMatrix()
-place(gate,cp);gate.visible=!replaying&&!photo;position20();startFilm();animateWorld();renderVehicles();effects20()
+place(gate,cp);gate.visible=!replaying&&!photo;position20();startFilm();animateWorld();renderVehicles();effects20();effects40()
+for(let far of far40.values())far.visible=false
 for(let p of cars){p.m.visible=!replaying&&p.q>s-90&&p.q<s+345;if(!p.m.visible)continue
 for(let rotor of p.rotors){rotor.visible=true;rotor.rotation.order="YXZ";rotor.rotation.x=-p.q*Math.sign(p.cruise||1)/(p.radius||(p.bike?.332:p.len>6?.456:.349));if(!p.bike&&rotor.position.z<0&&(p!==transport31[1]||rotor.position.z<-4))rotor.rotation.y=clamp((p.d-p.to)*.04,-.13,.13)*Math.sign(p.cruise||1)}place(p.m,p.q,p.d);if(p.velocity<0)p.m.rotateY(pi);p.m.position.y+=.033;if(p.bike){let bank=bikeBank(0,abs(p.velocity),p.q,false)*Math.sign(p.velocity);p.m.rotateZ(bank);alignShadow(p.m,p,bank)}
-p.reflection.material.color.set(p.velocity<0?0xffeead:0xff1836);p.reflection.visible=false}
+p.reflection.material.color.set(p.velocity<0?0xffeead:0xff1836);p.reflection.visible=false;distant40(p,cars.indexOf(p))}
 let day=clamp(.5+.67*cos(clock*.042+phase),0,1),night=1-day
 if(abs(s-anchorLight)>15){R.shadowMap.needsUpdate=true;let p=path(s+32);sun.target.position.copy(p);sun.position.copy(p).add(new V(-82,87,-54));anchorLight=s}
 for(let m of towers)m.emissiveIntensity=.076+night*1.84
@@ -1488,7 +1483,7 @@ if(rainFX.width!==1024*detailScale){
 }
 fx.clearRect(0,0,1024,576)
 let tunnel=[0,3,4].includes(zone(s))&&mod(s,1200)>858&&mod(s,1200)<1015
-water(tunnel);spray12();extraWeather();cockpit(day,tunnel)
+water(tunnel);spray12();extraWeather();cockpit(day,tunnel);crack40()
 g.clearRect(0,0,164,164);g.save();g.translate(82,125);g.rotate(heading(s,quick));let ref=path(s,lane,quick)
 function dot(q,d,route=false){let p=path(q,d,route).sub(ref);return [p.x*.42,p.z*.42]}
 g.beginPath();for(let j=-100;j<410;j+=5)g.lineTo(...dot(s+j,0));g.strokeStyle='#bccbe1';g.lineWidth=9;g.stroke()
