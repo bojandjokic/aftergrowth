@@ -236,8 +236,8 @@ const greens=[0x244b34,0x386c41,0x568348]
 const steel=0x34373c
 const smallLabels=['METRO   M','HOTEL','STUDIO','PARK  P'].map((str,i)=>graphic(512,144,g=>{g.fillStyle=['#103945','#811b45','#2c2235','#213770'][i];g.fillRect(0,0,512,144);g.fillStyle='#fff5dc';g.font='bold 92px Arial';g.textAlign='center';g.fillText(str,256,106,462)}))
 
-function build(start){
-let group=new T.Group(),id=zone(start),end=start+120,u=mod(start,1200);S.add(group);batches.clear();seed=12+mod(start,loops[mode]||980040)
+function* buildSteps(start,group){
+let id=zone(start),end=start+120,u=mod(start,1200);batches.clear();seed=12+mod(start,loops[mode]||980040)
 function strip(lo,hi,m,height=0,cut=false,from=start,to=end){
 let pos=[],uv=[],index=[]
 for(let q=from,j=0;q<=to;q+=4,j+=2){
@@ -250,6 +250,7 @@ for(let d=-150;d<0;d+=15)strip(d,d+15,stage20(start)===6?snowMat:earth[id],-.32,
 if(id>=4){if(u>=360&&u<=720)strip(0,14,earth[id],-.31);strip(13,175,sea,-.57);if(id==4)strip(56,170,earth[1],-.35)}
 function add(q,d,y,w,h,l,color,m=lit,geo=cube,cut=false){if(d<0&&bulge(q)>0)cut=true;if(id==0&&abs(d)>=15&&[72,84,96,384,396,408,804,816,828,1128,1140,1152].includes(mod(q,1200)))d+=Math.sign(d)*9;let p=path(q,d,cut);box(p.x,p.y+y,p.z,w,h,l,color,m,heading(q,cut),geo)}
 for(let q=start;q<end;q+=12){
+yield;
 let r=mod(q,1200),fork=r>432&&r<768,tunnel=r>=864&&r<1020&&(id==3||id==0||id==4)
 if(r==84||r==396||r==816||r==1140){
 let ix=[84,396,816,1140].indexOf(r),side=id>=4?-1:ix%2?-1:1
@@ -420,10 +421,10 @@ if(r==420){add(q,-6,5,7,1.8,1,0xffffff,fastSign,quad);add(q,-9.4,2.5,.16,5,.16,b
 let bend=sin(heading(q)-heading(q+25))
 if(abs(bend)>.085&&!fork&&q%(r>112&&r<448?12:24)==0){let D=bend>0?-9.6:9.6;add(q,D,2.1,1.46,1.8,1,0xffffff,arrows[+(bend>0)],quad);add(q,D,1,.11,2,.11,black)}
 }
-for(let [m,b] of batches)for(let [geo,list] of b){let obj=new T.InstancedMesh(geo,m,list.length);list.forEach(([mat,c],i)=>{obj.setMatrixAt(i,mat);obj.setColorAt(i,c)});if(canopy.includes(m))obj.customDepthMaterial=treeDepth[canopy.indexOf(m)];obj.castShadow=m===lit||m===wall||m===stoneTex||towers.includes(m)||canopy.includes(m)||m===roofTex;obj.receiveShadow=true;group.add(obj)}
+for(let [m,b] of batches)for(let [geo,list] of b){yield;let obj=new T.InstancedMesh(geo,m,list.length);list.forEach(([mat,c],i)=>{obj.setMatrixAt(i,mat);obj.setColorAt(i,c)});if(canopy.includes(m))obj.customDepthMaterial=treeDepth[canopy.indexOf(m)];obj.castShadow=m===lit||m===wall||m===stoneTex||towers.includes(m)||canopy.includes(m)||m===roofTex;obj.receiveShadow=true;group.add(obj)}
 return group}
-let cars=[],g=map.getContext('2d'),fx=rainFX.getContext('2d'),trail=document.createElement('canvas'),prev=trail.getContext('2d')
-rainFX.width=trail.width=1024;rainFX.height=trail.height=576
+let cars=[],g=map.getContext('2d'),fx=rainFX.getContext('2d')
+rainFX.width=1024;rainFX.height=576
 const trafficTire=new T.CylinderGeometry(1,1,1,24),orb=new T.SphereGeometry(.5,28,18)
 const alloy=new T.MeshStandardMaterial({color:0x9ca4ac,metalness:.61,roughness:.31,envMap:env.texture}),rubber=new T.MeshStandardMaterial({color:0x121216,roughness:.84})
 function obj9(parent,geo,mat,x,y,z){let p=new T.Mesh(geo,mat);p.position.set(x,y,z);parent.add(p);return p}
@@ -1129,7 +1130,41 @@ let a=mod(j*.618+clock*2.9,1),r=mod(j*.3963,1),x=512+f*(76+a*145*r),y=433-86*a*(
 fx.globalAlpha=(1-a)*splash*.74;fx.beginPath();fx.moveTo(x,y);fx.lineTo(x+f*(3+9*r),y+3);fx.stroke()}
 fx.restore()}
 
-function restart(){last14=-1;bump14=0;skid=slide=splash=boltAge=0;boltAge=10;rumble=-1;stormWait=7;
+// Only the farthest segment is built incrementally. Near geometry is always ready.
+let distantJob=null
+function cancelDistant(){
+ if(!distantJob)return
+ dispose(distantJob.group);distantJob=null;batches.clear()
+}
+function segmentJob(q){
+ const group=new T.Group()
+ return {q,group,steps:buildSteps(q,group),seed,stage:stage20(q)}
+}
+function advanceSegment(job,budget){
+ const old=seed
+ seed=job.seed
+ try{
+  const until=performance.now()+budget
+  do{
+   if(job.steps.next().done){
+    chunks.set(job.q,job.group);S.add(job.group);batches.clear();return true
+   }
+  }while(performance.now()<until)
+  return false
+ }finally{job.seed=seed;seed=old}
+}
+function streamRoad(anchor){
+ if(distantJob&&(distantJob.q!==anchor+600||distantJob.stage!==stage20(distantJob.q)))cancelDistant()
+ for(let [q,m] of chunks)if(q<anchor-120||q>anchor+600){dispose(m);chunks.delete(q)}
+ for(let q=anchor-120;q<anchor+600;q+=120)if(!chunks.has(q)){
+  cancelDistant();advanceSegment(segmentJob(q),Infinity)
+ }
+ if(!chunks.has(anchor+600)){
+  if(!distantJob)distantJob=segmentJob(anchor+600)
+  if(advanceSegment(distantJob,1.15))distantJob=null
+ }
+}
+function restart(){cancelDistant();last14=-1;bump14=0;skid=slide=splash=boltAge=0;boltAge=10;rumble=-1;stormWait=7;
 for(let group of chunks.values())dispose(group);chunks.clear();anchorLight=-1000
 n=0;s=elapsed=v=steer=0;quick=paused=false;lane=2.2;left=35;charge=1;cp=400;done='';popTime=flash=0;restore11();jets.forEach(j=>j.visible=false);flash=0;orbit=0
 cars.forEach((p,i)=>spawn(p,i,24+i*37));next.textContent='ESC MENU';traceAt=-5;traces.forEach(m=>m.visible=false)}
@@ -1234,25 +1269,17 @@ function water(tunnel){
 let dt=clamp(clock-stamp,0,.12);stamp=clock
 let intensity=tunnel?0:wet,amount=intensity*clamp(v/66,0,1)
 if(intensity>.01){
-if(blurFrame&&dt>0&&amount>.01){
-fx.save();fx.globalCompositeOperation='source-over'
-for(let k=1;k<=5;k++){
-let scale=k*amount*3
-fx.globalAlpha=amount*(.083-.011*k)
-fx.drawImage(trail,-scale,-scale*.57,1024+scale*2,576+scale*1.14)}
-fx.restore()}
+weatherBlur(amount)
 fx.lineWidth=.94;fx.strokeStyle='#deefff'
 for(let i=0;i<3;i++){fx.globalAlpha=intensity*(.13+.084*i);fx.beginPath()
-for(let j=i;j<770;j+=3){let X=mod(j*77.397-clock*115,1024),Y=mod(j*511.873+clock*(550+j%39*12),576)
+for(let j=i;j<Math.ceil((350+profile.quality*140)*intensity);j+=3){let X=mod(j*77.397-clock*115,1024),Y=mod(j*511.873+clock*(550+j%39*12),576)
 fx.moveTo(X,Y);fx.lineTo(X-3+(X-512)*v*.00049,Y+6+i*4+v*.135)}
 fx.stroke()}fx.globalAlpha=1
 for(let j=dt*(43+v*.83)*intensity;j>0;j--)if(Math.random()<j){
 let X=Math.random()*1024,Y=Math.random()*576,r=1.35+Math.random()**3*10.6
 drops.push({X,Y,r,age:0,life:.8+Math.random()*3,seed:Math.random()*15})}}
-if(wet>.005||drops.length){
-prev.drawImage(R.domElement,0,0,1024,576);blurFrame=!tunnel&&wet>.01}
-else blurFrame=false
-drops=drops.filter(p=>p.age<p.life&&p.Y<592).slice(-200)
+if(intensity<=.01)blurFrame=false
+drops=drops.filter(p=>p.age<p.life&&p.Y<592).slice(-64-profile.quality*25)
 for(let p of drops){
 p.age+=dt*(tunnel?2:1)
 let k=clamp(p.age/p.life,0,1),slide=max(0,p.r-3.5)**2*(k+.13)*5
@@ -1262,7 +1289,7 @@ fx.save();fx.translate(p.X,p.Y);fx.globalAlpha=alpha
 if(p.age<.17){fx.strokeStyle='rgba(222,243,255,'+(.52*(1-p.age/.17))+')';fx.beginPath();fx.ellipse(0,0,r*(1+10*p.age),h*(1+10*p.age),0,0,6.29);fx.stroke()}
 if(slide>21){fx.strokeStyle='#cfecff28';fx.lineWidth=r*.39;fx.beginPath();fx.moveTo(0,0);fx.lineTo(-1,-min(49,p.age*slide*.39));fx.stroke()}
 fx.beginPath();fx.ellipse(0,0,r,h,0,0,6.29);fx.clip()
-fx.globalAlpha=.74*alpha;fx.drawImage(trail,p.X-r*.67,p.Y-h*.8,r*1.23,h*1.12,-r,-h,r*2,h*2)
+fx.globalAlpha=.74*alpha
 let grad=fx.createRadialGradient(-.24*r,-.26*h,.15*r,0,0,h)
 grad.addColorStop(0,'#e6faff0b');grad.addColorStop(.62,'#14243729');grad.addColorStop(.86,'#05152291');grad.addColorStop(1,'#efffffbc')
 fx.fillStyle=grad;fx.fillRect(-r,-h,2*r,2*h);fx.fillStyle='#effaffdf';fx.beginPath();fx.ellipse(-.28*r,-.57*h,r*.33,r*.118,-.42,0,6.29);fx.fill()
@@ -1270,8 +1297,7 @@ fx.strokeStyle='#e9fbffb5';fx.lineWidth=.84;fx.beginPath();fx.ellipse(0,0,r*.76,
 }
 function draw(){document.body.classList.toggle("cab",orbit===4);
 let anchor=Math.floor(s/120)*120
-for(let [q,m] of chunks)if(q<anchor-120||q>anchor+600){dispose(m);chunks.delete(q)}
-for(let q=anchor-120;q<=anchor+600;q+=120)if(!chunks.has(q))chunks.set(q,build(q))
+streamRoad(anchor)
 place(car,s,lane,quick);car.position.y+=.065+.115*bump14*sin(clock*44);car.rotation.z+=side14*.066*bump14*cos(clock*42);car.rotation.y-=steer*.105+slide*.043
 let angle=heading(s,quick)+[0,.87,-2.43,pi,0][orbit]
 C.position.copy(car.position).add(new V((lineup[driveId].len>6?10:7)*sin(angle),lineup[driveId].len>6?4.77:orbit?3.12:3.49,(lineup[driveId].len>6?10:7)*cos(angle)))
@@ -1295,7 +1321,9 @@ paint.envMapIntensity=1.68-wet*.67-night*.27;glass.envMapIntensity=1.34-wet*.54-
 S.fog.color.set(0x202641).lerp(new T.Color(0xd6dde0),day).lerp(new T.Color(0x202735).lerp(new T.Color(0x8594a5),day),wet*.87);S.fog.density=.004+wet*.002
 asphalt.roughness=.97-wet*.47;asphalt.normalScale.setScalar(.37-.19*wet);asphalt.color.setScalar(1-.29*wet-.19*night)
 reflections(night);signals(clock);showStorm(night)
-if(weatherEvent==='FOG'||weatherEvent==='DUST'){S.fog.density=.022;S.fog.color.set(weatherEvent==='DUST'?0xc68750:0xb6c5ce)}
+blendWeather()
+S.fog.density+=(.022-S.fog.density)*min(1,weatherMix.fog+weatherMix.dust)
+S.fog.color.lerp(mistColor,weatherMix.fog).lerp(sandColor,weatherMix.dust)
 if(weatherEvent==='OUTAGE'){for(let m of towers)m.emissiveIntensity=.01;S.children[0].intensity*=.55}
 updateOptics22(day);drawMirror()
 R.render(S,C)

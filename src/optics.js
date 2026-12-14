@@ -31,7 +31,7 @@ function surface22(mat,floor){
 let prev=mat.onBeforeCompile
 mat.onBeforeCompile=function(sh){
 prev.call(this,sh)
-Object.assign(sh.uniforms,{reflection22:{value:reflection22.texture},grain22:{value:grain22},project22:{value:project22},strength22})
+Object.assign(sh.uniforms,{reflection22:floor?{value:reflection22.texture}:wetTarget,grain22:{value:grain22},project22:{value:project22},strength22})
 sh.vertexShader='varying vec3 surfacePoint22;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsurfacePoint22=(modelMatrix*vec4(position,1.)).xyz;')
 sh.fragmentShader='varying vec3 surfacePoint22; uniform sampler2D reflection22,grain22;uniform mat4 project22;uniform float strength22;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
 vec2 ground=surfacePoint22.xz;
@@ -48,6 +48,7 @@ vec3 reflected=texture2D(reflection22,coord+shift).rgb*.4;
 for(int i=1;i<=3;i++){
 vec2 blur=vec2(.0014,.005)*float(i);
 reflected+=.1*(texture2D(reflection22,coord+shift+blur).rgb+texture2D(reflection22,coord+shift-blur).rgb);}
+${floor?'':'reflected*=reflected;'}
 float glancing=pow(1.-abs(normalize(cameraPosition-surfacePoint22).y),3.);
 float factor=strength22*rim*clamp(.29+glancing+stain*2.1+micro*.53,.04,1.0)*(1.-smoothstep(19.,55.,dist));
 outgoingLight=mix(outgoingLight,reflected,factor*(.58+.42*smoothstep(.026,.11,outgoingLight.g)));}
@@ -96,24 +97,26 @@ if(player20&&player20.userData.shadowQuality!==quality){
 player20.userData.shadowQuality=quality
 player20.traverse(m=>{if(m.isMesh&&!m.material.transparent&&!m.material.isMeshBasicMaterial){m.receiveShadow=quality>=1;m.castShadow=quality===3}})}
 if(quality<2&&outdoor22)studioEnvironment22()
-if(quality>=2&&(face22||abs(s-lastProbe22)>12||abs(day-wet-lastSky22)>.18||!outdoor22)){
+if(quality>=2&&(face22||abs(s-lastProbe22)>12||abs(day-.3*wet-lastSky22)>.26||!outdoor22)){
 let hidden=[],roads=new Set(chunks.values())
 for(let child of S.children)if(child.visible&&child!==sky&&!child.isLight&&!roads.has(child)){child.visible=false;hidden.push(child)}
 let update=R.shadowMap.needsUpdate
 R.shadowMap.needsUpdate=false
 try{
-let refreshAll=abs(s-lastProbe22)>90||abs(day-wet-lastSky22)>.44
+let refreshAll=abs(s-lastProbe22)>90
 if(refreshAll)face22=0
-if(!face22){probe.position.copy(car.position);probe.position.y+=1.36;probe.updateMatrixWorld();lastProbe22=s;lastSky22=day-wet}
+if(!face22){probe.position.copy(car.position);probe.position.y+=1.36;probe.updateMatrixWorld();lastProbe22=s;lastSky22=day-.3*wet}
 let count=outdoor22&&!refreshAll?1:6
 for(let j=0;j<count;j++){
 env.texture.generateMipmaps=face22===5;R.setRenderTarget(env,face22);R.render(S,probe.children[face22]);face22=(face22+1)%6}
 if(!face22)env.texture.needsPMREMUpdate=true
 outdoor22=true
 }finally{R.setRenderTarget(null);R.shadowMap.needsUpdate=update;for(let child of hidden)child.visible=true}}
-let pt=path(s,lane,quick),tangent=path(s+3,lane,quick).sub(path(s-3,lane,quick)).normalize()
-let nrm=new V(0,1,0);nrm.addScaledVector(tangent,-tangent.y).normalize()
-bounce22(S,C,pt,nrm,quality&&wet>.035?wet*(.225+.12*day):0,asphalt)}
+// Use the previous main camera frame for the road. No second world draw.
+ensureWeatherTarget()
+strength22.value=quality&&blurFrame&&wet>.01&&!photo&&orbit===lastWetOrbit?wet*(.18+.085*day):0
+if(photo)blurFrame=false
+}
 function studioEnvironment22(){env.texture.generateMipmaps=true;probe.position.set(0,0,0);probe.update(R,studio);outdoor22=false;face22=0}
 function renderStudio22(){
 for(let lens of lenses26)lens.emissiveIntensity=.02
@@ -207,3 +210,54 @@ glow.userData.front=front
 glow.visible=false
 model.m.add(glow);halos22.push(glow)
 Object.defineProperty(glow.userData,'model',{value:model,enumerable:false})}}
+
+// Cached GPU resources, shared by road reflections and radial streaks.
+const weatherMix={snow:0,dust:0,fog:0},mistColor=new T.Color(0xb6c5ce),sandColor=new T.Color(0xc68750)
+let lastWeatherClock=0,lastWetOrbit=-1
+function blendWeather(){
+ const dt=clamp(clock-lastWeatherClock,0,.08);lastWeatherClock=clock
+ const step=dt*.85
+ for(const k of ['snow','fog','dust']){
+   const on=weatherEvent===k.toUpperCase()||(k==='snow'&&weatherEvent==='ICE')
+   weatherMix[k]+=clamp(Number(on)-weatherMix[k],-step,step)
+ }
+}
+const wetTarget={value:null},wetSpeed={value:0},wetZero=new T.Vector2()
+const rainPass=new T.Scene(),rainCam=new T.OrthographicCamera(-1,1,1,-1,0,1)
+const rainQuad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+ depthTest:false,depthWrite:false,toneMapped:false,
+ uniforms:{source:wetTarget,speed:wetSpeed},
+ vertexShader:'varying vec2 p;void main(){p=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`varying vec2 p;uniform sampler2D source;uniform float speed;
+ void main(){
+ vec2 d=(vec2(.5,.53)-p)*speed*.005;
+ vec3 c=texture2D(source,p).rgb*.68;
+ c+=texture2D(source,p+d).rgb*.15;
+ c+=texture2D(source,p+2.*d).rgb*.10;
+ c+=texture2D(source,p+4.*d).rgb*.07;
+ gl_FragColor=vec4(c,1.);
+ }`
+}))
+rainQuad.frustumCulled=false;rainPass.add(rainQuad)
+function ensureWeatherTarget(){
+ const w=R.domElement.width,h=R.domElement.height,old=wetTarget.value
+ if(old&&old.image.width===w&&old.image.height===h)return
+ if(old)old.dispose()
+ const tex=new T.FramebufferTexture(w,h)
+ tex.minFilter=tex.magFilter=T.LinearFilter
+ R.initTexture(tex);wetTarget.value=tex;blurFrame=false
+}
+const mirrorPoint=new V(),mirrorNormal=new V(0,1,0),wetProjection=new T.Matrix4()
+function weatherBlur(amount){
+ if(photo||!profile.quality&&amount<.03){blurFrame=false;return}
+ R.copyFramebufferToTexture(wetZero,wetTarget.value)
+ blurFrame=true;lastWetOrbit=orbit
+ // Mirror lookup around the road horizon, accounting for slope and camera pitch.
+ mirrorPoint.copy(path(s+48,lane,quick)).project(C)
+ wetProjection.makeScale(1,-1,1);wetProjection.elements[13]=2*clamp(mirrorPoint.y,-.8,.8)
+ project22.multiplyMatrices(wetProjection,C.projectionMatrix).multiply(C.matrixWorldInverse)
+ if(amount<.03)return
+ wetSpeed.value=amount
+ const clear=R.autoClear;R.autoClear=false
+ try{R.render(rainPass,rainCam)}finally{R.autoClear=clear}
+}

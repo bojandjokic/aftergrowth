@@ -1,10 +1,10 @@
-# Aftergrowth 2.7
+# Apex:Unbounded 2.8
 
-Za samostalni HTML bez pratećih fajlova pokreni `python3 build.py`. Dobijaš `Aftergrowth_27_offline.html`. Za igranje direktno iz raspakovanog projekta Python nije potreban.
+Za samostalni HTML bez pratećih fajlova pokreni `python3 build.py`. Dobijaš `Apex_Unbounded_28_offline.html`. Za igranje direktno iz raspakovanog projekta Python nije potreban.
 
-![Aftergrowth 2.7](preview.jpg)
+![Apex:Unbounded 2.8](assets/apex.webp)
 
-Otpakuj ceo projekat i otvori Aftergrowth_27.html uz susedni folder src u desktop browseru sa uključenom WebGL podrškom. Izaberi profil i režim, pokreni vožnju i pritisni W. Ako slika zastajkuje, smanji kvalitet grafike.
+Otpakuj ceo projekat i otvori Apex_Unbounded_28.html uz foldere src i assets u desktop browseru sa uključenom WebGL podrškom. Izaberi profil i režim, pokreni vožnju i pritisni W. Ako slika zastajkuje, smanji kvalitet grafike.
 
 ## Vožnja
 
@@ -93,3 +93,9 @@ Modeli su autorske aproksimacije izrađene u kodu. Dimenzije i detalji mogu odst
 ## Izdanje 2.7 • Klasici
 
 Prerađeni su profili krova, okviri vrata i bočna stakla. Yugo ima šire pravougaone farove i novu masku, Zastava 101 okrugle farove i hromirani okvir, a Fiat 125 četiri četvrtasta fara i uspravne zadnje lampe. Buba je dobila drugačije zaobljenje blatobrana, nova kućišta farova i pokazivača pravca. Pojedini detalji kombinuju različita godišta. Modeli su izrađeni u kodu prema vizuelnim referencama.
+
+## Izdanje 2.8
+
+Uvodni ekran prikazuje faze učitavanja igre. Kiša koristi prethodni kadar za odraze na asfaltu i GPU za zamućenje u pokretu. Sneg, magla i prašina pojavljuju se postepeno, a udaljene deonice puta pripremaju se tokom više kadrova.
+
+Za pokretanje možeš koristiti i index.html. Stara putanja Aftergrowth_27.html otvara istu igru radi kompatibilnosti.

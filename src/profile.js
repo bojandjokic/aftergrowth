@@ -35,6 +35,7 @@ fight=[1,3,9].includes(choice)
 runKey=modes[choice]+' · '+districts[stage20(0)]+' '+length20
 }
 function reset20(){
+weatherMix.snow=weatherMix.dust=weatherMix.fog=lastWeatherClock=0;blurFrame=false;drops.length=0;stamp=0
 routeChoice={};setupMode();restart();introTime=reduced?0:3.8;paid=false;prize=driftScore=accum20=dirty20=0;perfect=true;manualGear=ratioGear=1
 wear.fill(0);heat=brakeTemp=dive=lean=spin20=fallTime=0;eventClock=-1;eventHit=signal20=finishReason=weatherEvent='';alarm20=0
 capture=[];recordAt=0;bestGhost=choice===8?read20('ghost'+pilot,null):null;ghostAt=0;clock=0;phase=choice===6?Math.PI:0;wet=choice===5?1:0;weather=choice===5?1:-1

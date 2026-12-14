@@ -27,10 +27,22 @@ bundle='const photos23='+json.dumps(items)+';'
 def build(offline):
     header=read('index.html').replace('<!--UI-->',read('ui.html'))
     libs=['three.min','design','classics','core','profile','menu','competition','driving','world','sound','camera','effects','optics','photoAssets','photo','finish','atelier','start']
+    intro=read('loading.html')
     if offline:
-        return header+''.join('<script>\n'+(bundle if name=='photoAssets' else read(name+'.js'))+'\n</script>' for name in libs)
-    libs[libs.index('photoAssets'):libs.index('photoAssets')+1]=parts
-    return header+''.join('<script src="src/'+name+'.js"></script>\n' for name in libs)
+        intro=intro.replace('assets/apex.webp','data:image/webp;base64,'+base64.b64encode((p/'assets/apex.webp').read_bytes()).decode())
+    else:
+        libs[libs.index('photoAssets'):libs.index('photoAssets')+1]=parts
+    stages={'three.min':(4,'POKRETANJE'),'core':(16,'VOZILA'),'profile':(38,'PROFIL VOZAČA'),'world':(46,'STAZE'),'photoAssets':(55,'TEKSTURE'),'photoAssets1':(64,'TEKSTURE'),'photoAssets2':(72,'GEOMETRIJA'),'photoAssets3':(81,'OSVETLJENJE'),'photo':(90,'MATERIJALI'),'start':(96,'GARAŽA')}
+    result=[header,intro]
+    for name in libs:
+        n,label=stages.get(name,('',''))
+        tag=f'<script type="application/apex" data-step="{n}" data-label="{label}"'
+        if offline:
+            result.append(tag+'>\n'+(bundle if name=='photoAssets' else read(name+'.js'))+'\n</script>')
+        else:
+            result.append(tag+' data-url="src/'+name+'.js"></script>')
+    result.append('<script>'+read('loader.js')+'</script>')
+    return '\n'.join(result)
 # Keep the browser data in independently loadable local scripts.
 parts=[]
 chunk='const photos23={};\n'
@@ -43,6 +55,6 @@ for key,value in items.items():
     chunk+=line
 parts.append('photoAssets'+str(len(parts)))
 (src/(parts[-1]+'.js')).write_text(chunk)
-for filename in ['index.html','Aftergrowth_27.html']:
+for filename in ['index.html','Apex_Unbounded_28.html','Aftergrowth_27.html']:
     (p/filename).write_text(build(False))
-(p/'Aftergrowth_27_offline.html').write_text(build(True))
+(p/'Apex_Unbounded_28_offline.html').write_text(build(True))

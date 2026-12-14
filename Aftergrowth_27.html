@@ -1,8 +1,8 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Aftergrowth · Horizon Run 20</title>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Apex:Unbounded</title>
 <style>
 body{margin:0;background:#141028;color:white;font: bold 13px monospace;overflow:hidden;touch-action:none;user-select:none}canvas{display:block}aside,section,footer,article,nav{position:absolute;z-index:2;text-shadow:0 2px 5px #06051a}aside{left:3%;top:5%;font:italic 1000 26px Arial;letter-spacing:-1px}i{color:#acff55}small{display:block;font:bold 11px monospace;letter-spacing:2px;margin-top:6px}section{right:3%;top:5%;text-align:right}button{color:#fff;background:#100e24da;border:1px solid #ffffff55;padding:11px;font:bold 12px monospace;cursor:pointer}button:hover,button:active{background:#aeff54;color:black}footer{bottom:6%;right:4%;text-align:right}b{font:italic 1000 68px Arial;letter-spacing:-4px}em{display:block;height:6px;background:#aaff55;transform-origin:left}article{left:3%;bottom:5%;background:#0d1228cf;border:1px solid #b8ffff55;border-radius:50%;overflow:hidden}nav{bottom:4%;left:50%;transform:translateX(-50%);background:#080925bb;padding:10px;white-space:nowrap;font-size:11px}center{position:absolute;top:17%;width:100%;font:italic 900 24px Arial;text-shadow:0 2px 8px black;pointer-events:none}#touch{display:none;position:absolute;bottom:2%;width:100%;justify-content:space-between}#touch button{padding:15px}@media(pointer:coarse),(max-width:850px){nav{display:none}#touch{display:flex}footer,article{bottom:70px;zoom:.75}aside{font-size:17px}center{top:23%;font-size:17px}}
 </style>
-<aside>AFTER<i>GROWTH</i><small id=district></small></aside><section><button id="garageBtn">V GARAGE</button><button id=race>1 RESTART</button><button id=next>ESC MENU</button><button id=reset>R</button><small id=statusline></small></section>
+<aside>APEX<i>:UNBOUNDED</i><small id=district></small></aside><section><button id="garageBtn">V GARAGE</button><button id=race>1 RESTART</button><button id=next>ESC MENU</button><button id=reset>R</button><small id=statusline></small></section>
 <canvas id="rainFX" style="position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:1"></canvas><center style="z-index:2" id=msg></center><article><canvas id=map width=164 height=164></canvas></article>
 <footer><small id="feedback"></small><small id="repair"></small><br><b id=speed>000</b> KM/H<em id=bar></em><small>SHIFT / BOOST</small></footer>
 <nav>WASD DRIVE · SHIFT BOOST · C VIEW · T RADIO · H PHOTO · P PAUSE · ESC MENU</nav>
@@ -37,15 +37,12 @@ body{margin:0;background:#141028;color:white;font: bold 13px monospace;overflow:
 #finishBox{top:50%;left:50%;transform:translate(-50%,-50%);background:#0c1123f5;padding:26px;border:1px solid #ffffff35;max-width:86vw;width:420px;box-shadow:0 18px 75px #0009}
 #finishBox h2{font:italic 900 30px Arial;color:var(--lime)}
 #photoBar{left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;background:#0a1024c9;padding:8px}
-#boot20{position:fixed;inset:0;background:#080e19;z-index:50;display:grid;place-content:center;text-align:center;font:italic 1000 6vw Arial;animation:fade20 .5s 1.2s forwards;pointer-events:none}
-#boot20 div{height:4px;background:#c0ff59;transform-origin:left;animation:line20 1.2s ease-in-out}
 @keyframes line20{from{transform:scaleX(.01)}}@keyframes fade20{to{opacity:0;visibility:hidden}}
 @media(max-width:760px){#left20{padding:12px;gap:8px}#hub{grid-template-columns:49vw 1fr}#right20{padding:12px}#hub .tabs button{font-size:10px}#hub p{font-size:11px}#hub .stat{font-size:11px}#list20 button span{float:none;display:block}#carBox20{gap:4px}#carBox20 strong{font-size:14px}#info20{top:23%;font-size:10px}}
 </style>
-<div id=boot20><span>AFTER<i>GROWTH</i></span><div></div><small>HORIZON RUN　 /　 20</small></div>
 <div id=hub hidden>
 <div id=left20>
-<div><h1>AFTER<i>GROWTH</i></h1><small>HORIZON RUN　 /　 2.7</small></div>
+<div><h1>APEX<i>:UNBOUNDED</i></h1><small>AFTERGROWTH　 /　 2.8</small></div>
 <div class=stat><span id=driver20></span><span id=money20></span></div>
 <div class=tabs id=tabs20></div><div id=list20></div>
 <div><div id=notice20 style="color:#ffcb71;margin-bottom:6px"></div><button id=launch class=accent>START</button></div>
@@ -64,24 +61,97 @@ body.cab #info20{max-width:26%;font-size:10px}
 #hub #right20 #prev20,#hub #right20 #next20{font-family:Arial;font-size:17px}
 @media (max-width:800px){#info20{font-size:10px;max-width:36%}section{max-width:52%}section button{font-size:9px;padding:5px}#hub #heading20{font-size:22px}#sub20{font-size:11px}}
 </style>
-<script src="src/three.min.js"></script>
-<script src="src/design.js"></script>
-<script src="src/classics.js"></script>
-<script src="src/core.js"></script>
-<script src="src/profile.js"></script>
-<script src="src/menu.js"></script>
-<script src="src/competition.js"></script>
-<script src="src/driving.js"></script>
-<script src="src/world.js"></script>
-<script src="src/sound.js"></script>
-<script src="src/camera.js"></script>
-<script src="src/effects.js"></script>
-<script src="src/optics.js"></script>
-<script src="src/photoAssets.js"></script>
-<script src="src/photoAssets1.js"></script>
-<script src="src/photoAssets2.js"></script>
-<script src="src/photoAssets3.js"></script>
-<script src="src/photo.js"></script>
-<script src="src/finish.js"></script>
-<script src="src/atelier.js"></script>
-<script src="src/start.js"></script>
+
+<style>
+#apx{position:fixed;inset:0;z-index:2147483646;background:#071016;overflow:hidden;font:700 clamp(10px,1vw,17px) monospace;letter-spacing:.14em;transition:opacity .52s}
+#apx img,#apx:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
+#apx:after{content:"";background:linear-gradient(0deg,#030b12ed,transparent 28%),linear-gradient(90deg,#030b12a3,transparent 65%)}
+#apx img{animation:coast 12s ease-out both}
+@keyframes coast{from{transform:scale(1.055)}to{transform:scale(1)}}
+#apxLogo{position:absolute;z-index:1;left:6%;top:33%;width:39%;filter:drop-shadow(0 5px 14px #01091599)}
+#apxLogo svg{display:block;width:100%}
+#apxLogo strong{display:block;color:#c0ff59;font:1000 5.09vw/.96 Arial,sans-serif;letter-spacing:-.062em;transform:skewX(-12deg) scaleX(.965);transform-origin:0 0}
+#apxFoot{position:absolute;z-index:1;left:6%;right:6%;bottom:7%}
+#apxFoot div{display:flex;align-items:center;gap:1em}
+#apxNum{margin-left:auto;color:#c0ff59;font-size:1.28em;letter-spacing:.02em}
+#apxFoot progress{display:block;appearance:none;border:none;background:#ffffff40;width:100%;height:5px;margin-top:14px}
+#apxFoot progress::-webkit-progress-bar{background:transparent}
+#apxFoot progress::-webkit-progress-value{background:#c0ff59;transition:width .24s}
+#apxFoot progress::-moz-progress-bar{background:#c0ff59}
+#apxFlag{width:2.5em;height:1em;background:repeating-linear-gradient(90deg,#c0ff59 0 22%,transparent 22% 35%);transform:skewX(-24deg);animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.45}}
+@media(max-aspect-ratio:1/1){#apxLogo{width:73%;top:10%;left:9%}#apxLogo strong{font-size:9.53vw}#apx img{object-position:79% center;height:76%;top:15%}#apx:after{background:linear-gradient(#071016 15%,transparent 42%,transparent 65%,#071016 91%)}}
+@media(prefers-reduced-motion:reduce){#apx img,#apxFlag{animation:none}#apx{transition:none}}
+</style>
+<div id="apx">
+<img alt="" fetchpriority="high" src="assets/apex.webp">
+<div id="apxLogo" aria-label="Apex:Unbounded">
+<svg viewBox="0 0 512 122" aria-hidden="true"><g transform="translate(27 3) skewX(-13)" fill="white" fill-rule="evenodd">
+<path d="M0 108 43 0H94L133 108H94L88 89H45L37 108ZM54 63H80L68 26Z"/>
+<path d="M138 108V0H227Q251 0 251 22V54Q251 79 227 79H175V108ZM175 27V52H211Q217 52 217 46V33Q217 27 211 27Z"/>
+<path d="M258 0H359V27H295V41H347V66H295V81H359V108H258Z"/>
+<path d="M363 0H407L428 30L449 0H490L448 53L490 108H446L425 78L403 108H361L405 53Z"/>
+</g></svg>
+<strong>:UNBOUNDED</strong></div>
+<div id="apxFoot"><div><span id="apxFlag"></span><span id="apxState" role="status">POKRETANJE</span><span id="apxNum">0%</span></div><progress aria-label="Učitavanje" max="100" value="0"></progress></div></div>
+<script>
+window.apexStep=(()=> {
+ const panel=document.getElementById('apx'),label=document.getElementById('apxState'),count=document.getElementById('apxNum'),bar=panel.querySelector('progress')
+ let failed=false
+ function fail(e){if(!panel.isConnected||e.target.tagName==='IMG')return;failed=true;label.textContent='GREŠKA PRI UČITAVANJU · OSVEŽI STRANICU'}
+ window.addEventListener('error',fail,true)
+ return (n,title)=>{
+ if(failed)return
+ bar.value=n;count.textContent=n+'%';label.textContent=title
+ if(n===100){window.removeEventListener('error',fail,true);setTimeout(()=>{panel.style.opacity=0;setTimeout(()=>panel.remove(),540)},520)}
+ }
+})()
+</script>
+
+<script type="application/apex" data-step="4" data-label="POKRETANJE" data-url="src/three.min.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/design.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/classics.js"></script>
+<script type="application/apex" data-step="16" data-label="VOZILA" data-url="src/core.js"></script>
+<script type="application/apex" data-step="38" data-label="PROFIL VOZAČA" data-url="src/profile.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/menu.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/competition.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/driving.js"></script>
+<script type="application/apex" data-step="46" data-label="STAZE" data-url="src/world.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/sound.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/camera.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/effects.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/optics.js"></script>
+<script type="application/apex" data-step="55" data-label="TEKSTURE" data-url="src/photoAssets.js"></script>
+<script type="application/apex" data-step="64" data-label="TEKSTURE" data-url="src/photoAssets1.js"></script>
+<script type="application/apex" data-step="72" data-label="GEOMETRIJA" data-url="src/photoAssets2.js"></script>
+<script type="application/apex" data-step="81" data-label="OSVETLJENJE" data-url="src/photoAssets3.js"></script>
+<script type="application/apex" data-step="90" data-label="MATERIJALI" data-url="src/photo.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/finish.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/atelier.js"></script>
+<script type="application/apex" data-step="96" data-label="GARAŽA" data-url="src/start.js"></script>
+<script>(async()=>{
+const paint=()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))
+const artwork=document.querySelector('#apx img')
+await artwork.decode().catch(()=>{})
+await paint()
+for(const source of document.querySelectorAll('script[type="application/apex"]')){
+ if(source.dataset.step){
+   apexStep(Number(source.dataset.step),source.dataset.label)
+   await paint()
+ }
+ const script=document.createElement('script')
+ if(source.dataset.url){
+   await new Promise((ok,fail)=>{
+     script.onload=ok; script.onerror=fail;script.src=source.dataset.url
+     document.body.append(script)
+   })
+ }else{
+   script.textContent=source.textContent
+   document.body.append(script)
+ }
+ source.remove()
+}
+await paint()
+apexStep(100,'SPREMNO')
+})().catch(e=>{console.error(e);document.getElementById('apxState').textContent='GREŠKA PRI UČITAVANJU · OSVEŽI STRANICU'})
+</script>

@@ -13,7 +13,7 @@ screens.forEach((txt,id)=>{let b=document.createElement('button');b.textContent=
 driver20.textContent=profile.name;money20.textContent=profile.cash.toLocaleString('de-DE')+' €'
 let model=lineup[selected],spec=limits(selected),owned=profile.owned.includes(selected),config=tune(selected)
 model20.textContent=model.name;class20.textContent='KLASA '+vehicleClass(selected)+'   /   '+spec[0]+' KM/H   /   '+(owned?'U GARAŽI':prices[selected]+' €')
-routeLabel.textContent=tab===0?'PRVENSTVO '+(1+profile.cup%3)+' / 03   •   '+(mode?circuits[mode]:districts[origin]):'AFTERGROWTH  /  '+screens[tab].toUpperCase()
+routeLabel.textContent=tab===0?'PRVENSTVO '+(1+profile.cup%3)+' / 03   •   '+(mode?circuits[mode]:districts[origin]):'APEX:UNBOUNDED  /  '+screens[tab].toUpperCase()
 heading20.textContent=tab===0?modes[choice]:model.name
 sub20.textContent=tab===0?introText[choice]:'Motor '+config.lv[0]+'/3   ·   Turbo '+config.lv[1]+'/3   ·   Kočnice '+config.lv[3]+'/3'
 if(tab===0){

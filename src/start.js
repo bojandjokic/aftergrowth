@@ -13,4 +13,4 @@ if(servicing)render9();else draw()
 if(done&&!paid)end20()}
 pilot=read20('active',0);profile=load20();selected=driveId=profile.pick
 let resize20=onresize;onresize=()=>{resize20();quality20()}
-quality20();openHub();requestAnimationFrame(frame)
+quality20();ensureWeatherTarget();R.compile(rainPass,rainCam);openHub();requestAnimationFrame(frame)

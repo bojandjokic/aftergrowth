@@ -42,8 +42,10 @@ fx.fillStyle='white';fx.font='bold 18px monospace';fx.textAlign='center';fx.fill
 fx.fillStyle='white';fx.font='bold 20px monospace';fx.fillText(ratioGear,512,521);fx.restore()}
 function extraWeather(){
 if(photo)return
-if(weatherEvent==='SNOW'||weatherEvent==='ICE'){fx.fillStyle='#ffffffb0';for(let i=0;i<340;i++){let x=mod(i*77+clock*(22+i%27),1024),y=mod(i*73+clock*(65+i%31*4),576);fx.fillRect(x,y,1+i%3,1+i%3)}}
-if(weatherEvent==='DUST'||weatherEvent==='FOG'){fx.fillStyle=weatherEvent==='DUST'?'#c478302e':'#b6c6cec0';fx.globalAlpha=.38;fx.fillRect(0,0,1024,576);fx.globalAlpha=1}
+if(weatherMix.snow>.001){fx.globalAlpha=min(1,weatherMix.snow*3);fx.fillStyle='#ffffffb0';for(let i=0;i<340*weatherMix.snow;i++){let x=mod(i*77+clock*(22+i%27),1024),y=mod(i*73+clock*(65+i%31*4),576);fx.fillRect(x,y,1+i%3,1+i%3)}}
+for(const key of ['fog','dust'])if(weatherMix[key]>.001){
+fx.fillStyle=key==='dust'?'#c478302e':'#b6c6cec0';fx.globalAlpha=.38*weatherMix[key];fx.fillRect(0,0,1024,576)}
+fx.globalAlpha=1
 if(damage>54&&orbit===4){fx.strokeStyle='#ffffff77';fx.lineWidth=1;for(let j=0;j<9;j++){fx.beginPath();fx.moveTo(235,224);for(let k=1;k<=6;k++)fx.lineTo(235+cos(j*.69)*k*19+sin(j*k)*6,224+sin(j*.69)*k*16);fx.stroke()}}}
 function takePhoto(){
 if(!photo&&!replaying)return
