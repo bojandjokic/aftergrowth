@@ -2,6 +2,14 @@
 function junction32(q,add){
  gantry37(q-18)
  for(let side of [-1,1]){
+  for(let cross of [0,1]){
+   let x=side*(cross?12:9.35),z=side*(cross?5.6:-7.5)
+   add(q+z,x,2.1,.15,4.4,.15,0x283034)
+   add(q+z,x,4.1,cross?.32:.66,1.96,cross?.66:.32,0x13171c)
+   for(let k=0;k<3;k++)add(q+z,x,4.72-k*.62,.53,.52,.53,0xffffff,(cross?lampsEW:lampsNS)[k],lens)
+  }
+ }
+ for(let side of [-1,1]){
   for(let i=0;i<9;i++){
    let pos=path(q+i,side*(10+i*.78))
    box(pos.x,pos.y+.008,pos.z,11-i*.58,.024,1.14,0x393d42,lit,heading(q))
@@ -87,15 +95,21 @@ function roadTick32(dt){
  if(u>1113&&u<1119&&lane*(stage20(s)%2?1:-1)>4.33-(lineup[driveId].w||2)/2&&!cool&&v>1){let speed=v;crash(["RADOVI",lane,0]);v=speed*.4}
  for(let [i,p] of chase32.cross.entries()){
   let dir=i%2?1:-1,offset=dir*2.2
-  let d=dir*(mod(elapsed*15+i*25+q*.31,100)-50)
+  if(p.node42!==q){p.node42=q;p.x42=-49+Math.floor(i/2)*23}
+  let stop=-13-p.model.len*.5,green=clock%24>=12&&clock%24<21
+  let step=min(dt*13.5,!green&&p.x42<=stop+.01?max(0,stop-p.x42):100)
+  let peer=chase32.cross[(i+2)%4]
+  if(peer.node42===q&&peer.x42>p.x42)step=min(step,max(0,peer.x42-p.x42-9))
+  p.x42+=step;if(p.x42>51)p.x42=-51
+  let d=dir*p.x42
   p.m.visible=abs(s-q)<300&&abs(d)<48
   if(!p.m.visible)continue
   let yaw=heading(q)
   p.m.position.copy(path(q,d));p.m.position.x+=sin(yaw)*offset;p.m.position.z+=cos(yaw)*offset
   p.m.rotation.set(0,yaw-dir*pi/2,0)
-  for(let w of p.wheels)w.rotation.x-=15*dt/p.model.radius
+  for(let w of p.wheels)w.rotation.x-=step/p.model.radius
   if(!cool&&abs(s-q+offset)<(lineup[driveId].len||4.5)/2+p.model.w/2&&abs(lane+gap37(s,quick)-d)<p.model.len/2+(lineup[driveId].w||2)/2){
-   let before=v;v=hypot(v,15)*.72;crash(['RASKRSNICA',d,0]);v=before*.41
+   let before=v;v=hypot(v,step/max(.001,dt))*.72;crash(['RASKRSNICA',d,0]);v=before*.41
   }
  }
 }

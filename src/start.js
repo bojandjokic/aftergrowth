@@ -6,7 +6,7 @@ if(inspect||servicing){render9();motorFrame();return}
 if(replaying){updateReplay(dt);draw();return}
 if(!paused)introTime=max(0,introTime-dt);controller()
 if(!paused&&!done&&!photo){
-wet+=clamp((weather<0?+(mod(clock,74)>39):weather)-wet,-dt*.7,dt*.7)
+climate42(dt)
 if(choice===6)phase=Math.PI-clock*.042
 for(let j=dt;j>0&&!done&&!servicing;j-=.016)tick(min(.016,j))}
 if(servicing)render9();else draw()

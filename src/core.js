@@ -1129,7 +1129,7 @@ group.add(merged)}}
 if(big)heavy24(m,truck,col,b,i);panels24(m,col);consolidate(m);batch(m);rotors.forEach(batch)
 S.add(m);return {m,len,w,reflection,rotors,name:({0:'Linea S',1:'Summit LX',3:'Northline T8',4:'Metro 07',5:'Linea RS',6:'Summit Touring',8:'Solara T8',9:'Coast Express',10:'Linea SE',11:'Summit Trail',13:'Montana T8'})[i]}}
 for(let i=0;i<16;i++)cars.push(vehicle(i))
-function spawn(p,i,q){p.q=q;p.d=[6.5,-2.2,2.2,-6.5][i%4];p.velocity=[17,-20,24,-26][i%4];p.cool=0;p.cruise=p.velocity;p.to=p.d;p.signal=0}
+function spawn(p,i,q){p.q=q;p.d=[6.5,-2.2,2.2,-6.5][i%4];p.velocity=[17,-20,24,-26][i%4];p.cool=0;p.cruise=p.velocity;p.to=p.d;p.signal=0;init42(p,i)}
 let skid=0,slide=0,splash=0,stormWait=7,boltAge=10,rumble=-1
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 function sheltered(q){let r=mod(q,1200);return [0,3,4].includes(zone(q))&&r>=850&&r<1024||abs(r-180)<12||abs(r-1080)<12}
@@ -1233,10 +1233,10 @@ let a=path(s,lane,quick),b=path(s+10,lane,quick),grade=Math.round((b.y-a.y)*100/
 let u=mod(s,1200)
 return p?'⚠ POTHOLE '+(p.d<0?'LEFT':'RIGHT')+' · '+Math.ceil(p.q-s)+' m':u>=117&&u<=351?'⚠ S-BEND':abs(grade)>14?(grade>0?'▲ UPHILL ':'▼ DOWNHILL ')+abs(grade)+'%':''}
 
-function depth12(){return clamp((wet-.18)/.66,0,1)}
+function depth12(){return clamp((film42-.18)/.66,0,1)}
 function traction(dt){
 let force=0,drift=0
-if(wet>.18)for(let p of pools(Math.floor(s/120)*120)){
+if(film42>.18)for(let p of pools(Math.floor(s/120)*120)){
 if(p.cut!==quick||abs(s-p.q)>p.L+2)continue
 for(let side of [-1,1])for(let z of [-1.49,1.49]){
 let d=((lane+side-p.d)/p.w)**2+((s+z-p.q)/p.L)**2
@@ -1245,13 +1245,13 @@ let target=depth12()*clamp((v-3)/34,0,1)*force
 splash=force*depth12()*clamp(v/16,0,1)
 skid+=(target-skid)*dt*(target>skid?21:3.4)
 slide+=(target*(drift*9+sin(s*.24)*2.8+steer*2.1)-slide)*dt*(target>.05?12:3.8)
-if(v<1||wet<=.18)skid=slide=0
+if(v<1||film42<=.18)skid=slide=0
 v*=1-skid*.18*dt}
 const cloudBolt=texture(512,512,g=>{})
 let lightning=new T.Mesh(new T.PlaneGeometry(200,176),new T.MeshBasicMaterial({map:cloudBolt,transparent:true,depthWrite:false,fog:false,blending:T.AdditiveBlending}))
 lightning.visible=false;S.add(lightning)
 function strike(){
-boltAge=0;rumble=.75+Math.random()*2.1;stormWait=13+Math.random()*21
+boltAge=0;rumble=(300+Math.random()*1150)/343;stormWait=13+Math.random()*21
 let h=cloudBolt.image.getContext('2d');h.clearRect(0,0,512,512)
 let root=205+Math.random()*102
 function arc(x,y,num,dir,width){
@@ -1324,7 +1324,7 @@ function streamRoad(anchor){
 function restart(){resetRoad32();cancelDistant();last14=-1;bump14=0;skid=slide=splash=boltAge=0;boltAge=10;rumble=-1;stormWait=7;
 for(let group of chunks.values())dispose(group);chunks.clear();anchorLight=-1000
 motion40.meters=0;driveYaw=null;tailSlip35=steering35=0;n=0;s=elapsed=v=steer=0;quick=paused=false;lane=2.2;left=35;charge=1;cp=400;done='';popTime=flash=0;restore11();jets.forEach(j=>j.visible=false);flash=0;orbit=0
-rotateBalkan();cars.forEach((p,i)=>spawn(p,i,24+i*37));next.textContent='ESC MENU';traceAt=-5;traces.forEach(m=>m.visible=false)}
+rotateBalkan();cars.forEach((p,i)=>spawn(p,i,24+i*(zone(s)===0?12:30)));next.textContent='ESC MENU';traceAt=-5;traces.forEach(m=>m.visible=false)}
 race.onclick=()=>reset20();next.onclick=()=>input('escape',true);reset.onclick=()=>{driveYaw=null;tailSlip35=steering35=0;lane=quick?0:2.2;v=steer=skid=slide=splash=0}
 function input(k,b){
 if(b&&!inspect&&k==='f'&&!servicing&&fuelNear35()){enterFuel35();return}
@@ -1334,6 +1334,7 @@ if(photo||replaying){if(b&&k=='escape')exitCamera();if(b&&k=='c')orbit=(orbit+1)
 if(!inspect&&!servicing&&b){
 if(k==='escape'||k==='2'){if(!n||done||confirm('Napusti trenutnu vožnju?'))openHub();return}
 if(done){if(k==='1')again20.click();return}
+if(k==='u'){horn42();return}
 if(k==='h'){photoMode();return}
 if(k==='q'||k==='e'){motion40.clutch=.135;manualGear=clamp(manualGear+(k==='q'?-1:1),1,6);return}
 if(k==='x'){wipers=(wipers+1)%3;say20('Brisači '+wipers);return}
@@ -1388,10 +1389,14 @@ let limit=branch37()
 if(lane>0&&!quick)limit+=3.55*clamp((30-abs(mod(s,1200)-60))/12,0,1)
 if(abs(lane)>limit){lane=Math.sign(lane)*(limit-.75);let before=v;v*=.32;crash(['BARRIER',lane,0]);v=before*.68;tailSlip35=steering35=steer=0;driveYaw=heading(s,quick)+Math.sign(lane)*.08}
 accelerationAI(dt);for(let [i,p] of cars.entries()){
-p.q+=dt*p.velocity;p.cool-=dt
-if(p.q<s-55||p.q>s+730)spawn(p,i,s+480+i*13)
+p.q+=dt*p.velocity;p.d=p.base42+gap37(p.q,p.route42);p.cool-=dt
+if(p.q<s-55||p.q>s+730){
+ let at=s+(zone(s)===0?160+i*11:380+i*13)
+ while(cars.some(b=>b!==p&&abs(b.q-at)<11&&abs(b.d-[6.5,-2.2,2.2,-6.5][i%4])<2.5))at+=12
+ spawn(p,i,at)
+}
 if(p.cool<=0&&abs(p.q-s)<p.len/2+(lineup[driveId].len||4.5)*.46&&abs(p.d-lane-gap37(s,quick))<(lineup[driveId].w||2.16)*.5+p.w/2){let before=v
-const frontal=p.velocity<0&&p.q>=old&&abs(p.d-lane-gap37(s,quick))<.36*((lineup[driveId].w||2.16)+p.w)&&cos(driveYaw-heading(p.q))>.72
+const frontal=p.cruise<0&&p.q>=old&&abs(p.d-lane-gap37(s,quick))<.36*((lineup[driveId].w||2.16)+p.w)&&cos(driveYaw-heading(p.q))>.72
 if(frontal){cool=0;v=abs(v-p.velocity);crash(['ČEONI SUDAR',p.d,0]);damage=100;impact='ČEONI SUDAR · 100%';v=0;done='WRECKED';return}
 v=abs(v-p.velocity)*.63;crash(['TRAFFIC',p.d,0,p.q<s?1:-1]);v=before*.49;p.cool=2}
 }
@@ -1429,12 +1434,12 @@ let inside=sheltered(s)
 beam.intensity=(inside?1:night)*448+wet*39
 beam.position.copy(path(s+2.46,lane,quick));beam.position.y+=.76
 beam.target.position.copy(path(s+19,lane,quick));beam.target.position.y+=.28
-overcast.set(wet,night,inside?.06:zone(s)==0?.42:1)
+overcast.set(film42,night,inside?.06:zone(s)==0?.42:1)
 for(let l of lamplight)l.w=0
-if(wet<.001)return
+if(film42<.001)return
 let i=0
 for(let p of cars.filter(p=>p.m.visible&&abs(p.q-s)<43).sort((a,b)=>abs(a.q-s)-abs(b.q-s)).slice(0,4)){
-let f=p.velocity<0?-1:1,back=orbit===3||orbit===2
+let f=p.cruise<0?-1:1,back=orbit===3||orbit===2
 if((p.q-s)*(back?-1:1)<0)continue
 for(let side of [-1,1]){
 let u=path(p.q+(back?1:-1)*p.len*.5,p.d+side*p.w*.338)
@@ -1490,8 +1495,9 @@ C.fov=63+v*.18;C.updateProjectionMatrix()
 place(gate,cp);gate.visible=!replaying&&!photo;position20();startFilm();animateWorld();renderVehicles();effects20();effects40()
 for(let far of far40.values())far.visible=false
 for(let p of cars){p.m.visible=!replaying&&p.q>s-90&&p.q<s+345;if(!p.m.visible)continue
-for(let rotor of p.rotors){rotor.visible=true;rotor.rotation.order="YXZ";rotor.rotation.x=-p.q*Math.sign(p.cruise||1)/(p.radius||(p.bike?.332:p.len>6?.456:.349));if(!p.bike&&rotor.position.z<0&&(p!==transport31[1]||rotor.position.z<-4))rotor.rotation.y=clamp((p.d-p.to)*.04,-.13,.13)*Math.sign(p.cruise||1)}place(p.m,p.q,p.d);if(p.velocity<0)p.m.rotateY(pi);p.m.position.y+=.033;if(p.bike){let bank=bikeBank(0,abs(p.velocity),p.q,false)*Math.sign(p.velocity);p.m.rotateZ(bank);alignShadow(p.m,p,bank)}
-p.reflection.material.color.set(p.velocity<0?0xffeead:0xff1836);p.reflection.visible=false;distant40(p,cars.indexOf(p))}
+for(let rotor of p.rotors){rotor.visible=true;rotor.rotation.order="YXZ";rotor.rotation.x=-p.q*Math.sign(p.cruise||1)/(p.radius||(p.bike?.332:p.len>6?.456:.349));if(!p.bike&&rotor.position.z<0&&(p!==transport31[1]||rotor.position.z<-4))rotor.rotation.y=clamp((p.base42-p.to)*.04,-.13,.13)*Math.sign(p.cruise||1)}place(p.m,p.q,p.base42??p.d,p.route42);if(p.cruise<0)p.m.rotateY(pi);p.m.position.y+=.033;if(p.bike){let bank=bikeBank(0,abs(p.velocity),p.q,false)*Math.sign(p.velocity);p.m.rotateZ(bank);alignShadow(p.m,p,bank)}
+p.reflection.material.color.set(p.cruise<0?0xffeead:0xff1836);p.reflection.visible=false;distant40(p,cars.indexOf(p))}
+mistCars42()
 let day=clamp(.5+.67*cos(clock*.042+phase),0,1),night=1-day
 if(abs(s-anchorLight)>15){R.shadowMap.needsUpdate=true;let p=path(s+32);sun.target.position.copy(p);sun.position.copy(p).add(new V(-82,87,-54));anchorLight=s}
 for(let m of towers)m.emissiveIntensity=.076+night*1.84
@@ -1503,7 +1509,7 @@ S.children[0].groundColor.setHex(0x968979).lerp(new T.Color(0x9da3af),wet)
 shadow.material.opacity=.94-.31*wet
 paint.envMapIntensity=1.68-wet*.67-night*.27;glass.envMapIntensity=1.34-wet*.54-night*.25
 S.fog.color.set(0x202641).lerp(new T.Color(0xd6dde0),day).lerp(new T.Color(0x202735).lerp(new T.Color(0x8594a5),day),wet*.87);S.fog.density=.004+wet*.002
-asphalt.roughness=.97-wet*.47;asphalt.normalScale.setScalar(.37-.19*wet);asphalt.color.setScalar(1-.29*wet-.19*night)
+asphalt.roughness=.97-film42*.47;asphalt.normalScale.setScalar(.37-.19*film42);asphalt.color.setScalar(1-.29*film42-.19*night)
 reflections(night);signals(clock);showStorm(night)
 blendWeather()
 S.fog.density+=(.022-S.fog.density)*min(1,weatherMix.fog+weatherMix.dust)
@@ -1544,7 +1550,7 @@ if(hole.q<s||hole.q>s+320)continue
 let v=dot(hole.q,hole.d-(hole.cut?bulge(hole.q):0));g.fillStyle='#ffba35';g.beginPath();g.arc(82+v[0]*cos(heading(s,quick))-v[1]*sin(heading(s,quick)),125+v[0]*sin(heading(s,quick))+v[1]*cos(heading(s,quick)),2.5,0,TAU);g.fill()}
 let u=mod(s,1200)
 district.textContent=names[zone(s)]+' · '+(s/1000).toFixed(2)+' KM'
-statusline.textContent=(mode?'LAP '+min(2,1+Math.floor(s/loops[mode]))+'/2 · ':'')+(wet>.4?'RAIN':'DRY')+' · '+(night>.6?'NIGHT':'DAY')
+statusline.textContent=(mode?'LAP '+min(2,1+Math.floor(s/loops[mode]))+'/2 · ':'')+(weatherMix.snow>.15?'SNOW '+Math.round(snow42.value*100)+'%':wet>.6?'STORM':wet>.1?'RAIN':film42>.1?'WET':'DRY')+' · '+limit42(s)+' km/h'+(wind42?' · WIND '+(wind42>0?'→':'←'):'')+' · '+(night>.6?'NIGHT':'DAY')
 msg.innerHTML=paused?'PAUSED · P':done?done+' · 1 RESTART':!n?'W / ↑  START　<i>35 s</i>':'<span style="background:#12162ecd;padding:7px;color:'+(left<9?'#ff6860':'#d4ff81')+'">'+left.toFixed(1)+' s</span><small>CP '+(1+Math.floor(u/400))+'/3 · '+Math.ceil(cp-s)+' m</small><small>'+(popTime>0?pop:quick===2?'SERVISNA RUTA':quick?'PREČICA':fork37(s)>-90&&fork37(s)<7?'↖ PREČICA　 ↑ PRAVO　 ↗ PUMPA':'')+'</small>'
 speed.textContent=Math.round(v*3.6);bar.style.transform='scaleX('+charge+')';feedback.textContent=flash>0?impact:skid>.105?'⚠  AQUAPLANING':warning14();feedback.style.color='#ffcd51';repair.textContent='DAMAGE '+damage+'% · GARAGE '+Math.ceil(1200-mod(s,1200))+' m'
 dash20();roadHud32();fuelHud35();motorFrame()}

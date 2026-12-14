@@ -28,7 +28,7 @@ function power40(dt,gas,boost,throttle,brake){
  let edge=quick===true?3.45:quick===2?6.65:8.1
  let rough=abs(lane)>edge&&abs(fork37(s)-112)>29
  let road=weatherEvent==='ICE'?.43:weatherMix.snow>.45?.64:weatherEvent==='FLOOD'&&!quick?.61:rough?(zone(s)===2?.55:.72):1
- m.grip=clamp(road*(1-.21*wet-.44*skid)*(1-.0024*Math.max(...wear))*(m.flat<0?1:.65)+upgrades()[4]*.025,.24,1.06)
+ m.grip=clamp(road*(1-.21*film42-.16*snow42.value-.07*mud42.value-.44*skid)*(1-.0024*Math.max(...wear))*(m.flat<0?1:.65)+upgrades()[4]*.025,.24,1.06)
  m.clutch=max(0,m.clutch-dt)
  let open=profile.manual&&(keys.z||m.clutch>0)
  if(open){throttle=0;rpm=gas?min(8500,rpm+2850):1100}
@@ -77,7 +77,7 @@ function turn40(dt,L,loss){
  let slip=clamp((abs(want)*v-10)/30,0,1)
  let angle=bike?0:-Math.sign(m.yaw)*slip*((drive==='RWD'?.115+m.slip*.08:drive==='FWD'?.055:.073)+(1-m.grip)*.18+(drift?.15:0))
  tailSlip35+=(angle-tailSlip35)*(1-Math.exp(-dt*(abs(angle)>abs(tailSlip35)?4:8)))
- return -dt*m.yaw
+ return -dt*(m.yaw+wind42*.012*clamp(v/19,0,1))
 }
 function wheels40(){
  const m=motion40

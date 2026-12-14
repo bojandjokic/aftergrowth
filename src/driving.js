@@ -39,25 +39,6 @@ if(s<traceAt+.95)return;traceAt=s
 for(let f of [-1,1]){
 let m=traces[traceId];if(!m){m=new T.Mesh(quad,new T.MeshBasicMaterial({color:0x07070a,transparent:true,opacity:.64,side:T.DoubleSide}));S.add(m);traces.push(m)}
 traceId=(traceId+1)%100;m.visible=true;place(m,s-1.55,lane+f*.91,quick);m.rotateX(-pi/2);m.scale.set(.26,1.82,1);m.position.y+=.057}}
-function accelerationAI(dt){
-for(let [i,p] of cars.entries()){
-if(!p.cruise){p.cruise=p.velocity;p.to=p.d;p.signal=0}
-let dir=Math.sign(p.cruise),target=abs(p.cruise)
-let ahead=cars.find(b=>b!==p&&abs(b.d-p.d)<2.1&&(b.q-p.q)*dir>0&&(b.q-p.q)*dir<25)
-let block=hazardAt(p.q+dir*12)
-let obstruction=block&&abs(p.d-block.d)<2.75
-if((ahead||obstruction)&&p.signal<=0){
-let other=dir*(abs(p.d)>4?2.2:6.5)
-if(!cars.some(b=>b!==p&&abs(b.d-other)<2&&abs(b.q-p.q)<19)&&abs(p.q-s)>12){
-p.to=other;p.signal=2.3}}
-if(ahead)target=min(target,max(0,abs(ahead.velocity)+(abs(ahead.q-p.q)-12)*.42))
-if(obstruction)target=5
-if(weatherEvent==='JAM')target*=.48
-p.velocity+=clamp(dir*target-p.velocity,-dt*8,dt*8)
-p.signal=max(0,p.signal-dt)
-if(p.signal<1.8)p.d+=clamp(p.to-p.d,-3.1*dt,3.1*dt)
-if(!p.indicator){p.indicator=part(p.m,0,.76,p.len/2+.18,.22,.09,.05,0xffa319,true)}
-p.indicator.visible=p.signal>0&&sin(clock*12)>0;p.indicator.position.x=(p.to*dir>4?1:-1)*p.w*.41}}
 const incidents=['WORKS','DEER','FLOOD','ROCKS','BREAKDOWN','JAM','TRAIN','BRIDGE','CLOSED','OUTAGE','ICE','FOG','DUST','SNOW']
 function incident(q){let stage=Math.floor(q/1200),z=stage20(q)
 return (['WORKS','DEER','DUST','ROCKS','FLOOD','BREAKDOWN','SNOW','FOG','OUTAGE','BRIDGE','CLOSED','JAM','TRAIN','ICE','DEER','ROCKS'])[z]}

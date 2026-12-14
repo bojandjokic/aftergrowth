@@ -47,12 +47,17 @@ asphalt.bumpMap=null;asphalt.normalMap=texture23('asphalt_02_nor_gl',4,14);aspha
 asphalt.roughnessMap=texture23('asphalt_02_rough',4,14)
 let road23=asphalt.onBeforeCompile
 asphalt.onBeforeCompile=function(sh){
-road23.call(this,sh);sh.uniforms.tar23={value:asphalt23}
-sh.fragmentShader='uniform sampler2D tar23;\n'+sh.fragmentShader.replace('#include <map_fragment>',`
+road23.call(this,sh);sh.uniforms.tar23={value:asphalt23};sh.uniforms.snow42=snow42;sh.uniforms.mud42=mud42
+sh.fragmentShader='uniform float snow42,mud42;uniform sampler2D tar23;\n'+sh.fragmentShader.replace('#include <map_fragment>',`
 #include <map_fragment>
 vec3 tar=texture2D(tar23,vMapUv*vec2(4.,14.)).rgb;
 float mask=smoothstep(.096,.32,diffuseColor.g);
-diffuseColor.rgb=mix(tar*.67+diffuseColor.rgb*.39,diffuseColor.rgb,mask);`)}
+diffuseColor.rgb=mix(tar*.67+diffuseColor.rgb*.39,diffuseColor.rgb,mask);
+float shoulder42=smoothstep(.18,.48,abs(fract(vMapUv.x)-.5));
+float grit42=clamp(tar.r*3.5,.0,1.);
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.071,.036)*(.54+grit42),mud42*(.18+.64*shoulder42)*grit42);
+float drift42=clamp(snow42*(.64+.38*grit42+.23*shoulder42),0.,.97);
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.77,.84,.91)*(.73+.31*grit42),drift42);`)}
 for(let [id,key] of [[1,'aerial_grass_rock'],[3,'rocky_terrain_02'],[4,'aerial_grass_rock']]){
 let mat=new T.MeshStandardMaterial({map:texture23(key+'_diff',2,8),normalMap:texture23(key+'_nor_gl',2,8),roughnessMap:texture23(key+'_rough',2,8),side:T.DoubleSide})
 if(id!==3)mat.color.setHex(0xb3efad);mat.normalScale.set(.55,.55);earth[id]=mat;relief22(mat)}

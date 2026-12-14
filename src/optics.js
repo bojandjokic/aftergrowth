@@ -83,7 +83,7 @@ strength22.value=amount}
 let outdoor22=false,face22=0,lastProbe22=-100,lastSky22=-1
 function updateOptics22(day){
 for(let lens of lenses26){lens.emissive.setRGB(1,.84,.55);lens.emissiveIntensity=.035+(1-day)*2.7+wet*.16}
-wetPanel24.value=wet
+wetPanel24.value=film42
 lighting40(day)
 let quality=profile.quality
 for(let g of halos22){
@@ -114,7 +114,7 @@ outdoor22=true
 }finally{R.setRenderTarget(null);R.shadowMap.needsUpdate=update;for(let child of hidden)child.visible=true}}
 // Use the previous main camera frame for the road. No second world draw.
 ensureWeatherTarget()
-strength22.value=quality&&blurFrame&&wet>.01&&!photo&&orbit===lastWetOrbit?wet*(.215+.094*day):0
+strength22.value=quality&&blurFrame&&film42>.01&&!photo&&orbit===lastWetOrbit?film42*(.215+.094*day):0
 if(photo)blurFrame=false
 }
 function studioEnvironment22(){env.texture.generateMipmaps=true;probe.position.set(0,0,0);probe.update(R,studio);outdoor22=false;face22=0}
@@ -220,7 +220,7 @@ function blendWeather(){
  const step=dt*.85
  for(const k of ['snow','fog','dust']){
    const on=weatherEvent===k.toUpperCase()||(k==='snow'&&weatherEvent==='ICE')
-   weatherMix[k]+=clamp(Number(on)-weatherMix[k],-step,step)
+   weatherMix[k]+=clamp(max(Number(on),k==='fog'?valley42:0)-weatherMix[k],-step,step)
  }
 }
 const wetTarget={value:null},wetSpeed={value:0},wetZero=new T.Vector2()

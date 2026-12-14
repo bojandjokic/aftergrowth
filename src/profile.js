@@ -80,7 +80,7 @@ weatherMix.snow=weatherMix.dust=weatherMix.fog=lastWeatherClock=0;blurFrame=fals
 routeChoice={};setupMode();restart();introTime=reduced?0:3.8;paid=false;prize=driftScore=accum20=dirty20=0;perfect=true;manualGear=ratioGear=1
 wear.fill(0);heat=brakeTemp=dive=lean=spin20=fallTime=0;eventClock=-1;eventHit=signal20=finishReason=weatherEvent='';alarm20=0
 capture=[];recordAt=0;bestGhost=choice===8?ghost34():null;ghostAt=0;clock=0;phase=choice===6?Math.PI:0;wet=choice===5?1:0;weather=choice===5?1:-1
-makePlayer();resetOpponents();renderVehicles()
+resetClimate42();makePlayer();resetOpponents();renderVehicles()
 profile.attempts++;save();setStation(profile.station)
 }
 
