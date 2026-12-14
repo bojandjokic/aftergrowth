@@ -1,0 +1,93 @@
+# Aftergrowth 2.7
+
+![Aftergrowth 2.7](preview.jpg)
+
+Otvori Aftergrowth_27.html u desktop browseru sa uključenom WebGL podrškom. Izaberi profil i režim, pokreni vožnju i pritisni W. Ako slika zastajkuje, smanji kvalitet grafike.
+
+## Vožnja
+
+- WASD ili strelice za vožnju, Shift za turbo, razmak za drift. Q i E menjaju stepen prenosa u ručnom režimu.
+- C menja kameru. Četiri pritiska od početnog pogleda vode u kabinu. X menja brzinu brisača.
+- B menja kišu, N menja doba dana. Izazovi sa fiksnim uslovima ograničavaju ove komande.
+- T menja stanicu. Za sopstvenu muziku odaberi lokalne audio-fajlove u meniju. Snimci se biraju ponovo nakon učitavanja.
+- H otvara foto-režim. Povuci mišem za rotaciju i koristi točkić za zum. Esc zatvara prikaz.
+- G uključuje prikaz preko celog ekrana. P pauzira. R vraća vozilo na put. V otvara pregled vozila. Esc vodi u meni tokom vožnje.
+- Na standardnom kontroleru levi stik upravlja, RT i LT daju gas i koče, A aktivira turbo, B drift, Y kameru.
+
+## Etape i garaža
+
+U Endless Run počinješ sa 35 sekundi. Svaka kapija dodaje 16 sekundi. Posle tri kapije sledi servis na prelazu u narednu etapu. F popravlja vozilo uz kaznu od 15 sekundi. Enter ili Esc preskače servis. Pregled vozila i povratak na put ne popravljaju štetu.
+
+U karijeri osvoji tri trke za pehar. Kapija donosi 100 €, etapa 1.000 €, čista etapa još 500 €, oboren lični rekord 750 €, pobeda 2.500 €, a pehar 15.000 €. Početni budžet je 4.500 €. Slobodna vožnja nema odbrojavanje.
+
+Profili, kupljena vozila i rekordi čuvaju se lokalno u browseru. Koristi isti browser i istu putanju fajla. Privatni režim i blokirano lokalno skladište mogu sprečiti trajno čuvanje. Replay prati putanju igrača. Za vožnju protiv svog duha prvo završi odgovarajuću trku.
+
+## Projekat
+
+index.html učitava skripte iz src redom. Izmene izvornog koda objedini komandom python3 build.py iz direktorijuma Aftergrowth. Za lokalni server možeš pokrenuti python3 -m http.server 8080 i otvoriti http://localhost:8080.
+
+Three.js je priložen sa licencom. Igra sklapa vozila u kodu radi animacije delova. GLB datoteke su statični izvozi za dalju obradu. Predeli koriste zajedničku proceduralnu osnovu i regionalne detalje. Fizika je arkadna. Događaji na putu su skriptovani. Radio generiše instrumentalne petlje preko Web Audio API-ja.
+
+## Grafika 2.2
+
+Za najviše detalja na računaru izaberi High ili Ultra u podešavanjima profila. High koristi dinamičke odraze okruženja na vozilima. Ultra dodatno osvežava senku vozila svakog kadra. Od Medium naviše koriste se odrazi iz druge kamere na kiši i na podu garaže. Low zadržava jednostavnije osvetljenje za slabije grafičke kartice.
+
+Za razgledanje izaberi V, za fotografiju H, za promenu vremena B i za promenu doba dana N. Koristi miš i točkić za ugao i udaljenost kamere.
+
+Optički efekti su u src/optics.js. Odraz na putu računa se u odnosu na nagib podloge kod igrača i bledi u daljini. Na naglim promenama nagiba moguća su odstupanja. Odraz okruženja se postepeno osvežava. Detalji, materijali i osvetljenje računaju se u igri. GLB izvozi su statični i ne sadrže efekte renderera.
+
+## Izdanje 2.3
+
+U verziji 2.3 novi profili su počinjali sa modelom Ferrari 458 Italia. Postojeći profili sa iste adrese dobijaju ga besplatno u garaži. Promena imena HTML fajla može promeniti pristup lokalnim snimcima u browseru. Vozač se prikazuje tokom vožnje. Za pregled auta koristi V i prevlačenje mišem. Za odraze u vožnji preporučuje se High. Na sporijem računaru izaberi Medium.
+
+Projekat sadrži originalni model assets/photo/auto.glb. Učitava se prilagođena verzija iz mesh.bin i nodes.json, ugrađena sa teksturama u skriptu photoAssets.js. Za ponovno pakovanje originalnog modela može se koristiti python3 pack.py uz DracoPy i NumPy. Obična izgradnja pomoću python3 build.py ne zahteva dodatne pakete. Ostalih 17 modela nastaje u kodu, a njihovi statični izvozi su u assets. Promene na motociklima uključuju profil pneumatika, šare, oblik rezervoara, poklopac, detalje motora i zadnja svetla.
+
+## Autori i izvori
+
+Ferrari 458 Italia — vicent091036. Pripisivanje prema primeru Three.js. Licenca CC BY 4.0. Model je prilagođen za igru promenom zapisa geometrije, materijala, animacije upravljanja i povezivanjem sa vozačem. Izvorna stranica na Sketchfabu nije bila dostupna prilikom izrade. Informacija o licenci preuzeta je iz sekundarnih izvora. Za javnu distribuciju proveriti originalne uslove.
+
+- https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6
+- https://github.com/mrdoob/three.js/blob/dev/examples/webgl_materials_car.html
+- https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/ferrari.glb
+- https://creativecommons.org/licenses/by/4.0/
+
+Poly Haven — CC0. Materijali imaju mape boje, normale i hrapavosti. Panorame su u RGBE formatu. Spoljašnja ima 1024 × 512, a hala 2048 × 1024 piksela.
+
+- https://polyhaven.com/license
+- https://polyhaven.com/a/asphalt_02
+- https://polyhaven.com/a/aerial_grass_rock
+- https://polyhaven.com/a/rocky_terrain_02
+- https://polyhaven.com/a/empty_warehouse_01
+- https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+## Izdanje 2.4
+
+U garaži je 18 vozila. Leva i desna strelica menjaju model, a V otvara pregled tokom vožnje. U pregledu možeš da okrećeš model mišem i zumiraš točkićem. Na High i Ultra vozila koriste dinamične odraze okruženja. Za slabiji računar izaberi Medium ili Low. Novi detalji povećavaju opterećenje grafike.
+
+Svih 18 modela ima unapred izračunato ambijentalno senčenje. Podaci su u assets/photo/shade0.bin do shade17.bin. Lak na kiši dobija sitne kapljice vidljive izbliza. Zaobljeni paneli, kabine i detalji motocikala definišu se u src/design.js i src/core.js. Završno senčenje nalazi se u src/finish.js. Prototipovi iz saobraćaja dele geometriju sa modelima u garaži. Ferrari koristi uvezeni model. Ostali modeli su proceduralni. Statični GLB izvozi ne uključuju animacije, natpise sa tekstura i sve efekte igre.
+
+Za ponovno računanje senčenja posle izmene geometrije pokreni python3 build.py pa python3 bake24/dump.py, zatim python3 bake24/bake.py i na kraju python3 build.py iz direktorijuma Aftergrowth. Ovaj opcioni postupak koristi Python, numpy, embreex i playwright sa instaliranim Chromiumom. Za samo igranje nije potrebna instalacija.
+
+## Izdanje 2.5 • Klasici
+
+Nov profil počinje za volanom crvenog Yuga 55. U garaži su odmah dostupni Yugo 55, Zastava 101 sa okruglim farovima, italijanski Fiat 125, VW Beetle, Yugo 45 i Zastava 101 Mediteran. Izaberi model, zatim režim trke i pokreni vožnju. U pregledu vozila pritisni V, vuci mišem i koristi točkić za zumiranje. Na profilu koji već ima izabrano vozilo promeni ga u garaži.
+
+Klasični modeli zamenjuju šest pozicija serija Linea i Summit u garaži i u saobraćaju. Ako koristiš isti prostor za čuvanje podataka, delovi i boje vezani za te pozicije ostaju sačuvani. Sportski spojler iz ranije verzije ne prikazuje se na klasicima. Sportski automobili Vesper GT i Ferrari 458 Italia, motocikli, autobusi i kamioni ostaju u igri.
+
+Nove karoserije su originalne interpretacije iz src/classics.js. Proporcije i oprema su približne, performanse su podešene za igru. Fotografije nisu zalepljene na vozila. U prikazu igre točkovi su pokretni, a staklo, svetla, odsjaji, tablice i senčenje računaju se u browseru. Statične GLB verzije u direktorijumu assets sadrže spojenu geometriju sa materijalima. Ne uključuju animacije, tekstualne oznake i efekte renderera.
+
+Za orijentaciju pri oblikovanju korišćeni su podaci i prikazi modela iz sledećih izvora.
+
+- https://historicdb.fia.com/sites/default/files/car_attachment/1601063701/homologation_form_number_5245_group_a.pdf
+- https://historicdb.fia.com/sites/default/files/car_attachment/1601066401/homologation_form_number_5166_group_1.pdf
+- https://sketchfab.com/3d-models/zastava-101-stojadin-52c885cfc52a4ac1acb14f84a3feacfa
+
+## Izdanje 2.6 • Pregled u hali
+
+Pritisni V za pregled vozila i koristi točkić miša za zumiranje. Za odraze u vožnji izaberi High ili Ultra. Svih šest klasika ima preoblikovane branike, detaljnija sedišta, stakla farova sa reflektorima, dorađene točkove i proračunate kontaktne senke. U garaži se za osvetljenje i odraze koristi HDR panorama hale.
+
+Modeli su autorske aproksimacije izrađene u kodu. Dimenzije i detalji mogu odstupati od fabričkih. Statični GLB fajlovi ne sadrže sve natpise, animacije i efekte materijala iz igre.
+
+## Izdanje 2.7 • Klasici
+
+Prerađeni su profili krova, okviri vrata i bočna stakla. Yugo ima šire pravougaone farove i novu masku, Zastava 101 okrugle farove i hromirani okvir, a Fiat 125 četiri četvrtasta fara i uspravne zadnje lampe. Buba je dobila drugačije zaobljenje blatobrana, nova kućišta farova i pokazivača pravca. Pojedini detalji kombinuju različita godišta. Modeli su izrađeni u kodu prema vizuelnim referencama.
