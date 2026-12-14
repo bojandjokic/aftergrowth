@@ -212,3 +212,32 @@ function vessel35(m,b){
  for(let z of [2,4]){let ring=new T.Mesh(new T.TorusGeometry(.37,.088,8,28),new T.MeshStandardMaterial({color:0xff5324}));ring.rotation.y=pi/2;ring.position.set(side*1.96,2.18,z);m.add(ring)}
  }
 }
+
+// Batch crossed clumps along dry shoulders and in the space between fork lanes.
+const meadow41=new T.MeshLambertMaterial({side:T.DoubleSide,alphaTest:.44,map:texture(512,160,g=>{
+ let seed=94,R=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let i=0;i<1450;i++){
+  let x=R()*512,h=25+R()*(90+35*sin(x*.07)),d=(R()-.5)*65
+  let grad=g.createLinearGradient(x,160,x,160-h)
+  grad.addColorStop(0,'#212112');grad.addColorStop(1,R()<.24?'#f3d992':'#abc16b')
+  g.fillStyle=grad;g.beginPath();g.moveTo(x-3,160);g.quadraticCurveTo(x,160-h*.74,x+d,160-h);g.lineTo(x+3,160);g.fill()
+  if(i%17===0){g.fillStyle='#ffeaa2';g.fillRect(x+d,153-h,3,10)}
+ }
+})})
+function verge41(q,id){
+ const n=fork37(q),r=mod(q,1200),branch=n>=0&&n<=228
+ if(stage20(q)===6||(!branch&&(!id||r<95||r>852))||branch&&(n<36||n>192))return
+ const rows=branch?[[offset37(q,true)+8,offset37(q,false)-13],[offset37(q,false)+13,offset37(q,2)-14]]:[[-17,-11],[11,17]]
+ for(let [a,b] of rows){
+  if(b<a+2||id>=4&&b>0)continue
+  for(let i=0;i<5;i++){
+   let t=q+i*1.95,d=a+1+(b-a-2)*(.5+.48*sin(t*3.1))
+   if(branch&&[true,false,2].some(k=>abs(d-offset37(t,k))<(k===true?7:12)))continue
+   let p=path(t,d,3),h=.76+.33*sin(t*5),angle=heading(t,3)
+   for(let sign of [-1,1])box(p.x,p.y-.37+h*.5,p.z,2.9,h,1,id===2||id===5?0xfeba84:0xa7bc92,meadow41,angle+sign*.97,quad)
+   if(i===2){
+    for(let j=0;j<3;j++)box(p.x+j*.45,p.y-.29,p.z+j*.34,1.4-j*.21,h*(1.5-.32*j),1.23,id===2?0xd89864:0x959387,earth[3],t+j,leaf)
+   }
+  }
+ }
+}

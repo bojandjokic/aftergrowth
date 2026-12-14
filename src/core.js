@@ -241,8 +241,24 @@ const roofTex=graphic(512,256,g=>{g.fillStyle='#301f20';g.fillRect(0,0,512,256);
 const roofGeo=new T.ExtrudeGeometry(new T.Shape([new T.Vector2(-.5,0),new T.Vector2(.5,0),new T.Vector2(0,1)]),{depth:1,bevelEnabled:false}).translate(0,0,-.5)
 const shops=['BAKERY','MOTEL','COFFEE','GARAGE'].map((t,i)=>graphic(768,256,g=>{
 g.fillStyle='#161720';g.fillRect(0,0,768,256);g.fillStyle=i%2?'#ffa47c':'#69ffff';g.font='bold 62px monospace';g.textAlign='center';g.fillText(t,384,66)
-for(let j=0;j<8;j++){let l=g.createLinearGradient(0,80,0,250);l.addColorStop(0,i%2?'#ffe1a3':'#aec9ef');l.addColorStop(1,'#253443');g.fillStyle=l;g.fillRect(7+95*j,85,87,164);g.fillStyle='#172138';g.fillRect(7+95*j,112,87,6);g.fillRect(7+95*j,205,87,4)}}))
-
+for(let j=0;j<8;j++){
+ let x=7+95*j,l=g.createLinearGradient(0,80,0,250)
+ l.addColorStop(0,'#152432');l.addColorStop(.45,i===3?'#8797a2':'#cd976a');l.addColorStop(1,'#282332')
+ g.fillStyle=l;g.fillRect(x,85,87,164)
+ g.fillStyle='#252328';g.fillRect(x+42,85,2,38);g.fillRect(x+30,120,26,6)
+ g.fillStyle='#fff3cd';g.fillRect(x+32,126,22,3)
+ for(let y of [167,193,219]){
+  for(let k=0;k<9;k++){
+   g.fillStyle=['#483731','#d1a374','#5a6061','#875338'][(k*j+y+i)%4]
+   g.fillRect(x+3+k*9,y-5-k%5*2,7,5+k%5*2)
+  }
+  g.fillStyle='#281e19';g.fillRect(x,y,87,5)
+ }
+ g.fillStyle='#8cc6e735';g.fillRect(x,85,87,164)
+ g.fillStyle='#e8f8ff23';g.fillRect(x+7,85,12,164)
+ g.fillStyle='#172138';g.fillRect(x,104,87,5);g.fillRect(x,225,87,5)
+}})
+)
 const treeDepth=canopy.map(m=>new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:m.map,alphaTest:.47,side:T.DoubleSide}))
 R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFShadowMap
 sun.castShadow=true;S.add(sun.target)
@@ -278,6 +294,13 @@ p.fillStyle='#121725';p.fillRect(x+w*.46,y,4,H);p.fillRect(x,y+H*.73,w,3)
 if(rand()>.43){p.fillRect(x+8,y+H-19,25,19);p.fillRect(x+13,y+H-27,7,9)}
 }
 g.fillStyle='#00000042';g.fillRect(X,h,2,128)
+for(let a=0;a<6;a++){
+ let shadow=H*(.15+.32*(.5+.5*sin((6*j+k)*.24+a*.23)))
+ g.fillStyle='#101c2d48';g.fillRect(x+w*a/6,y+H-shadow,w/6,shadow)
+ for(let z=4;z<shadow;z+=7){g.fillStyle='#accadb37';g.fillRect(x+w*a/6+2,y+H-z,w/6-5,2)}
+}
+g.fillStyle='#0a101d28';for(let i=0;i<15;i++)g.fillRect(x+i*6,y+H,1,3+8*sin(k+i)**2)
+g.fillStyle='#eee8d886';g.fillRect(x-2,y+H,w+4,2)
 }}})
 let em=new T.CanvasTexture(glow);em.colorSpace=T.SRGBColorSpace;map.anisotropy=em.anisotropy=8
 return new T.MeshPhongMaterial({map,emissiveMap:em,emissive:0xffebd8,shininess:32,specular:0x637789})})
@@ -342,6 +365,7 @@ function add(q,d,y,w,h,l,color,m=lit,geo=cube,cut=false){if(id==0&&abs(d)>=15&&[
 for(let q=start;q<end;q+=12){
 yield;
 let r=mod(q,1200),fork=r>432&&r<768,tunnel=r>=864&&r<1020&&(id==3||id==0||id==4)
+verge41(q,id)
 if(r===60)station35(q)
 if(r===1116)works32(q,add)
 if(r===132||r===504)junction32(q,add)
@@ -467,6 +491,17 @@ if((level+code+Z)%3===0){local(edge-1.45,y+.89,Z,1.06,.69,3.36,greens[level%3],l
 for(let Z of [-5,-2,1,4])local(edge-.12,24,Z,.42,38,.138,0xa2acb3)
 for(let k=0;k<6;k++)local(edge-.31,5+k*6.5,0,.68,.19,12.15,0x404a53)
 local(edge-.42,18,5.5,.16,26,.115,accent,neon)}
+if(code%3!==1){
+ for(let z of [-3.7,3.7]){
+ local(11.55,.39,z,1.05,.57,2.7,0x75777b,stoneTex)
+ local(11.55,.69,z,.99,.065,2.55,0x392d20)
+ for(let j=-1;j<=1;j++)local(11.55,.93,z+j*.74,.86,.68,.97,greens[(code+j+3)%3],lit,hedge)
+ }
+}else{
+ for(let z of [-.85,.85])local(11.9,.36,z,.54,.52,.1,steel)
+ for(let k=0;k<4;k++)local(11.71+k*.14,.65,0,.12,.08,2.18,0x986039)
+ for(let k=0;k<3;k++)local(12.2,.77+k*.15,0,.09,.13,2.18,0x986039)
+}
 local(edge-.04,2.39,0,11.45,4.45,1,0xffffff,shops[mod(code+Math.floor(q/48),4)],quad,-side*pi/2)
 local(edge-1.03,4.68,0,2.55,.28,11.92,0x232633)
 local(edge-2.3,4.57,0,.082,.091,11.7,accent,neon)
