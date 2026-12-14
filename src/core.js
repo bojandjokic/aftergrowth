@@ -785,7 +785,8 @@ wh.clear();wheel10(wh,f,.405,.306,0)}
 }
 detailPlayer();panels24(car,0xff7211)
 function vehicle(i){
-if([0,1,5,6,10,11].includes(i))return classic25(i)
+if(i===6)return importedCar(24)
+if([0,1,5,10,11].includes(i))return classic25(i)
 if(i%5===2)return motorcycle(Math.floor(i/5))
 if(i===14)return motorcycle(3)
 if(i===15)return motorcycle(4)
@@ -1358,13 +1359,13 @@ dash20();roadHud32();motorFrame()}
 const showcase=new T.Scene(),viewCam=new T.PerspectiveCamera(34,1,.03,80)
 let inspect=false,index9=0,az=.94,pitch9=.28,dist9=1,exhibit=null,drag9=null,previousPause=false
 const lineup=[{m:car,name:'Vesper GT'},...cars.filter(c=>c.bike),...cars.filter(c=>!c.bike)]
-const balkanCars=bcSpec.slice(0,-2).map((spec,i)=>i===6?patrolKit(importedCar(i)):importedData[i]?importedCar(i):classic25(20+i))
+const balkanCars=bcSpec.slice(0,-3).map((spec,i)=>i===6?patrolKit(importedCar(i)):importedData[i]?importedCar(i):classic25(20+i))
 const transport31=[importedCar(bcSpec.length-2),importedCar(bcSpec.length-1)]
 for(let heavy of transport31)heavy.classic=false
 cars[4].m.visible=cars[3].m.visible=false
 cars[4]=transport31[0];cars[3]=transport31[1]
 const classicSlots=cars.map((c,i)=>c.classic?i:-1).filter(i=>i>=0)
-const passengerFleet=[...balkanCars.filter(m=>m.bc!==6),...cars.filter(c=>c.classic&&c.name!=='VW Beetle · raniji model')]
+const passengerFleet=[...balkanCars.filter(m=>m.bc!==6),...cars.filter(c=>c.classic)]
 let nextBalkan=0
 function rotateBalkan(){
  for(let p of passengerFleet)p.m.visible=false

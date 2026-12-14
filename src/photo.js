@@ -108,3 +108,4 @@ ball(hand,[.091,.127,.102],redSuit)
 curve10(root,[[f*.045,1.016,.285],[f*.045,1.137,.236],[f*.045,1.188,.12],[f*.045,1.158,.018]],.009,redSuit)
 ball([f*.149,1.021,.102],[.029,.068,.067],trim)}
 consolidate(root)}
+types[11]=bcSpec[lineup[11].bc][18];prices[11]=0

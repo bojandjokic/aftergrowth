@@ -1,6 +1,8 @@
-# Apex:Unbounded 3.2 · Balkan Classics
+# Apex:Unbounded 3.4 · Balkan Classics
 
-[Deo 1](Balkan32_offline.zip.00) · [Deo 2](Balkan32_offline.zip.01) · [Deo 3](Balkan32_offline.zip.02) · [Deo 4](Balkan32_offline.zip.03) · [Deo 5](Balkan32_offline.zip.04) · [Deo 6](Balkan32_offline.zip.05) · [Galerija](Garaza31.jpg) · [Izvori i licence](CREDITS.md)
+U verziji 3.4 ispravljene su ose rotacije i geometrija točkova u grupi Sport & GT. Oba modela Bube, Mercedes 300 CE i BMW E36 Sedan su uklonjeni. Stari profili prelaze na Golf II ako je izabrano uklonjeno vozilo.
+
+[Deo 1](Balkan34_offline.zip.00) · [Deo 2](Balkan34_offline.zip.01) · [Deo 3](Balkan34_offline.zip.02) · [Deo 4](Balkan34_offline.zip.03) · [Deo 5](Balkan34_offline.zip.04) · [Deo 6](Balkan34_offline.zip.05) · [Galerija](Sport34.jpg) · [Izvori i licence](CREDITS.md)
 
 Za najjednostavnije pokretanje preuzmi ceo projekat preko **Code → Download ZIP**, raspakuj ga i otvori index.html uz foldere src i assets.
 
@@ -9,22 +11,21 @@ Ako želiš samo jedan HTML, preuzmi svih šest offline delova u isti folder i s
 **macOS / Linux**
 
 ```sh
-cat Balkan32_offline.zip.0? > Balkan32_offline.zip
+cat Balkan34_offline.zip.0? > Balkan34_offline.zip
 ```
 
 **Windows CMD**
 
 ```bat
-copy /b Balkan32_offline.zip.00+Balkan32_offline.zip.01+Balkan32_offline.zip.02+Balkan32_offline.zip.03+Balkan32_offline.zip.04+Balkan32_offline.zip.05 Balkan32_offline.zip
+copy /b Balkan34_offline.zip.00+Balkan34_offline.zip.01+Balkan34_offline.zip.02+Balkan34_offline.zip.03+Balkan34_offline.zip.04+Balkan34_offline.zip.05 Balkan34_offline.zip
 ```
 
-Raspakuj ZIP i otvori Balkan32.html u desktop pregledaču sa WebGL podrškom. Za serversku verziju koristi index.html iz korena repozitorijuma. Za ponovno generisanje samostalne verzije pokreni `python3 build.py`. Izlaz je Apex_Balkan_Classics.html.
+Raspakuj ZIP i otvori Balkan34.html u desktop pregledaču sa WebGL podrškom. Za serversku verziju koristi index.html iz korena repozitorijuma. Za ponovno generisanje samostalne verzije pokreni `python3 build.py`. Izlaz je Apex_Balkan_Classics.html.
 
 U garaži su grupe Rally & GTI, Sport & GT i Klasici. BMW M3 E30 Policija preuzima mesto 24. Na 132 m i 780 m svake etape pazi na poprečni saobraćaj. Uspori pred dvostrukim krivinama i zaobiđi radove na 1116 m. Iznad 200 km/h kreće potera dva presretača. Izdrži 10 sekundi ili će te usporiti. Nova potera počinje tek posle povratka na 200 km/h ili manje i novog prelaska praga. Nagoya City Bus i kamion su u saobraćaju. Raniji modeli su zadržani radi kompatibilnosti sa profilima. Performanse vozila prilagođene su igri.
 
-BMW E36 Sedan ima licencu CC BY-NC 4.0. Za komercijalnu upotrebu proveri prava na sve modele.
 
-![Galerija vozila](Garaza31.jpg)
+![Galerija vozila](Sport34.jpg)
 
 ## Vožnja
 
@@ -92,9 +93,9 @@ Za ponovno računanje senčenja posle izmene geometrije pokreni python3 build.py
 
 ## Izdanje 2.5 • Klasici
 
-Nov profil počinje za volanom crvenog Yuga 55. U garaži su odmah dostupni Yugo 55, Zastava 101 sa okruglim farovima, italijanski Fiat 125, VW Beetle, Yugo 45 i Zastava 101 Mediteran. Izaberi model, zatim režim trke i pokreni vožnju. U pregledu vozila pritisni V, vuci mišem i koristi točkić za zumiranje. Na profilu koji već ima izabrano vozilo promeni ga u garaži.
+Nov profil počinje za volanom Golfa II. U garaži su odmah dostupni Yugo 55, Zastava 101 sa okruglim farovima, italijanski Fiat 125, Yugo 45 i Zastava 101 Mediteran. Izaberi model, zatim režim trke i pokreni vožnju. U pregledu vozila pritisni V, vuci mišem i koristi točkić za zumiranje. Na profilu koji već ima izabrano vozilo promeni ga u garaži.
 
-Klasični modeli zamenjuju šest pozicija serija Linea i Summit u garaži i u saobraćaju. Ako koristiš isti prostor za čuvanje podataka, delovi i boje vezani za te pozicije ostaju sačuvani. Sportski spojler iz ranije verzije ne prikazuje se na klasicima. Sportski automobili Vesper GT i Ferrari 458 Italia, motocikli, autobusi i kamioni ostaju u igri.
+Klasični modeli zamenjuju pozicije serija Linea i Summit u garaži i u saobraćaju. Ako koristiš isti prostor za čuvanje podataka, delovi i boje vezani za te pozicije ostaju sačuvani. Sportski spojler iz ranije verzije ne prikazuje se na klasicima. Sportski automobili Vesper GT i Ferrari 458 Italia, motocikli, autobusi i kamioni ostaju u igri.
 
 Nove karoserije su originalne interpretacije iz src/classics.js. Proporcije i oprema su približne, performanse su podešene za igru. Fotografije nisu zalepljene na vozila. U prikazu igre točkovi su pokretni, a staklo, svetla, odsjaji, tablice i senčenje računaju se u browseru. Statične GLB verzije u direktorijumu assets sadrže spojenu geometriju sa materijalima. Ne uključuju animacije, tekstualne oznake i efekte renderera.
 

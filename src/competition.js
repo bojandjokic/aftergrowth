@@ -76,7 +76,7 @@ let win=done==='CILJ'&&(!fight||rank20===1)&&(choice!==7||driftScore>=1500)&&(ch
 let score=length20?elapsed:s,old=profile.records[runKey],pb=(!length20||done==='CILJ')&&(!old||(length20?score<parseFloat(old):score>parseFloat(old)))
 if(pb){profile.records[runKey]=score.toFixed(2)+(length20?' s':' m');if(old)award(750)}
 if(win){profile.wins++;award(2500);if(choice===1){profile.cup++;if(profile.cup%3===0){award(15000);finishReason='PEHAR · +15.000 €'}}}
-if(choice===8&&win)write20('ghost'+pilot,{id:driveId,time:elapsed,data:capture})
+if(choice===8&&win)write20('ghost'+pilot,{roster34:true,roster33:true,id:driveId,time:elapsed,data:capture})
 lastTape=capture.slice();save()
 finishBox.hidden=false;finishBox.innerHTML='<small>'+modes[choice]+'　 /　 '+miles20()+'</small><h2>'+(win?'POBEDA':done)+'</h2><p>'+elapsed.toFixed(2)+' s　 '+(fight?rank20+'. mesto　':'')+'+'+prize+' €</p><p>'+(finishReason|| (choice===7?'Drift '+Math.floor(driftScore)+'/1500':pb?'Lični rekord':'Završena vožnja'))+'</p><button id="again20" class=accent>PONOVI</button> <button id="back20">MENI</button> <button id="rep20">REPLAY</button>'
 again20.onclick=()=>{finishBox.hidden=true;reset20()};back20.onclick=openHub;rep20.onclick=beginReplay}

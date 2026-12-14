@@ -22,13 +22,13 @@ title20('IZBOR REŽIMA')
 modes.forEach((label,i)=>btn20(label,()=>{choice=i;routeChoice={};setupMode();refresh20()},choice===i,String(i+1).padStart(2,0)))
 if(![1,3,8,10,11].includes(choice)){
 title20('POČETNA ETAPA');let el=document.createElement('select');districts.forEach((d,i)=>el.add(new Option(d,i)));el.value=origin;el.onchange=()=>{origin=Number(el.value);refresh20()};list20.prepend(el);list20.prepend(list20.lastChild)}
-if(choice===8)hint20(read20('ghost'+pilot,null)?'Najbolja vožnja je spremna.':'Prvo završi trku za snimanje duha.')}
+if(choice===8)hint20(ghost34()?'Najbolja vožnja je spremna.':'Prvo završi trku za snimanje duha.')}
 if(tab===1){
 const vehicleButton=(m,i)=>btn20(vehicleClass(i)+'　'+m.name,()=>{selected=i;showModel();refresh20()},i===selected,profile.owned.includes(i)?'✓':prices[i]+' €')
-for(let [title,ids] of [['RALLY & GTI',[27,28,29,30,37]],['SPORT & GT',[39,40,41,42,43,22]],['KLASICI',[31,32,20,21,33,34,35,36,38,44,45,24,25,26]]]){
+for(let [title,ids] of [['RALLY & GTI',[27,28,29,30,37]],['SPORT & GT',[39,40,41,32,11,22]],['KLASICI',[31,20,21,34,36,38,33,35,24,25,26]]]){
  title20(title+'  /  '+ids.length);for(let i of ids)vehicleButton(lineup[i],i)
 }
-title20('RANIJI MODELI  /  04');vehicleButton(lineup[11],11)
+title20('RANIJI MODELI  /  03')
 lineup.slice(18).forEach((m,i)=>{if(!m.imported)vehicleButton(m,i+18)})
 title20('OSTALA VOZILA')
 lineup.slice(0,18).forEach((m,i)=>{if(i!==11)vehicleButton(m,i)})
@@ -55,9 +55,9 @@ for(let [key,value] of Object.entries(profile.records))hint20(key+'  /  '+value)
 if(!Object.keys(profile.records).length)hint20('Završi trku ili postavi rekord u kilometraži.')}
 if(tab===4){
 title20('3D MODELI · IZVORI')
-for(let model of [...balkanCars,...transport31].filter(m=>m.imported)){
+for(let model of [...balkanCars,lineup[11],...transport31].filter(m=>m.imported)){
 if(!model.source){hint20(model.name+' · '+model.credit);continue}const link=document.createElement('a');link.href=model.source;link.textContent=model.name+' · '+model.credit+' · '+model.license;link.target='_blank';link.rel='noopener';link.style.cssText='color:#baff55;display:block;padding:6px';list20.append(link)}
-hint20('BMW E36 Sedan · Quore · CC BY-NC 4.0 · samo za nekomercijalnu upotrebu. https://creativecommons.org/licenses/by-nc/4.0/ · Sketchfab / Objaverse · Prilagođene razmere, materijali i animacija točkova.')
+hint20('Sketchfab / Objaverse · Prilagođene razmere, materijali i animacija točkova.')
 
 title20('GRAFIKA')
 hint20('Ferrari 458 Italia · vicent091036 · CC BY 4.0 · prilagođena geometrija i materijali. HDRI i teksture · Poly Haven · CC0.')
