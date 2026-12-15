@@ -316,7 +316,7 @@ if(pack){
  if(merc){
  for(let j=-3;j<=3;j++)bar(j*.081,yc,gx-.031,.006,gh,.012,silver)
  bar(0,.88,gx-.012,.021,.085,.024,silver);logo(0,.95,gx-.01,.048)}
- if(audi)for(let j=0;j<4;j++)circle((j-1.5)*.056,gy,gx-.066,.037,.006,silver)
+ if(audi)badge("A",0,gy,gx-.08,.21,.096,true);if(audi)for(let j=0;j<4;j++)tube(along(48,u=>[(j-1.5)*.046+.017*sin(u*TAU),gy+.038*cos(u*TAU),gx-.066]),.006,silver)
  if(golf)logo(0,gy,gx-.053,.066)
  if(bmw){
  for(let f of [-1,1]){
@@ -324,7 +324,7 @@ if(pack){
  for(let j=-2;j<=2;j++)bar(f*.067+j*.018,gy,gx-.055,.006,.172,.013,steel)}
  oval(0,.814,-nose+.047,.08,.016,.08,graphite);oval(0,.822,-nose+.047,.055,.012,.055,coat)}
  if(r4)tube([[0,gy+.081,gx-.049],[.049,gy,gx-.049],[0,gy-.081,gx-.049],[-.049,gy,gx-.049],[0,gy+.081,gx-.049]],.01,silver)
- if(niva||florida)badge(niva?'LADA':'Z',0,gy,gx-.049,.125,.063,true,'#112945')
+ if(niva||florida)badge(niva?'TAVREK':'O',0,gy,gx-.049,.125,.063,true,'#112945')
  }else{
  for(let f of [-1,1])for(let j=0;j<3;j++)beam([f*.055,.566+j*.022,gx],[f*.307,.58+j*.028,gx+.022],.008,silver)
  logo(0,.601,gx-.016,.049);badge('Z',0,.601,gx-.038,.058,.057,true,'#922326')}
@@ -382,13 +382,13 @@ if(pack){
  }
  if(!fica)for(let j=0;j<8;j++){let z=b+.08+(end-b-.16)*j/8;tube(along(14,t=>{let [x,y,q]=skinPoint(z,(t*2-1)*.88);return [x,y+.005,q+.004]}),.0017,graphite)}
  if(!sedan&&!fica)beam([0,belt+.047,end+.025],[.355,belt+.116,end-.03],.012,trim)
- badge(['750','FLORIDA','GOLF TAS','230 E','325i','80','4 GTL','NIVA'][bc],-.368,fica?.508:.795,tail+.039,.18,.04)
- if(audi)for(let j=0;j<4;j++)circle((j-1.5)*.036,.798,tail+.028,.023,.004,silver)
+ badge(['750','FLORA','COMPACT','REGENT','FALK','ARC','4 GTL','NIVA'][bc],-.368,fica?.508:.795,tail+.039,.18,.04)
+ if(audi)badge("AURENZA",0,.798,tail+.04,.25,.067);if(audi)for(let j=0;j<4;j++)tube(along(48,u=>[(j-1.5)*.032+.011*sin(u*TAU),.798+.025*cos(u*TAU),tail+.028]),.004,silver)
 if(merc||golf||bmw){
  let rad=merc?.052:.039
  circle(0,.801,tail+.032,rad,.004,silver)
  if(merc)for(let j=0;j<3;j++)beam([0,.801,tail+.034],[rad*sin(j*TAU/3),.801+rad*cos(j*TAU/3),tail+.034],.003,silver)
- else badge(golf?'VW':'BMW',0,.801,tail+.035,.064,.039)
+ else badge('R',0,.801,tail+.035,.064,.039)
 }
 if(niva){
  for(let f of [-1,1]){
@@ -439,8 +439,8 @@ for(let j=1;j<9;j++)box(x,y+h*th*(j/9-.5),tail+.077,w*tw*.976,.002,.004,col)
 for(let d of [-1,1])oval(x+d*w*tw*.387,y,tail+.08,.006,.006,.004,steel)}
 if(sto||fiat){box(f*.295,.554,tail+.025,.124,.052,.041,silver);box(f*.295,.554,tail+.047,.111,.041,.02,white)}
 tube([[f*.673,.532,tail+.011],[f*.679,belt-.064,tail+.008],[f*.679,belt,tail-.017]],.005,vinyl)}
-badge(fiat?'FIAT':sto?'Z':'YUGO',0,.668,-nose-.079,yugo?.166:.103,yugo?.049:.078,true,fiat?'#831d19':'#122c4b')
-badge(yugo?'YUGO':sto?'ZASTAVA':'FIAT',-.415,fiat?.828:sto?.786:.784,tail+.037,.237,.048)
+badge(fiat?'V':sto?'O':'O',0,.668,-nose-.079,yugo?.166:.103,yugo?.049:.078,true,fiat?'#831d19':'#122c4b')
+badge(fiat?'VALDORO':'ORVANI',-.415,fiat?.828:sto?.786:.784,tail+.037,.237,.048)
 badge(yugo?i===10?'45':'55':sto?'101':'125',.431,fiat?.828:sto?.786:.784,tail+.037,.121,.052)
 if(!fiat)for(let j=0;j<7;j++){let z=b+.07+(end-b-.162)*j/7;tube(along(14,t=>{let [x,y,q]=skinPoint(z,(t*2-1)*.886);return [x,y+.006,q+.004]}),.0021,graphite)}
 }else{

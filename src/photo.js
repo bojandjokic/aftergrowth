@@ -63,7 +63,7 @@ let mat=new T.MeshStandardMaterial({map:texture23(key+'_diff',2,8),normalMap:tex
 if(id!==3)mat.color.setHex(0xb3efad);mat.normalScale.set(.55,.55);earth[id]=mat;relief22(mat)}
 function sports23(){
 let raw=raw23('mesh').buffer
-let colors={body:0x9f0710,trim:0x25252b,lights_red:0xc00b11,metal:0x9f9fa3,lights:0xe1eaf5,leds:0xffab32,leather:0x28211e,chrome:0xbfc3ce,brakes:0xcc0012,glass:0x607884,grills:0x111114,tire:0x19191b,brake:0x92959a,nuts:0x999999,centre:0xffbc00,blue:0x234a90,yellow_trim:0xffbb00}
+let colors={body:0x9f0710,trim:0x25252b,lights_red:0xc00b11,metal:0x9f9fa3,lights:0xe1eaf5,leds:0xffab32,leather:0x28211e,chrome:0xbfc3ce,brakes:0xcc0012,glass:0x607884,grills:0x111114,tire:0x19191b,brake:0x92959a,nuts:0x999999,centre:0x075069,blue:0x234a90,yellow_trim:0x154150}
 function make(i){
 let n=photos23.nodes[i],name=n.name,o
 if(n.data){
@@ -79,7 +79,7 @@ if(name==='glass')mat=new T.MeshPhysicalMaterial({color:0x375060,transparent:tru
 if(name==='lights_red'||name==='lights'||name==='brakes'){mat.emissive.copy(mat.color);mat.emissiveIntensity=name==='lights'?.43:name==='brakes'?.78:1.45;mat.roughness=.135}
 o=new T.Mesh(g,mat)
 }else o=new T.Group()
-o.name=name;o.position.fromArray(n.translation||[0,0,0]);o.quaternion.fromArray(n.rotation||[0,0,0,1]);o.scale.fromArray(n.scale||[1,1,1])
+o.name=name;if(name==='yellow_trim')o.visible=false;o.position.fromArray(n.translation||[0,0,0]);o.quaternion.fromArray(n.rotation||[0,0,0,1]);o.scale.fromArray(n.scale||[1,1,1])
 for(let j of n.children||[])o.add(make(j))
 return o}
 let m=make(0),rotors=[]

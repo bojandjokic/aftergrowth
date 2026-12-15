@@ -22,7 +22,7 @@ for(let [part,style,tex,color,count,ni,po,no,uo,io] of source.parts){
 }
 if(j===-1){
  let badge=new T.Mesh(quad,graphic(384,72,g=>{
-  g.fillStyle='#131619';g.fillRect(0,0,384,72);g.fillStyle='#e2e4e7';g.font='italic bold 63px Arial';g.fillText('YUGO 55',21,60)
+  g.fillStyle='#131619';g.fillRect(0,0,384,72);g.fillStyle='#e2e4e7';g.font='italic bold 63px Arial';g.fillText('ORVANI',21,60)
  }))
  badge.position.set(.402,.8,1.678);badge.scale.set(.235,.044,1);m.add(badge)
 }
