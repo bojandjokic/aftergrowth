@@ -25,17 +25,12 @@ title20('POČETNA ETAPA');let el=document.createElement('select');districts.forE
 if(choice===8)hint20(ghost34()?'Najbolja vožnja je spremna.':'Prvo završi trku za snimanje duha.')}
 if(tab===1){
 const vehicleButton=(m,i)=>btn20(vehicleClass(i)+'　'+m.name,()=>{selected=i;showModel();refresh20()},i===selected,profile.owned.includes(i)?'✓':prices[i]+' $')
-for(let [title,ids] of [['RALLY & GTI',[27,28,29,30,37]],['SPORT & GT',[39,40,41,32,11,22]],['KLASICI',[18,7,6,31,20,21,34,36,38,33,35,24,25,26]]]){
+for(let [title,ids] of [['SUNSET GT',sport43.slice(0,7)],['RALLY SPORT',sport43.slice(7,12)],['CLUB GT',[0]]]){
  title20(title+'  /  '+ids.length);for(let i of ids)vehicleButton(lineup[i],i)
 }
-title20('RANIJI MODELI  /  02')
-lineup.slice(18).forEach((m,i)=>{if(!m.imported)vehicleButton(m,i+18)})
-title20('OSTALA VOZILA')
-lineup.slice(0,18).forEach((m,i)=>{if(![6,7,11].includes(i))vehicleButton(m,i)})
-if(owned&&!model.classic&&selected!==6&&selected!==17)btn20('Prodaj vozilo',()=>{if(confirm('Prodaj '+model.name+'?'))spend20(-Math.floor(prices[selected]*.65),()=>{profile.owned=profile.owned.filter(i=>i!==selected);selected=profile.pick=6;showModel()})},false,Math.floor(prices[selected]*.65)+' $')
 hint20('Strelice ispod modela menjaju vozilo. Izabrano vozilo voziš u sledećoj trci.')}
 if(tab===2){
-if(selected===17)hint20('Ferrari 458 Italia · vicent091036 · CC BY 4.0 · prilagođen model')
+if(selected===17)hint20('Veloria Scia V8 · vicent091036 · CC BY 4.0 · prilagođen model')
 if(!owned)hint20('Kupi vozilo za nadogradnje.')
 else{
 title20('NADOGRADNJE · TRI NIVOA')
@@ -45,7 +40,7 @@ if(!model.imported||model.paintable){let color=document.createElement('input');c
 if(!model.imported||model.rims)btn20('Felne',()=>{config.rim=(config.rim+1)%4;save();showModel();refresh20()},false,['Fabričke','Grafit','Bronza','Hrom'][config.rim])}
 if(!model.classic&&!model.bike&&model.len!==8)btn20('Sportski spojler',()=>{config.wing=!config.wing;save();showModel();refresh20()},config.wing)
 if(!model.imported){title20('TABLICA');let plate=document.createElement('input');plate.type='text';plate.maxLength=8;plate.value=config.plate;plate.onchange=()=>{config.plate=plate.value.toUpperCase();save();showModel()};list20.append(plate)}
-hint20('Klasa S se otključava na Linea RS uz motor i turbo na nivou 3.')}}
+hint20('F · pumpa do 25 km/h   /   Y · pomoć na putu')}}
 if(tab===3){
 for(let i=0;i<3;i++)btn20('Profil '+(i+1),()=>{pilot=i;write20('active',pilot);profile=load20();selected=profile.pick;choice=0;origin=0;setupMode();quality20();showModel();refresh20()},pilot===i)
 let el=document.createElement('input');el.type='text';el.maxLength=20;el.value=profile.name;el.onchange=()=>{profile.name=el.value||'Vozač';save();refresh20()};list20.append(el)
@@ -56,7 +51,7 @@ if(!Object.keys(profile.records).length)hint20('Završi trku ili postavi rekord 
 if(tab===4){
 title20('3D MODELI · IZVORI')
 for(let model of [...balkanCars,lineup[6],lineup[7],lineup[11],...transport31].filter(m=>m.imported)){
-if(!model.source){hint20(model.name+' · '+model.credit);continue}const link=document.createElement('a');link.href=model.source;link.textContent=model.name+' · '+model.credit+' · '+model.license;link.target='_blank';link.rel='noopener';link.style.cssText='color:#baff55;display:block;padding:6px';list20.append(link)}
+if(!model.source){hint20((model.original43||model.name)+' · '+model.credit);continue}const link=document.createElement('a');link.href=model.source;link.textContent=(model.original43||model.name)+' · '+model.credit+' · '+model.license;link.target='_blank';link.rel='noopener';link.style.cssText='color:#baff55;display:block;padding:6px';list20.append(link)}
 hint20('Sketchfab / Objaverse · Prilagođene razmere, materijali i animacija točkova.')
 
 title20('GRAFIKA')
@@ -77,7 +72,7 @@ function quality20(){R.setPixelRatio(min([.72,1,1.35,1.8][profile.quality],devic
 function openHub(){
 finishBox.hidden=true;photoBar.hidden=true;replaying=photo=false;fuelBtn35.style.display="none";menuOpen=true;paused=true;menuClock=0;keys={};if(vol)vol.gain.value=0;if(windSound)windSound.gain.value=0;radioPlayer.pause()
 visibleHUD(false);hub.hidden=false;selected=profile.pick;setupMode();showModel();refresh20()}
-for(let [el,f] of [[prev20,-1],[next20,1]])el.onclick=()=>{selected=mod(selected+f,lineup.length);showModel();refresh20()}
+for(let [el,f] of [[prev20,-1],[next20,1]])el.onclick=()=>{selected=cycle43(selected,f);showModel();refresh20()}
 function homeFrame(dt){
 menuClock+=dt;az+=dt*.12;viewCam.aspect=innerWidth/innerHeight;viewCam.updateProjectionMatrix()
 let model=lineup[selected],L=model.len||4.9,D=(model.bike?5.05:L*1.45)*max(1.02,2.19/viewCam.aspect),h=model.bike?.96:L>6?1.52:.78

@@ -50,7 +50,9 @@ function ghost34(){
  if(g.id===42||g.id===43)g.id=g.id===42?32:11
  return g
 }
-function load20(){let user=read20(pilot,{name:'Vozač '+(pilot+1),cash:4500,owned:[6],pick:17,parts:{},records:{},wins:0,cup:0,km:0,cuts:[],quality:1,station:0,manual:false,attempts:0});migrate34(user);for(let id of [6,7,10,11,14,15,17,18,19,20,21,22,23,24,25,...Array.from({length:bcSpec.length-11},(_,i)=>26+i)])if(!user.owned.includes(id))user.owned.push(id);return user}
+const sport43=[17,39,41,11,32,40,22,27,28,29,30,37,0]
+function cycle43(id,d){return sport43[mod(max(0,sport43.indexOf(id))+d,sport43.length)]}
+function load20(){let user=read20(pilot,{name:'Vozač '+(pilot+1),cash:4500,owned:[6],pick:17,parts:{},records:{},wins:0,cup:0,km:0,cuts:[],quality:1,station:0,manual:false,attempts:0});migrate34(user);for(let id of [6,7,10,11,14,15,17,18,19,20,21,22,23,24,25,...Array.from({length:bcSpec.length-11},(_,i)=>26+i)])if(!user.owned.includes(id))user.owned.push(id);if(!sport43.includes(user.pick))user.pick=17;return user}
 let profile=load20(),slot=0,tab=0,choice=0,origin=0,selected=profile.pick,driveId=selected,runKey='',length20=0,bestGhost=null,capture=[],lastTape=[],ghostAt=0,recordAt=0,replayTime=0,menuOpen=false,photo=false,replaying=false,paid=false,returnPause=false,menuClock=0,returnToMenu=false,prize=0,perfect=true,driftScore=0,routeChoice={},fight=false,finishReason='',eventHit='',manualGear=1,ratioGear=1,rpm=900,heat=0,brakeTemp=0,wear=[0,0,0,0],lean=0,dive=0,spin20=0,fallTime=0,weatherEvent='',eventClock=-1,signal20='',dirty20=0,accum20=0,profileNotice='',incoming=null,announce20='',alarm20=0,lastChunk=0,gamepadTurn=0,camPitch=.28,camAngle=.52,zoom20=1,camDrag=null,mirrorFrame=0,engineOn=false
 let player20=null,ghost20=null,tires20=[],bodyPaint=null,spoiler20=null,plate20=null
 const tune=id=>profile.parts[id]??(profile.parts[id]={lv:[0,0,0,0,0,0],color:'',rim:0,wing:false,plate:'AG 07'})
@@ -80,7 +82,7 @@ weatherMix.snow=weatherMix.dust=weatherMix.fog=lastWeatherClock=0;blurFrame=fals
 routeChoice={};setupMode();restart();introTime=reduced?0:3.8;paid=false;prize=driftScore=accum20=dirty20=0;perfect=true;manualGear=ratioGear=1
 wear.fill(0);heat=brakeTemp=dive=lean=spin20=fallTime=0;eventClock=-1;eventHit=signal20=finishReason=weatherEvent='';alarm20=0
 capture=[];recordAt=0;bestGhost=choice===8?ghost34():null;ghostAt=0;clock=0;phase=choice===6?Math.PI:0;wet=choice===5?1:0;weather=choice===5?1:-1
-resetClimate42();makePlayer();resetOpponents();renderVehicles()
+resetClimate42();makePlayer();init43();resetOpponents();renderVehicles()
 profile.attempts++;save();setStation(profile.station)
 }
 

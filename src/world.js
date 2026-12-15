@@ -78,8 +78,9 @@ function panel35(lines,bg,accent){
  lines.forEach((l,i)=>{g.font='italic 900 92px Arial';g.fillStyle=i?i===1?'#dcffb0':'#ffd28b':accent;g.fillText(l,256,96+128*i,480)})
  })
 }
-const fuelLogo35=panel35(['R / DRIVE   24H'],'#064448','#e8ff67'),fuelSign35=panel35(['R / DRIVE','95    1.59','D     1.49','SERVIS  ↗'],'#09252e','#e8ff67'),fuelRead35=panel35(['00.00 L','95   /   D'],'#071619','#ffffff'),shop35=panel35(['MARKET    /    CAFÉ'],'#09252e','#fff8d4')
+const fuelLogo35=panel35(['R / DRIVE   24H'],'#064448','#e8ff67'),fuelSign35=panel35(['R / DRIVE','PREMIUM','24 HOURS','SERVIS  ↗'],'#09252e','#e8ff67'),fuelRead35=panel35(['00.00 L','95   /   D'],'#071619','#ffffff'),shop35=panel35(['MARKET    /    CAFÉ'],'#09252e','#fff8d4')
 const forecourt35=new T.MeshLambertMaterial({color:0x999ba1,map:soil,side:T.DoubleSide})
+const prices43=[30,27,34,36,28,32].map(n=>panel35(['R / DRIVE','PREMIUM',(n/10).toFixed(2)+' $/L','SERVIS  ↗'],'#09252e','#e8ff67'))
 function station35(q,route=false){
  const pos=path(q,17,route),angle=heading(q,route),white=0xf1f1e8,green=0x036763,yellow=0xdafa43,dark=0x192733
  function B(x,y,z,w,h,l,c,m=lit,a=0,g=cube){
@@ -123,7 +124,7 @@ function station35(q,route=false){
  }
  face(6.33,3.69,0,7,.69,shop35,-pi/2)
  B(-6,1.6,14,.36,5.6,.41,white);B(-6,5.4,14,3.35,4.3,.45,dark)
- face(-6,5.4,14.24,3.18,4.1,fuelSign35)
+ face(-6,5.4,14.24,3.18,4.1,prices43[zone(q)])
 }
 let atFuel35=false
 const fuelBtn35=document.createElement('button'),buy35=document.createElement('button')
@@ -132,7 +133,7 @@ document.body.append(fuelBtn35)
 function fuelNear35(){return (quick===2?abs(fork37(s)-112)<17:!quick&&abs(mod(s,1200)-60)<17)&&lane>=5.5&&v<=25/3.6}
 function fuelHud35(){
  const u=mod(s,1200),near=fuelNear35()
- fuelBtn35.style.display=!done&&!paused&&!photo&&!replaying&&!menuOpen&&!servicing&&n&&(quick===2?fork37(s)<129:u<77||u>1120)?'block':'none'
+ fuelBtn35.style.display=!parking43&&!done&&!paused&&!photo&&!replaying&&!menuOpen&&!servicing&&n&&(quick===2?fork37(s)<129:u<77||u>1120)?'block':'none'
  fuelBtn35.textContent=near?'F  ·  UĐI NA PUMPU':'PUMPA ↗  '+Math.ceil(quick===2?max(0,112-fork37(s)):u>1120?1260-u:max(0,60-u))+' m   /   DESNO  ≤ 25 km/h'
 }
 function fuelRefresh35(){
@@ -148,13 +149,13 @@ function fuelRefresh35(){
  skip11.textContent='ENTER  ·  NASTAVI'
 }
 function enterFuel35(){
- if(!n||paused||done||menuOpen||servicing||photo||replaying||!fuelNear35())return
+ if(!n||paused||done||menuOpen||servicing||photo||replaying||(!fuelNear35()&&lane<10))return
  v=0;steer=steering35=tailSlip35=slide=0;driveYaw=heading(s,quick)
  open11(false);atFuel35=true;fuelBtn35.style.display='none'
  service.children[1].textContent='R / DRIVE   •   24H'
  fix11.after(buy35);buy35.hidden=false;fuelRefresh35()
 }
-fuelBtn35.onclick=enterFuel35
+fuelBtn35.onclick=()=>park43()
 buy35.onclick=()=>{
  if(!atFuel35||!servicing||!hasClock()||profile.cash<1000)return
  profile.cash-=1000;left+=25;save();fuelRefresh35()

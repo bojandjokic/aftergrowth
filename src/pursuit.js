@@ -38,7 +38,7 @@ function resetRoad32(){
  let c=chase32
  if(!c.units.length){
   c.units=[actor32(24),actor32(24)]
-  c.cross=[26,20,27,30].map(actor32)
+  c.cross=[]
  }
  c.time=0;c.armed=true
  for(let a of [...c.units,...c.cross])a.m.visible=false
@@ -93,25 +93,6 @@ function roadTick32(dt){
  pursuit32(dt)
  let u=mod(s,1200),q=s-u+(u<318?132:504)
  if(u>1113&&u<1119&&lane*(stage20(s)%2?1:-1)>4.33-(lineup[driveId].w||2)/2&&!cool&&v>1){let speed=v;crash(["RADOVI",lane,0]);v=speed*.4}
- for(let [i,p] of chase32.cross.entries()){
-  let dir=i%2?1:-1,offset=dir*2.2
-  if(p.node42!==q){p.node42=q;p.x42=-49+Math.floor(i/2)*23}
-  let stop=-13-p.model.len*.5,green=clock%24>=12&&clock%24<21
-  let step=min(dt*13.5,!green&&p.x42<=stop+.01?max(0,stop-p.x42):100)
-  let peer=chase32.cross[(i+2)%4]
-  if(peer.node42===q&&peer.x42>p.x42)step=min(step,max(0,peer.x42-p.x42-9))
-  p.x42+=step;if(p.x42>51)p.x42=-51
-  let d=dir*p.x42
-  p.m.visible=abs(s-q)<300&&abs(d)<48
-  if(!p.m.visible)continue
-  let yaw=heading(q)
-  p.m.position.copy(path(q,d));p.m.position.x+=sin(yaw)*offset;p.m.position.z+=cos(yaw)*offset
-  p.m.rotation.set(0,yaw-dir*pi/2,0)
-  for(let w of p.wheels)w.rotation.x-=step/p.model.radius
-  if(!cool&&abs(s-q+offset)<(lineup[driveId].len||4.5)/2+p.model.w/2&&abs(lane+gap37(s,quick)-d)<p.model.len/2+(lineup[driveId].w||2)/2){
-   let before=v;v=hypot(v,step/max(.001,dt))*.72;crash(['RASKRSNICA',d,0]);v=before*.41
-  }
- }
 }
 function roadHud32(){
  if(chase32.time&&!done&&!replaying){

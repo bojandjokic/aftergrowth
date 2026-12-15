@@ -5,7 +5,7 @@ body{margin:0;background:#141028;color:white;font: bold 13px monospace;overflow:
 <aside>REVSTRAY<i>:Unbounded</i><small id=district></small></aside><section><button id="garageBtn">V GARAGE</button><button id=race>1 RESTART</button><button id=next>ESC MENU</button><button id=reset>R</button><small id=statusline></small></section>
 <canvas id="rainFX" style="position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:1"></canvas><center style="z-index:2" id=msg></center><article><canvas id=map width=164 height=164></canvas></article>
 <footer><small id="feedback"></small><small id="repair"></small><br><b id=speed>000</b> KM/H<em id=bar></em><small>SHIFT / BOOST</small></footer>
-<nav>WASD DRIVE · SHIFT BOOST · C VIEW · U HORN · T RADIO · H PHOTO · P PAUSE · ESC MENU</nav>
+<nav>WASD DRIVE · SHIFT BOOST · C VIEW · F PUMP · Y SOS · U HORN · T RADIO · H PHOTO · P PAUSE · ESC MENU</nav>
 <div id=touch><div><button data-k=a>◀</button><button data-k=d>▶</button></div><div><button data-k=shift>⚡</button><button data-k=s>REV</button><button data-k=w>GO</button></div></div>
 <style>
 :root{--lime:#c0ff59;--dim:#a9b1c6}
@@ -42,7 +42,7 @@ body{margin:0;background:#141028;color:white;font: bold 13px monospace;overflow:
 #hub h1{font-size:clamp(17px,2.1vw,28px);line-height:1;letter-spacing:-.05em}#hub h1 i{color:#c0ff59}</style>
 <div id=hub hidden>
 <div id=left20>
-<div><h1>REVSTRAY<i>:Unbounded</i></h1><small>BALKAN CLASSICS　 /　 3.4</small></div>
+<div><h1>REVSTRAY<i>:Unbounded</i></h1><small>SUNSET TOUR　 /　 4.3</small></div>
 <div class=stat><span id=driver20></span><span id=money20></span></div>
 <div class=tabs id=tabs20></div><div id=list20></div>
 <div><div id=notice20 style="color:#ffcb71;margin-bottom:6px"></div><button id=launch class=accent>START</button></div>
@@ -168,6 +168,7 @@ window.apexStep=(()=> {
 <script type="application/apex" data-step="" data-label="" data-url="src/dynamics.js"></script>
 <script type="application/apex" data-step="" data-label="" data-url="src/traffic42.js"></script>
 <script type="application/apex" data-step="" data-label="" data-url="src/climate42.js"></script>
+<script type="application/apex" data-step="" data-label="" data-url="src/tour43.js"></script>
 <script type="application/apex" data-step="96" data-label="GARAŽA" data-url="src/start.js"></script>
 <script>(async()=>{
 const paint=()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))

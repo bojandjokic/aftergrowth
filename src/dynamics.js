@@ -1,18 +1,18 @@
 // Approximate game tuning, not homologation data. Positive steer turns right.
-const motion40={springs:[0,0,0,0],vel:[0,0,0,0],kick:[0,0,0,0],grip:1,yaw:0,load:0,slip:0,meters:0,clutch:0,flat:-1,crack:0,lamp:[1,1],hits:[],parts:[],hubs:[],clock:0}
+const motion40={springs:[0,0,0,0],vel:[0,0,0,0],kick:[0,0,0,0],grip:1,yaw:0,load:0,slip:0,meters:0,clutch:0,flat:-1,lamp:[1,1],hubs:[],clock:0}
 function spec40(id){
- let m=lineup[id],name=m.name,bike=m.bike,heavy=m.len>6
+ let m=lineup[id],name=m.original43||m.name,bike=m.bike,heavy=m.len>6
  let drive=bike||/BMW|Mercedes|Fića|Volga|Moskvi|125|Ferrari|Porsche|Supra|Savanna|Vesper/.test(name)?'RWD':/Skyline|Niva|Delta|Cosworth|Lamborghini|Audi/.test(name)?'AWD':'FWD'
  let mass=({6:810,7:860,17:1485,18:640,31:960})[id]||(bike?212:heavy?6800:clamp(1040+((m.len||4)-4)*510,750,2200))
  return {drive,mass,bike,heavy}
 }
 function reset40(){
  const m=motion40
- for(let a of m.parts){a.mesh.geometry=a.original;a.geo.dispose()}
- m.parts=[];m.hits=[];m.flat=-1;m.crack=0;m.lamp.fill(1);m.vel.fill(0);m.kick.fill(0);m.springs.fill(0)
+
+ m.flat=-1;m.lamp.fill(1);m.vel.fill(0);m.kick.fill(0);m.springs.fill(0)
  m.yaw=m.slip=m.load=m.clutch=0;m.grip=1
  for(let a of m.hubs){a.node.scale.copy(a.scale);a.node.position.copy(a.pos)}
- for(let a of debris40){a.life=0;a.node.visible=false}
+ for(let a of pool44)a.life=0;sparks44.count=0
 }
 function bind40(){
  reset40()
@@ -28,7 +28,7 @@ function power40(dt,gas,boost,throttle,brake){
  let edge=quick===true?3.45:quick===2?6.65:8.1
  let rough=abs(lane)>edge&&abs(fork37(s)-112)>29
  let road=weatherEvent==='ICE'?.43:weatherMix.snow>.45?.64:weatherEvent==='FLOOD'&&!quick?.61:rough?(zone(s)===2?.55:.72):1
- m.grip=clamp(road*(1-.21*film42-.16*snow42.value-.07*mud42.value-.44*skid)*(1-.0024*Math.max(...wear))*(m.flat<0?1:.65)+upgrades()[4]*.025,.24,1.06)
+ m.grip=clamp(road*grip43()*(1-.21*film42-.16*snow42.value-.07*mud42.value-.44*skid)*(1-.0024*Math.max(...wear))*(m.flat<0?1:.65)+upgrades()[4]*.025,.24,1.06)
  m.clutch=max(0,m.clutch-dt)
  let open=profile.manual&&(keys.z||m.clutch>0)
  if(open){throttle=0;rpm=gas?min(8500,rpm+2850):1100}
@@ -89,93 +89,49 @@ function wheels40(){
   if(driveId)node.rotation.x=-m.meters/(lineup[driveId].radius||.345)
  }
 }
-const debris40=[]
-function emit40(p,smoke=false){
- let a=debris40.find(o=>o.smoke===smoke&&o.life<=0)
- if(!a){
-  if(debris40.length>=48)return
-  let node=smoke?new T.Sprite(new T.SpriteMaterial({map:smokeMap40,transparent:true,depthWrite:false})):new T.Mesh(cube,new T.MeshBasicMaterial({color:0xffb53e}))
-  a={node,smoke,vel:new V()};debris40.push(a);S.add(node)
- }
- let o=a.node;o.position.copy(p);o.visible=true
- a.life=smoke?1.45:.35+Math.random()*.39
- a.vel.set((Math.random()-.5)*5,smoke?1.6:1+Math.random()*3,(Math.random()-.5)*6)
- if(!smoke){
-  let chip=Math.random()<.32;o.material.color.setHex(chip?0x323539:0xffb43e)
-  o.scale.set(chip?.11:.026,.024,chip?.16:.085)
- }
-}
-const smokeMap40=texture(96,96,g=>{
- let r=g.createRadialGradient(48,48,0,48,48,48);r.addColorStop(0,'#575451dd');r.addColorStop(.6,'#8e8b8966');r.addColorStop(1,'#afabaa00');g.fillStyle=r;g.fillRect(0,0,96,96)
-})
+// Short bursts share one draw call. The player mesh stays untouched.
+const sparks44=new T.InstancedMesh(cube,new T.MeshBasicMaterial({transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}),96)
+sparks44.frustumCulled=false;sparks44.count=0;S.add(sparks44)
+const pool44=Array.from({length:96},()=>({p:new V(),v:new V(),life:0})),axis44=new V(0,0,1),stamp44=new T.Object3D(),color44=new T.Color()
+let cursor44=0,last44=0
 function effects40(){
- let m=motion40,dt=clamp(clock-m.clock,0,.1);m.clock=clock
- if(dt&&damage>=55&&!replaying&&Math.random()<dt*11)emit40(new V(.32,.82,-(lineup[driveId].len||4)*.32).applyMatrix4(player20.matrixWorld),true)
- for(let a of debris40){
+ let now=performance.now(),dt=paused||photo?0:clamp((now-last44)*.001,0,.065)
+ last44=now
+ let count=0
+ for(let a of pool44){
   if(a.life<=0)continue
-  let o=a.node;a.life-=dt;o.visible=a.life>0&&!replaying
-  o.position.addScaledVector(a.vel,dt)
-  if(a.smoke){o.scale.setScalar(.35+(1.45-a.life)*1.26);o.material.opacity=clamp(a.life*.65,0,.77)}
-  else{a.vel.y-=dt*10;o.rotation.x+=dt*11;o.rotation.y+=dt*7}
+  a.life-=dt
+  if(a.life<=0||replaying)continue
+  a.p.addScaledVector(a.v,dt);a.v.y-=17*dt
+  if(a.p.y<a.ground){a.p.y=a.ground;a.v.y=abs(a.v.y)*.36;a.v.multiplyScalar(.73)}
+  let f=a.life/a.total
+  stamp44.position.copy(a.p)
+  stamp44.quaternion.setFromUnitVectors(axis44,stamp44.scale.copy(a.v).normalize())
+  stamp44.scale.set(.026*f+.006,.026*f+.006,clamp(a.v.length()*.022,.06,.38)*(.4+.6*f))
+  stamp44.updateMatrix()
+  sparks44.setMatrixAt(count,stamp44.matrix)
+  sparks44.setColorAt(count++,color44.setRGB(1.8*f,1.05*f*f,.35*f**4))
  }
+ sparks44.count=count
+ if(count){sparks44.instanceMatrix.needsUpdate=true;sparks44.instanceColor.needsUpdate=true}
 }
-function dent40(hit,loss){
- if(!player20||loss<=0)return
+function impact44(hit,loss){
+ if(!player20||loss<=0||replaying)return
  let m=motion40,model=lineup[driveId],l=(model.len||4.5)/2,w=(model.w||2)/2
- const wall=hit[0]==='BARRIER'||hit[0]==='RASKRSNICA'
- let side=wall?Math.sign(hit[1]||lane||1):clamp((hit[1]-lane)/w,-.84,.84)
+ const wall=hit[0]==='BARRIER',sideHit=wall||abs(hit[4]??10)<l*.8
+ let side=sideHit?Math.sign(wall?lane:hit[1]-lane)||1:clamp((hit[1]-lane)/w,-.94,.94)
  let end=hit[3]??-1
- let center=new V(side*w,.59,wall?-.34*l:end*l*.93)
- const strength=clamp(loss*.012,.03,.52)
- player20.updateMatrixWorld(true)
- if(!m.parts.length){
-  const skip=new Set(m.hubs.map(a=>a.node))
-  function prepare(o){
-   if(skip.has(o)||o.isSprite)return
-   if(o.isMesh&&o.geometry.attributes.position&&!o.material.isMeshBasicMaterial&&o.material!==shadow.material){
-    let original=o.geometry,geo=original.clone()
-    m.parts.push({mesh:o,original,geo});o.geometry=geo
-   }
-   o.children.forEach(prepare)
-  }
-  prepare(player20)
- }
- let inv=player20.matrixWorld.clone().invert(),p=new V()
- for(let {mesh,geo} of m.parts){
-  let local=inv.clone().multiply(mesh.matrixWorld),back=local.clone().invert(),attr=geo.attributes.position,changed=false
-  for(let i=0;i<attr.count;i++){
-   p.fromBufferAttribute(attr,i).applyMatrix4(local)
-   let r=((p.x-center.x)/(wall?.67:1.14))**2+((p.y-center.y)/.86)**2+((p.z-center.z)/(wall?1.5:.91))**2
-   if(r>=1)continue
-   let a=(1-r)**2*strength,fold=sin(p.y*29+p.x*8+p.z*14)
-   p.x-=a*side*(wall?.91:.31);p.z-=a*end*(wall?.18:.95);p.y+=a*(.26*fold+.13)
-   p.applyMatrix4(back);attr.setXYZ(i,p.x,p.y,p.z);changed=true
-  }
-  if(changed){attr.needsUpdate=true;geo.computeVertexNormals()}
- }
  if(end<0&&loss>=12){m.lamp[side>0?1:0]=0;if(loss>=40)m.lamp.fill(0)}
- if(loss>=13)m.crack=side>0?1:-1
  if(wall&&damage>=47)m.flat=side>0?1:0
- m.hits.push([side,end,loss])
- center.applyMatrix4(player20.matrixWorld)
- for(let i=0;i<min(23,5+loss);i++)emit40(center)
-}
-function crack40(){
- let dir=motion40.crack
- if(!dir||orbit!==4||photo||replaying)return
- fx.save();fx.translate(dir>0?802:206,176);fx.lineWidth=.8;fx.strokeStyle='#e6f7ff9c'
- for(let j=0;j<12;j++){
-  let a=j*2.4;fx.beginPath();fx.moveTo(0,0)
-  for(let k=1;k<9;k++){
-   let r=k*(6+abs(sin(j))*11),b=a+sin(k*j)*.095
-   fx.lineTo(cos(b)*r,sin(b)*r)
-   if(k===4){fx.lineTo(cos(b+.27)*r*1.52,sin(b+.27)*r*1.52);fx.moveTo(cos(b)*r,sin(b)*r)}
-  }
-  fx.stroke()
+ const yaw=driveYaw??heading(s),up=new V(0,1,0),origin=path(s,lane)
+ let center=new V(side*w*1.02,.48,sideHit?-(hit[4]??.28*l):end*l).applyAxisAngle(up,yaw).add(origin)
+ for(let i=0;i<min(46,14+loss);i++){
+  let a=pool44[cursor44++%pool44.length]
+  a.p.copy(center);a.ground=origin.y+.045
+  a.life=a.total=.18+Math.random()*.34
+  a.v.set((sideHit?side*.75:0)+(Math.random()-.5)*(sideHit?2:13),.65+Math.random()*4.5,(sideHit?5:1)+Math.random()*10-min(44,v)*.23).applyAxisAngle(up,yaw)
  }
- fx.restore()
 }
-
 // Distant traffic keeps the original transforms, dimensions and collision bodies.
 const far40=new Map()
 function distant40(p,index){

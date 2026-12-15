@@ -122,7 +122,7 @@ let speed=abs(v)
 if(cool<=0&&speed>.12){
 let loss=min(100-damage,max(1,Math.round(speed*.42+speed*speed*.009)))
 damage+=loss;cool=.48;flash=1.3;impact=hit[0]+'  −'+loss+'%'
-dent40(hit,hit[0]==='ČEONI SUDAR'?100:loss)
+impact44(hit,hit[0]==='ČEONI SUDAR'?100:loss)
 if(ctx){let source=ctx.createBufferSource(),b=ctx.createBuffer(1,9000,ctx.sampleRate),arr=b.getChannelData(0)
 for(let i=0;i<arr.length;i++)arr[i]=(Math.random()-.5)*min(.62,speed*.02)*(1-i/arr.length)**3
 source.buffer=b;source.connect(ctx.destination);source.start()}
@@ -144,68 +144,16 @@ const grade35=x=>12*sin(x*pi/300)+4*sin(x*pi/150)+6*sin(x*pi/600)
 const ramp=clamp((abs(u-60)-15)/34,0,1)
 const level=grade35(q-u+60)
 return new V(L?r*cos(f):55*sin(q/114)+19*sin(q/53)+30*sin(q/301)+twist,level+(grade35(q)-level)*ramp*ramp*(3-2*ramp)+lift,L?-r*sin(f):-q)}
-// All three routes share a longitudinal station, with independent lateral coordinates.
-const links37=new Map()
-function fork37(q){let u=mod(q,1200);return u-(u<432?132:504)}
-function base(q){
- const n=fork37(q),edge=max(-n,n-228),p=natural37(q)
- if(edge>=44)return p
- const start=Math.round(q-n),key=mode+':'+start+':'+zone(q)
- let link=links37.get(key)
- if(!link){
-  let a=natural37(start),b=natural37(start+228)
-  link=[a,b.sub(a).multiplyScalar(1/228),natural37(start+112).y]
-  if(links37.size>40)links37.clear()
-  links37.set(key,link)
- }
- let t=clamp(1-edge/44,0,1);t=t*t*(3-2*t)
- p.x+=(link[0].x+link[1].x*n-p.x)*t
- p.z+=(link[0].z+link[1].z*n-p.z)*t
- const flat=clamp((40-abs(n-112))/21,0,1)
- p.y+=(link[2]-p.y)*flat*flat*(3-2*flat)
- const apron=clamp((20-abs(n))/12,0,1);p.y+=(link[0].y-p.y)*apron*apron*(3-2*apron)
- return p
-}
-function offset37(q,route){
- let n=fork37(q);if(n<=0||n>=228||route===3)return 0
- let d=min(n,228-n)
- if(route===true){
-  let zig=clamp((d-24)/25,0,1)
-  return -21*(1-Math.exp(-d/15))+4.3*zig*zig*sin(n*.113)
- }
- if(route===2){
-  let f=min(d/90,1)
-  return 86*(1-(1-f)**1.62)
- }
- return 27*sin(TAU*clamp((n-21)/186,0,1))**2
-}
+function fork37(){return -999}
+function base(q){return natural37(q)}
+function offset37(){return 0}
 function bulge(q){return offset37(q,false)-offset37(q,true)}
 function gap37(q,route){return offset37(q,route)-offset37(q,false)}
 function path(q,d=0,cut=false){
  let p=base(q),v=base(q+1).sub(base(q-1));v.y=0;v.normalize()
  return p.addScaledVector(new V(-v.z,0,v.x),d+offset37(q,cut))
 }
-function branch37(){
- let n=fork37(s),x=lane+offset37(s,quick)
- if(n<=0||n>=228){if(quick){quick=false;lane=x}return n>=-4&&n<=0?15:8.25}
- // Keep the road continuous while the three surfaces overlap.
- let left=offset37(s,true),right=offset37(s,2),mid=offset37(s,false)
- if(n<22||n>206){
-  let pick=quick
-  if(abs(x-mid)<=8.25&&(n>206||!quick||abs(x-offset37(s,quick))>(quick===2?6:3.3)))pick=false
-  else if(x<mid-8.25&&x>=left-5.6-10*clamp(1-n/11,0,1))pick=true
-  else if(x>mid+8.25&&x<=right+8+8*clamp(1-n/11,0,1))pick=2
-  if(pick!==quick){
-   lane=x-offset37(s,pick);quick=pick
-   if(quick){pop=quick===2?'DESNO  ·  SERVIS':'LEVO  ·  PREČICA';popTime=1.45}
-  }
- }
- const exit=min(n,228-n)
- if(n<11&&quick&&Math.sign(lane)===(quick===2?1:-1))return 15-(quick===2?8:10)*n/11
- if(quick===2)return 6.65+4.8*clamp((30-abs(n-112))/12,0,1)*(lane>0?1:0)+max(0,1.8-exit*.12)
- if(quick)return 3.45+max(0,4.8-exit*.25)
- return 8.25
-}
+function branch37(){quick=false;return 8.25}
 function heading(q,cut=false){let u=path(q+1,0,cut).sub(path(q-1,0,cut));return Math.atan2(-u.x,-u.z)}
 function place(m,q,d=0,cut=false){m.position.copy(path(q,d,cut));let dir=path(q+1,d,cut).sub(path(q-1,d,cut));m.rotation.set(Math.atan2(dir.y,hypot(dir.x,dir.z)),heading(q,cut),0,'YXZ')}
 const sky=new T.Mesh(new T.SphereGeometry(650,40,32),new T.ShaderMaterial({side:T.BackSide,uniforms:{light:{value:1},rain:{value:0}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;uniform float light,rain;
@@ -338,42 +286,18 @@ if(id===3){
 if(id===5&&[120,360,720,960].includes(u))island36(group,start+(u===120?90:u===720?108:72))
 let ground=id===3?(stage20(start)===6?snowMat:earth[1]):earth[id]
 for(let d=-150;d<(id>=4?0:165);d+=15)strip(d,d+15,ground,-.32,3)
-if(id===0)for(let at of [132,504]){let j=start-u+at,lo=max(start,j),hi=min(end,j+228);if(hi>lo)for(let d=-40;d<120;d+=10)strip(d,d+10,earth[1],-.25,3,lo,hi)}
 if(id>=4){
  strip(0,14,ground,-.32,2)
  strip(13,id===4?56:175,id===4?river35:sea,-.57,2)
  if(id===4)strip(56,170,earth[1],-.35,2)
 }
-for(let at of [132,504]){
- let j=start-u+at,lo=max(start,j),hi=min(end,j+228)
- if(hi<=lo)continue
- if(id>=4){
- for(let i=0;i<8;i++)strip(i/8,(i+1)/8,ground,-.33,4,lo,hi)
-}
- strip(-4.5,4.5,asphalt,.026,true,lo,hi)
- strip(-7.8,7.8,asphalt,.045,2,lo,hi)
- let pump=j+112
- if(pump>=start&&pump<end)station35(pump,2)
- {let x=lo,y=hi
-  let a=max(x,pump-28),b=min(y,pump+28)
-  if(b>a)strip(7.75,13,forecourt35,.025,2,a,b)
-  a=max(x,pump-16);b=min(y,pump+16)
-  if(b>a)strip(13,29,forecourt35,.02,2,a,b)
- }
-}
 function add(q,d,y,w,h,l,color,m=lit,geo=cube,cut=false){if(id==0&&abs(d)>=15&&[72,84,96,384,396,408,804,816,828,1128,1140,1152].includes(mod(q,1200)))d+=Math.sign(d)*9;let p=path(q,d,cut);box(p.x,p.y+y,p.z,w,h,l,color,m,heading(q,cut),geo)}
 for(let q=start;q<end;q+=12){
 yield;
-let r=mod(q,1200),fork=r>432&&r<768,tunnel=r>=864&&r<1020&&(id==3||id==0||id==4)
+let r=mod(q,1200),fork=false,tunnel=r>=864&&r<1020&&(id==3||id==0||id==4)
 verge41(q,id)
 if(r===60)station35(q)
 if(r===1116)works32(q,add)
-if(r===132||r===504)junction32(q,add)
-if(fork37(q)>=-24&&fork37(q)<=240){
- roadEdges37(q,id)
- if(r===324)landmarks(add,q,1)
- continue
-}
 if(r==84||r==396||r==816||r==1140){
 let ix=[84,396,816,1140].indexOf(r),side=id>=4||r===84?-1:ix%2?-1:1
 let art=posters[mod(id+ix,4)],center=path(q,side*(id==0?14.1:16.5)),theta=heading(q)-side*.68
@@ -544,7 +468,7 @@ else if(id==3&&![84,396,816,1140].some(t=>abs(r-t)<19)){pine35(q,side*16,10+rand
 else if(!fork&&id!=2&&id!=3&&r%48!=0&&![72,84,96,384,396,408,804,816,828,1128,1140,1152].includes(r)){let p=path(q,side*(side==1&&id==4?61:15+rand()*6));tree(p.x,p.y-.55,p.z,false)}
 }
 }
-if(id==0&&r==180){add(q-6,6,5.9,.95,2.25,.48,black);for(let k=0;k<3;k++)add(q-6.35,6,6.5-k*.62,.5,.5,.2,0xffffff,lampsNS[k],lens)}
+
 if(tunnel){add(q,0,8.85,23,1.7,15,0x282537);add(q,0,13,29,9,16,0x53515b,lit,rock)}
 if(r==180||r==1080){
 for(let z of [-1,1]){add(q+z*4.93,0,9.15,84,.12,.13,steel);for(let x=-40;x<=40;x+=2)add(q+z*4.93,x,8.96,.09,1,.1,steel)}
@@ -1140,7 +1064,7 @@ let q=start+(k?87:31)+mod(j*11+k*5,15),u=mod(q,1200)
 if(sheltered(q)||u>445&&u<523||u>686&&u<751)continue
 let d=[2.2,-5.8,5.9,-2.3,3.7,-4.6][(j*5+k*3)%6]
 arr.push({q,d,w:1.62+mod(j+3*k,5)*.22,L:4.7+mod(j*3+k,4),cut:false})
-if(u>540&&u<650)arr.push({q,d:-1.45,w:1.55,L:5.8,cut:true})}
+}
 return arr}
 const rainUniform={value:0},timeUniform={value:0},nightUniform={value:0}
 const puddle=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,uniforms:{water:rainUniform,tick:timeUniform,dark:nightUniform},
@@ -1171,7 +1095,7 @@ let u=mod(start,1200),z=zone(start),idx=[0,240,600,720,1080].indexOf(u)
 if(idx<0)return []
 let d=[1.2,-3.24,5.44,3.26,-5.41][(idx+z)%5]
 let p={q:start+[66,58,62,69,36][idx],d,w:.81+.095*((z+idx)%3),L:1.18+.17*((z+idx)%3),cut:false}
-if(idx===2)return [p,{q:start+40,d:(z%2?1:-1)*1.63,w:.69,L:1.11,cut:true}]
+
 return [p]}
 const pit14=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-3,uniforms:{dark:nightUniform,wet14:rainUniform},
 vertexShader:`attribute float pitSeed;varying float seedPit;varying vec2 pt;void main(){seedPit=pitSeed;pt=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
@@ -1221,9 +1145,8 @@ if(damage>=100){done='WRECKED';v=0}
 return
 }}}
 function warning14(){
-if(quick)return quick===2?'SERVIS  ·  UKLJUČENJE '+Math.ceil(228-fork37(s))+' m':'PREČICA  ·  USKA STAZA'
 if(mod(s,1200)>1000&&mod(s,1200)<1116)return '⚠ RADOVI · DRŽI '+(stage20(s)%2?'LEVO':'DESNO')
-for(let [at,label] of [[132,'RASKRSNICA'],[204,'OŠTRA S-KRIVINA'],[504,'RASKRSNICA'],[844,'OŠTRA S-KRIVINA']]){
+for(let [at,label] of [[204,'OŠTRA S-KRIVINA'],[844,'OŠTRA S-KRIVINA']]){
  let gap=at-mod(s,1200)
  if(gap>=0&&gap<125)return '⚠ '+label+' · '+Math.ceil(gap)+' m'
 }
@@ -1327,8 +1250,11 @@ motion40.meters=0;driveYaw=null;tailSlip35=steering35=0;n=0;s=elapsed=v=steer=0;
 rotateBalkan();cars.forEach((p,i)=>spawn(p,i,24+i*(zone(s)===0?12:30)));next.textContent='ESC MENU';traceAt=-5;traces.forEach(m=>m.visible=false)}
 race.onclick=()=>reset20();next.onclick=()=>input('escape',true);reset.onclick=()=>{driveYaw=null;tailSlip35=steering35=0;lane=quick?0:2.2;v=steer=skid=slide=splash=0}
 function input(k,b){
-if(b&&!inspect&&k==='f'&&!servicing&&fuelNear35()){enterFuel35();return}
-if(b&&atFuel35&&k==='t'){buy35.click();return}
+if(parking43||filling43)return
+if(b&&k==='y'){help43();return}
+if(atFuel35&&document.activeElement.tagName==='SELECT'&&k!=='escape')return
+if(b&&!inspect&&k==='f'&&!servicing&&fuelNear35()){park43();return}
+if(b&&atFuel35&&k==='t'){buy35.click();pump43();return}
 if(menuOpen){if(b&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){if(k=='arrowright')next20.click();if(k=='arrowleft')prev20.click()}return}
 if(photo||replaying){if(b&&k=='escape')exitCamera();if(b&&k=='c')orbit=(orbit+1)%5;return}
 if(!inspect&&!servicing&&b){
@@ -1377,6 +1303,7 @@ bump14*=Math.exp(-6*dt);clock+=dt;sky12(dt);cool=max(0,cool-dt);flash-=dt;popTim
 let gas=keys.w||keys.arrowup||keys.padGas,stop=keys.s||keys.arrowdown||keys.padBrake,boost=gas&&(keys.shift||keys.padBoost)&&charge>.02
 if(!n&&gas){n=1;introTime=0}
 if(!n||done)return
+if(car43.fuel<=0){gas=boost=false}
 elapsed+=dt;if(hasClock())left-=dt;if(hasClock()&&left<=0){done='TIME UP';left=0;v=0;return}
 let old=s
 charge=clamp(charge+dt*(boost?-.29:.07),0,1)
@@ -1398,7 +1325,7 @@ if(p.q<s-55||p.q>s+730){
 if(p.cool<=0&&abs(p.q-s)<p.len/2+(lineup[driveId].len||4.5)*.46&&abs(p.d-lane-gap37(s,quick))<(lineup[driveId].w||2.16)*.5+p.w/2){let before=v
 const frontal=p.cruise<0&&p.q>=old&&abs(p.d-lane-gap37(s,quick))<.36*((lineup[driveId].w||2.16)+p.w)&&cos(driveYaw-heading(p.q))>.72
 if(frontal){cool=0;v=abs(v-p.velocity);crash(['ČEONI SUDAR',p.d,0]);damage=100;impact='ČEONI SUDAR · 100%';v=0;done='WRECKED';return}
-v=abs(v-p.velocity)*.63;crash(['TRAFFIC',p.d,0,p.q<s?1:-1]);v=before*.49;p.cool=2}
+v=abs(v-p.velocity)*.63;crash(['TRAFFIC',p.d,0,p.q<s?1:-1,p.q-s]);v=before*.49;p.cool=2}
 }
 roadTick32(dt);impact14(old);if(done)return;
 worldTick(dt);if(s>=cp&&!done)checkpoint20()
@@ -1524,23 +1451,14 @@ if(rainFX.width!==1024*detailScale){
 }
 fx.clearRect(0,0,1024,576)
 let tunnel=[0,3,4].includes(zone(s))&&mod(s,1200)>858&&mod(s,1200)<1015
-water(tunnel);spray12();extraWeather();cockpit(day,tunnel);crack40()
+water(tunnel);spray12();extraWeather();cockpit(day,tunnel)
 g.clearRect(0,0,164,164);g.save();g.translate(82,125);g.rotate(heading(s,quick));let ref=path(s,lane,quick)
 function dot(q,d,route=false){let p=path(q,d,route).sub(ref);return [p.x*.42,p.z*.42]}
 g.beginPath();for(let j=-100;j<410;j+=5)g.lineTo(...dot(s+j,0));g.strokeStyle='#bccbe1';g.lineWidth=9;g.stroke()
-for(let route of [true,2]){
- g.beginPath()
- for(let j=-100;j<410;j+=4){
-  let q=s+j,n=fork37(q)
-  if(n>=0&&n<=228)g.lineTo(...dot(q,0,route));else g.moveTo(...dot(q,0))
- }
- g.lineWidth=quick===route?5:3;g.strokeStyle=route===2?'#38dcff':'#ffb847';g.stroke()
-}
-for(let k=-1;k<=1;k++)for(let at of [132,504]){
- let q=(Math.floor(s/1200)+k)*1200+at
- if(abs(q-s)>530)continue
- g.beginPath();g.moveTo(...dot(q,-42));g.lineTo(...dot(q,42));g.lineWidth=2;g.strokeStyle='#d2dfeb';g.stroke()
- let [x,y]=dot(q+112,8,2);g.fillStyle='#38dcff';g.fillRect(x-5,y-5,10,10)
+for(let k=0;k<2;k++){
+ let q=(Math.floor(s/1200)+k)*1200+60
+ if(abs(q-s)>420)continue
+ let [x,y]=dot(q,9);g.fillStyle='#38dcff';g.fillRect(x-5,y-5,10,10)
  g.fillStyle='#102f42';g.font='bold 9px Arial';g.fillText('P',x-3,y+3)
 }
 g.fillStyle='#ff527e';for(let p of cars)if(abs(p.q-s)<350)g.fillRect(...dot(p.q,p.d),4,5)
@@ -1551,9 +1469,12 @@ let v=dot(hole.q,hole.d-(hole.cut?bulge(hole.q):0));g.fillStyle='#ffba35';g.begi
 let u=mod(s,1200)
 district.textContent=names[zone(s)]+' · '+(s/1000).toFixed(2)+' KM'
 statusline.textContent=(mode?'LAP '+min(2,1+Math.floor(s/loops[mode]))+'/2 · ':'')+(weatherMix.snow>.15?'SNOW '+Math.round(snow42.value*100)+'%':wet>.6?'STORM':wet>.1?'RAIN':film42>.1?'WET':'DRY')+' · '+limit42(s)+' km/h'+(wind42?' · WIND '+(wind42>0?'→':'←'):'')+' · '+(night>.6?'NIGHT':'DAY')
-msg.innerHTML=paused?'PAUSED · P':done?done+' · 1 RESTART':!n?'W / ↑  START　<i>35 s</i>':'<span style="background:#12162ecd;padding:7px;color:'+(left<9?'#ff6860':'#d4ff81')+'">'+left.toFixed(1)+' s</span><small>CP '+(1+Math.floor(u/400))+'/3 · '+Math.ceil(cp-s)+' m</small><small>'+(popTime>0?pop:quick===2?'SERVISNA RUTA':quick?'PREČICA':fork37(s)>-90&&fork37(s)<7?'↖ PREČICA　 ↑ PRAVO　 ↗ PUMPA':'')+'</small>'
+msg.innerHTML=paused?'PAUSED · P':done?done+' · 1 RESTART':!n?'W / ↑  START　<i>35 s</i>':'<span style="background:#12162ecd;padding:7px;color:'+(left<9?'#ff6860':'#d4ff81')+'">'+left.toFixed(1)+' s</span><small>CP '+(1+Math.floor(u/400))+'/3 · '+Math.ceil(cp-s)+' m</small><small>'+(popTime>0?pop:'')+'</small>'
 speed.textContent=Math.round(v*3.6);bar.style.transform='scaleX('+charge+')';feedback.textContent=flash>0?impact:skid>.105?'⚠  AQUAPLANING':warning14();feedback.style.color='#ffcd51';repair.textContent='DAMAGE '+damage+'% · GARAGE '+Math.ceil(1200-mod(s,1200))+' m'
-dash20();roadHud32();fuelHud35();motorFrame()}
+dash20();roadHud32();fuelHud35()
+if(car43&&!replaying)info20.innerHTML+='<br><span style="color:'+(car43.fuel<car43.tank*.12?'#ff885f':'#ffd79e')+'">'+car43.fuel.toFixed(1)+' L　'+flow43.toFixed(1)+' L/h　'+tyres43[car43.tyre]+'</span>'
+if(car43?.fuel<=0&&!done)feedback.textContent='PRAZAN REZERVOAR · STANI · Y  1.500 $'
+motorFrame()}
 const showcase=new T.Scene(),viewCam=new T.PerspectiveCamera(34,1,.03,80)
 let inspect=false,index9=0,az=.94,pitch9=.28,dist9=1,exhibit=null,drag9=null,previousPause=false
 const lineup=[{m:car,name:'Vesper GT'},...cars.filter(c=>c.bike),...cars.filter(c=>!c.bike)]
@@ -1582,12 +1503,12 @@ panel.innerHTML='<div style="margin-top:4vh;letter-spacing:4px;color:#c6ff73" id
 document.body.append(panel)
 function select9(change){
 if(exhibit)showcase.remove(exhibit)
-index9=mod(index9+change,lineup.length)
+index9=cycle43(index9,change)
 let model=lineup[index9]
 exhibit=model.m.clone();exhibit.visible=true;exhibit.position.set(0,0,0);exhibit.rotation.set(0,0,0)
 exhibit.traverse(p=>{if(p.isSprite||p.name==='driver25')p.visible=false});if(model.reflection)exhibit.children[model.m.children.indexOf(model.reflection)].visible=false
 for(let r of model.rotors||[])exhibit.children[model.m.children.indexOf(r)].visible=true
-showcase.add(exhibit);unitName.textContent=model.name;unitNo.textContent='REVSTRAY:Unbounded  /  '+(index9+1)+' OF '+lineup.length;dist9=1}
+showcase.add(exhibit);unitName.textContent=model.name;unitNo.textContent='REVSTRAY:Unbounded  /  '+(sport43.indexOf(index9)+1)+' OF '+sport43.length;dist9=1}
 function toggle9(){
 inspect=!inspect
 if(inspect){previousPause=paused;paused=true;keys={};if(vol)vol.gain.value=0;panel.style.display='block';for(let el of document.querySelectorAll('aside,section,footer,article,nav,center,#touch,#rainFX'))el.style.visibility='hidden';select9(0)}
@@ -1596,7 +1517,9 @@ function render9(){
 let model=lineup[index9],L=model.len||4.92,h=model.bike?.95:L>6?1.52:.79
 viewCam.aspect=innerWidth/innerHeight;viewCam.updateProjectionMatrix()
 let d=(model.bike?4.9:L*1.455)*dist9*max(1,1.35/viewCam.aspect)
-viewCam.position.set(sin(az)*cos(pitch9)*d,h+sin(pitch9)*d,cos(az)*cos(pitch9)*d);viewCam.lookAt(0,h,0);renderStudio22()}
+viewCam.position.set(sin(az)*cos(pitch9)*d,h+sin(pitch9)*d,cos(az)*cos(pitch9)*d);viewCam.lookAt(0,h,0)
+if(atFuel35&&innerWidth>650)viewCam.setViewOffset(innerWidth,innerHeight,Math.min(190,innerWidth*.19),0,innerWidth,innerHeight)
+renderStudio22();viewCam.clearViewOffset()}
 less9.onclick=()=>select9(-1);more9.onclick=()=>select9(1);return9.onclick=garageBtn.onclick=()=>{toggle9();info20.hidden=inspect}
 panel.onpointerdown=e=>{if(e.target.tagName!='BUTTON'){drag9=[e.clientX,e.clientY];panel.setPointerCapture(e.pointerId)}}
 panel.onpointermove=e=>{if(drag9){az-=(e.clientX-drag9[0])*.009;pitch9=clamp(pitch9+(e.clientY-drag9[1])*.007,.025,1.37);drag9=[e.clientX,e.clientY]}}
@@ -1622,9 +1545,9 @@ if(!hasClock())clock11.textContent='VREME '+elapsed.toFixed(1)+' s · ŠTETA '+d
 skip11.textContent=final?'ENTER · FINISH':'ENTER · CONTINUE'
 }
 function leave11(fix){
-if(!servicing||fix&&fix11.disabled)return
+if(filling43||!servicing||fix&&fix11.disabled)return
 let pump=atFuel35
-if(pump){atFuel35=false;buy35.hidden=true;service.children[1].textContent='SERVICE GARAGE';fix11.textContent='F · REPAIR'}
+if(pump){shop43.hidden=true;atFuel35=false;buy35.hidden=true;service.children[1].textContent='SERVICE GARAGE';fix11.textContent='F · REPAIR'}
 if(fix){if(hasClock())left-=price11;else {elapsed+=15;recordAt=elapsed}restore11();wear.fill(0);dirty20=heat=brakeTemp=0;pop='SERVIS · 15 s'}else pop=pump?'SREĆAN PUT':'ETAPA ZAVRŠENA'
 popTime=2;servicing=false;service.style.display='none'
 for(let el of document.querySelectorAll('aside,section,footer,article,nav,center,#touch,#rainFX'))el.style.visibility=''

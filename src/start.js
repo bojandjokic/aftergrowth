@@ -2,6 +2,8 @@ function frame(now){
 let dt=last?min(.35,Math.max(0,(now-last)/1000)):0;last=now
 requestAnimationFrame(frame)
 if(menuOpen){homeFrame(dt);return}
+if(parking43){animate43(dt);return}
+if(filling43)animate43(dt)
 if(inspect||servicing){render9();motorFrame();return}
 if(replaying){updateReplay(dt);draw();return}
 if(!paused)introTime=max(0,introTime-dt);controller()

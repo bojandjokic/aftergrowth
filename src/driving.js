@@ -16,8 +16,10 @@ if(profile.manual&&v>limit)throttle=0
 if(profile.manual&&ratioGear>1&&rpm<3200)throttle*=.4
 if(heat>92)throttle*=.57
 if(slippery)brake*=.66
+burn43(dt,gas,boost)
 let before=v
 v=clamp(v+dt*(power40(dt,gas,boost,throttle,brake)-1.7-v*(.06+.0023*v+damage*.002)-2.6*(base(s+3).y-base(s).y)),0,top+(boost?7:0))
+if(car43.fuel<=0){v=max(0,min(v,before-dt*.8));rpm=0}
 suspension40(dt,(v-before)/dt)
 if(motion40.spec.bike)dive+=(-clamp((v-before)/dt*.0021,-.075,.055)-dive)*dt*6
 for(let i=0;i<4;i++)wear[i]=min(100,wear[i]+dt*v*(.002+(keys[' ']?.021:0))*(i<2?.88:1.16)/(1+mods[4]*.3))
@@ -55,18 +57,13 @@ if(area===3&&u>720)weatherEvent='FOG'
 if(area===6&&u>840)weatherEvent='ICE'
 let H=hazardAt(s),stamp=Math.floor(s/1200)
 if(!quick&&H&&abs(lane-H.d)<2.75&&eventHit!==stamp){
-eventHit=stamp;dent40(["PREPREKA",H.d],Math.round(v*.29));damage=min(100,damage+Math.round(v*.29));v*=.52;say20('PREPREKA · USPORI')}
+eventHit=stamp;impact44(["PREPREKA",H.d],Math.round(v*.29));damage=min(100,damage+Math.round(v*.29));v*=.52;say20('PREPREKA · USPORI')}
 if(!quick&&(reason==='TRAIN'||reason==='BRIDGE')&&u>=316&&u<321&&crossingClosed()){
 s=stamp*1200+316;v=0;say20('SAČEKAJ PROLAZ',.6)}
 if(!quick&&weatherEvent==='FLOOD')v*=1-dt*.17
 if(damage>dirty20){perfect=false;let hit=damage-dirty20;wear[mod(Math.floor(s),4)]=min(100,wear[mod(Math.floor(s),4)]+hit*.86)
 if(hit>21&&abs(steer)>.63&&!fallTime){fallTime=1.55;v*=.43}}
 dirty20=damage
-if(u>938&&!mode&&[0,2,4,5,6,7].includes(choice)){
-let idx=stamp+1
-if(routeChoice[idx]===undefined){routeChoice[idx]=mod(area+1,16);incoming=0}
-if(keys.j||keys.k){let goal=mod(area+(keys.j?1:3),16)
-if(goal!==routeChoice[idx]){routeChoice[idx]=goal;for(let [q,m] of chunks)if(q>=idx*1200){dispose(m);chunks.delete(q)}}}}
 if(elapsed>=recordAt){capture.push([+elapsed.toFixed(2),+s.toFixed(2),+lane.toFixed(2),+quick,+v.toFixed(1),+steer.toFixed(2),+clock.toFixed(2),+wet.toFixed(2),+lean.toFixed(4),driveYaw??heading(s,quick)]);recordAt+=.1;if(capture.length>12000)capture.splice(0,500)}
 
 if(quick===true&&!profile.cuts.includes(area)){profile.cuts.push(area);award(250);say20('PREČICA  +250 $')}
@@ -79,7 +76,7 @@ statusline.textContent=modes[choice].toUpperCase()+'   '+(length20?Math.min(100,
 info20.innerHTML=(profile.manual?'M':'A')+ratioGear+'　'+Math.round(rpm)+' RPM　'+motion40.spec.drive+(motion40.flat>=0?' ⚠ GUMA':'')+'　'+Math.round(heat+27)+'°C　'+Math.round(brakeTemp)+'% BRAKES<br>'+wear.map((w,i)=>['FL','FR','RL','RR'][i]+' '+Math.round(100-w)+'%').join('　')+'<br>'+prize+' $　'+(choice===7?'DRIFT '+Math.floor(driftScore)+'/1500':stations[profile.station]||'')+'<br><i>'+(alarm20>0?announce20:weatherEvent)+'</i>'
 if(!n)msg.innerHTML='W / ↑　 START　 <i>'+(hasClock()?'35 s':modes[choice])+'</i>'
 else if(!hasClock()&&!paused&&!done)msg.innerHTML='<i>'+elapsed.toFixed(1)+' s</i>　'+(fight?'P'+rank20:choice===8&&bestGhost?'PB '+bestGhost.time.toFixed(1):'')
-if(n&&u>938&&!mode&&[0,2,4,5,6,7].includes(choice)&&!paused)msg.innerHTML+='<small>J · '+districts[(scene+1)%16]+'　 K · '+districts[(scene+3)%16]+'<br>→ '+districts[stage20(s+1200-u+.1)]+'</small>'
+if(n&&u>938&&!mode&&!paused)msg.innerHTML+='<small>→ '+districts[stage20(s+1200-u+.1)]+'</small>'
 if(choice===4)repair.textContent='DAMAGE '+damage+'% · NO SERVICE'
 if(heat>88||brakeTemp>86||Math.max(...wear)>92)feedback.textContent=heat>88?'ENGINE TEMP':brakeTemp>86?'BRAKE FADE':'TYRE WEAR'
 if(paused)msg.innerHTML='PAUZA · P　 /　 ESC MENI'

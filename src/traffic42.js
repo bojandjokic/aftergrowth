@@ -30,26 +30,8 @@ function accelerationAI(dt){
   let dir=Math.sign(p.cruise),q=p.q,u=mod(q,1200),city=zone(q)===0
   let style=p.style42,cap=limit42(q)/3.6,pace=[1,.8,.91+.075*sin(clock*1.75+i)][style]
   let goal=min(cap,abs(p.cruise))*pace*(1-.13*wet-.21*snow42.value)
-  let j=q-u+(dir>0?(u<=132?132:u<=504?504:1332):(u>=504?504:u>=132?132:-696))
-  j=Math.round(j)
-  let dist=(j-q)*dir,stop=dist-8-p.len*.5
-  if(abs(stop)<.02)stop=0
-  const branch=fork37(q)
-  let red=clock%24>=9,queue=city&&mod(clock,48)>6&&mod(clock,48)<27
+  let turn=false,dist=Infinity,red=false,stop=Infinity,queue=city&&mod(clock,48)>6&&mod(clock,48)<27
   if(queue)goal*=.67
-  if(dist<60&&stop>=0&&red)goal=min(goal,Math.sqrt(10*stop),stop/dt)
-  if(dir>0&&dist<42&&p.next42!==j){
-   p.next42=j;p.plan42=i%6===0?true:i%6===2?2:false
-   if(p.plan42){
-    let desired=p.plan42===true?2.2:6.5
-    if(cars.some(b=>b!==p&&abs(b.q-q)<13&&abs(b.d-desired)<2))p.plan42=false
-    else{p.to=desired;p.wait42=.58}
-   }
-  }
-  if(branch>=0&&branch<228&&p.next42===Math.round(q-branch))p.route42=p.plan42||false
-  else if(branch<0||branch>=228)p.route42=false
-  let turn=dir>0&&((dist<42&&p.plan42)||(p.route42&&branch<24))
-  if(turn||p.route42&&branch>196)goal=min(goal,8)
   let gap=Infinity,lead=null,clear=true,other=dir*(abs(p.base42)>4?2.2:6.5)
   for(let b of cars){
    if(b===p)continue

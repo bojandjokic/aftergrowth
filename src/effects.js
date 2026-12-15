@@ -63,14 +63,6 @@ function effects20(){
 breeze20.value=clock
 extraTraffic()
 if(!player20)return
-if(!player20.userData.broken){
-let leftLamp=part(player20,-.69,.71,(lineup[driveId].len||4.5)*.5+.108,.414,.153,.036,0x110f16)
-let scuff=part(player20,.62,.479,(lineup[driveId].len||4.5)*.5+.102,.59,.117,.034,0x292324)
-let spec=lineup[driveId]
-if(spec.classic){leftLamp.position.set(-.56,spec.kind===2?.719:.651,spec.kind===3?1.767:spec.len/2-.01);leftLamp.scale.set(.206,.099,.021);scuff.position.set(.427,.437,spec.len/2+.006);scuff.scale.set(.271,.054,.024)}
-player20.userData.broken=[leftLamp,scuff]}
-let faults=player20.userData.broken
-faults[0].visible=!lineup[driveId].bike&&damage>=32;faults[1].visible=!lineup[driveId].bike&&damage>=61
 if(lineup[driveId].bike)return
 player20.position.y-=Math.max(...wear)>=100?.079:0
 }

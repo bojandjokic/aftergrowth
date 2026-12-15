@@ -47,7 +47,7 @@ if(weatherMix.snow>.001){fx.globalAlpha=min(1,weatherMix.snow*3);fx.fillStyle='#
 for(const key of ['fog','dust'])if(weatherMix[key]>.001){
 fx.fillStyle=key==='dust'?'#c478302e':'#b6c6cec0';fx.globalAlpha=.38*weatherMix[key];fx.fillRect(0,0,1024,576)}
 fx.globalAlpha=1
-if(damage>54&&orbit===4){fx.strokeStyle='#ffffff77';fx.lineWidth=1;for(let j=0;j<9;j++){fx.beginPath();fx.moveTo(235,224);for(let k=1;k<=6;k++)fx.lineTo(235+cos(j*.69)*k*19+sin(j*k)*6,224+sin(j*.69)*k*16);fx.stroke()}}}
+}
 function takePhoto(){
 if(!photo&&!replaying)return
 R.render(S,C);let a=document.createElement('a');a.href=R.domElement.toDataURL('image/png');a.download='Aftergrowth-'+Date.now()+'.png';a.click()}
@@ -186,9 +186,18 @@ function renderCabin(day,tunnel){
  pointer(sweep(velocity),65)
  label(Math.round(velocity),0,31,22,ice);label('km/h',0,48,13,ice);glass(74)
  g.restore()
- label((profile.manual?'M':'D')+ratioGear,1060,711,43,ice)
- label(Math.round(heat+27)+'°C',1060,749,24,heat>88?red:amber)
- label('DMG '+damage+'%',1060,782,19,damage>60?red:ice)
+ g.save();g.translate(1059,701)
+ const frac43=car43.fuel/car43.tank
+ for(let k=0;k<=8;k++){
+  let a=pi*(1.11+k*.78/8)
+  line(41*cos(a),41*sin(a)+13,49*cos(a),49*sin(a)+13,k%4?1.6:3,k<2?red:ice)
+ }
+ label('E',-56,9,16,red);label('F',56,9,16,ice)
+ g.translate(0,13);pointer(pi*(1.11+.78*frac43),39)
+ label(car43.fuel.toFixed(1)+' L',0,21,16,frac43<.12?red:ice);g.restore()
+ label((profile.manual?'M':'D')+ratioGear,1024,761,25,ice)
+ label(Math.round(heat+27)+'°C',1093,761,18,heat>88?red:amber)
+ label('DMG '+damage+'%',1060,786,16,damage>60?red:ice)
  g.translate(834,697)
  const dial=g.createRadialGradient(0,0,9,0,0,121)
  dial.addColorStop(0,'#2f3741');dial.addColorStop(.78,'#0e131c');dial.addColorStop(1,'#202936')

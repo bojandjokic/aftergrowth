@@ -42,14 +42,14 @@ let rivals=[],rank20=1,lap20=0
 function resetOpponents(){
 for(let r of rivals)S.remove(r.m);rivals=[];rank20=1;lap20=0
 if(!fight)return
-for(let i=0;i<3;i++){let m=copy20([10,7,1][i]);S.add(m);rivals.push({m,q:7+i*8,d:[-6,-2,6][i],speed:0,target:27+i*3+(choice==1?profile.cup%3*1.6:1),out:false,hit:0})}}
+for(let i=0;i<3;i++){let m=copy20([11,32,22][i]);S.add(m);rivals.push({m,q:7+i*8,d:[-6,-2,6][i],speed:0,target:27+i*3+(choice==1?profile.cup%3*1.6:1),out:false,hit:0})}}
 function raceAI(dt){
 if(!fight)return
 for(let [i,r] of rivals.entries()){
 if(r.out)continue
 r.speed+=(r.target+2*sin(elapsed*.51+i)-r.speed)*dt*.44
 r.q+=r.speed*dt/max(.75,path(r.q+1).distanceTo(path(r.q)));r.hit-=dt
-if(!quick&&r.hit<=0&&abs(s-r.q)<3.8&&abs(lane-r.d)<1.7){r.hit=1.6;damage=min(100,damage+3);dent40(["RIVAL",r.d],3);v*=.8;r.speed*=.87;slide+=lane>r.d?2:-2;impact='KONTAKT −3%';flash=1}
+if(!quick&&r.hit<=0&&abs(s-r.q)<3.8&&abs(lane-r.d)<1.7){r.hit=1.6;damage=min(100,damage+3);impact44(["RIVAL",r.d,0,r.q<s?1:-1,r.q-s],3);v*=.8;r.speed*=.87;slide+=lane>r.d?2:-2;impact='KONTAKT −3%';flash=1}
 }
 rank20=1+rivals.filter(r=>!r.out&&r.q>s).length
 if(choice===3&&lap20<3){
